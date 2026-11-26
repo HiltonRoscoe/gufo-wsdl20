@@ -1,0 +1,131 @@
+@prefix wsdl: <https://hiltonroscoe.com/ns/gufo/wsdl#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Citation record. A reasoned spine does not import this module.
+# This module imports the citation vocabulary and markup only.
+# It does not import schema, SOAP, XML, Namespaces, the infoset, or the WSDL spine.
+# It declares no domain class and no SOAP message class.
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#citations> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "WSDL 2.0 citation record"@en ;
+    rdfs:comment """
+        Edition strings for documents the 26 June 2007 recommendations name.
+        Equal strings are the imports on the component module. Differing strings are not imports.
+    """@en .
+
+wsdl:citedSchemaStructures a markup:ReferencedPublication ;
+    rdfs:label "XML Schema Part 1: Structures"@en ;
+    cit:citedEdition "XML Schema Part 1: Structures Second Edition, 28 October 2004" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xsdstr#> ;
+    rdfs:comment "The bibliographic entry names the Second Edition of 28 October 2004. https://hiltonroscoe.com/ns/gufo/xsdstr# models the 5 April 2012 structures recommendation. The strings do not match. T2. Not an import. Not a subclass. Element declarations are not declared in the WSDL namespace."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xsdstr#> a owl:NamedIndividual ;
+    cit:modeledEdition "W3C XML Schema Definition Language (XSD) 1.1 Part 1: Structures, W3C Recommendation 5 April 2012" .
+
+wsdl:citedSchemaDatatypes a markup:ReferencedPublication ;
+    rdfs:label "XML Schema Part 2: Datatypes"@en ;
+    cit:citedEdition "XML Schema Part 2: Datatypes Second Edition, 28 October 2004" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xsddt#> ;
+    rdfs:comment "The bibliographic entry names the Second Edition of 28 October 2004. The datatypes ontology models the 5 April 2012 recommendation. T2. Not an import. No simple-type class is declared in the WSDL namespace."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xsddt#> a owl:NamedIndividual ;
+    cit:modeledEdition "W3C XML Schema Definition Language (XSD) 1.1 Part 2: Datatypes, W3C Recommendation 5 April 2012" .
+
+wsdl:citedInfoset a markup:ReferencedPublication ;
+    rdfs:label "XML Information Set (Second Edition)"@en ;
+    cit:citedEdition "XML Information Set (Second Edition), 4 February 2004" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/infoset#> ;
+    rdfs:comment "The bibliographic sentence says 24 October 2001, revised 4 February 2004. The this-version document is the Second Edition of 4 February 2004, which is the modeled edition. The strings match. The component module imports the infoset. No owner axiom is false of the XML representation. This owner axiom is false of a description component: an element information item is an abstract description of one element."@en .
+
+<https://hiltonroscoe.com/ns/gufo/infoset#> a owl:NamedIndividual ;
+    cit:modeledEdition "XML Information Set (Second Edition), 4 February 2004" .
+
+wsdl:citedIri a markup:ReferencedPublication ;
+    rdfs:label "RFC 3987"@en ;
+    cit:citedEdition "RFC 3987, January 2005" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/iri#> ;
+    rdfs:comment "The bibliographic entry is Internationalized Resource Identifiers (IRIs), January 2005. That is the modeled edition. The component module imports it. An endpoint address is iri:IRI. No second IRI class is declared."@en .
+
+<https://hiltonroscoe.com/ns/gufo/iri#> a owl:NamedIndividual ;
+    cit:modeledEdition "RFC 3987, January 2005" .
+
+wsdl:citedUri a markup:ReferencedPublication ;
+    rdfs:label "RFC 3986"@en ;
+    cit:citedEdition "RFC 3986, STD 66, January 2005" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/uri#> ;
+    rdfs:comment "The bibliographic entry is Uniform Resource Identifiers (URI): Generic Syntax, January 2005. That is RFC 3986, STD 66, January 2005. The IRI ontology imports this class. This ontology does not declare a second URI class."@en .
+
+<https://hiltonroscoe.com/ns/gufo/uri#> a owl:NamedIndividual ;
+    cit:modeledEdition "RFC 3986, STD 66, January 2005" .
+
+wsdl:citedXml a markup:ReferencedPublication ;
+    rdfs:label "XML 1.0"@en ;
+    cit:citedEdition "Extensible Markup Language (XML) 1.0 (Fourth Edition), 16 August 2006" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> ;
+    rdfs:comment "This owner axiom is false of a description component: xml1:Element is classified by exactly one element type. Cited Fourth Edition, 16 August 2006. Modeled Fifth Edition, 26 November 2008. Not an import. Not a subclass. markup:alignsWith names that axiom."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xml#> a owl:NamedIndividual ;
+    cit:modeledEdition "XML 1.0 (Fifth Edition, 26 November 2008)" .
+
+wsdl:citedNamespaces a markup:ReferencedPublication ;
+    rdfs:label "Namespaces in XML"@en ;
+    cit:citedEdition "Namespaces in XML (Second Edition), 16 August 2006" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns#> ;
+    rdfs:comment "Cited Second Edition, 16 August 2006. Modeled Third Edition, 8 December 2009. Not an import. QName resolution is a procedure OWL 2 DL cannot state."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns#> a owl:NamedIndividual ;
+    cit:modeledEdition "Namespaces in XML 1.0 (Third Edition, 8 December 2009)" .
+
+wsdl:citedSoap a markup:ReferencedPublication ;
+    rdfs:label "SOAP 1.2 Part 1"@en ;
+    cit:citedEdition "SOAP Version 1.2 Part 1: Messaging Framework (Second Edition), 27 April 2007" ;
+    rdfs:comment "The catalog edge is a citation, not an import. https://hiltonroscoe.com/ns/gufo/soap# is not imported. The SOAP spine does not state a modeled-edition sentence, so this record does not point cit:modeledBy at it. No SOAP envelope, header, body, or fault message class is declared in this namespace. The WSDL SOAP binding extension stays a WSDL component."@en .
+
+wsdl:citedXLink a markup:ReferencedPublication ;
+    rdfs:label "XLink 1.0"@en ;
+    cit:citedEdition "XML Linking Language (XLink) Version 1.0, 27 June 2001" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xlink#> ;
+    rdfs:comment "Cited XLink 1.0, 27 June 2001. The XLink ontology models XML Linking Language (XLink) Version 1.1, W3C Recommendation 6 May 2010. T2. Not an import."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xlink#> a owl:NamedIndividual ;
+    cit:modeledEdition "XML Linking Language (XLink) Version 1.1, W3C Recommendation 6 May 2010" .
+
+wsdl:citedCharmod a markup:ReferencedPublication ;
+    rdfs:label "Character Model"@en ;
+    cit:citedEdition "Character Model for the World Wide Web 1.0: Fundamentals, W3C Recommendation 15 February 2005" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/charmod#> ;
+    rdfs:comment "The editions match. This recommendation does not define a character class. T4. Citation. Not an import."@en .
+
+<https://hiltonroscoe.com/ns/gufo/charmod#> a owl:NamedIndividual ;
+    cit:modeledEdition "Character Model for the World Wide Web 1.0: Fundamentals, W3C Recommendation 15 February 2005" .
+
+wsdl:citedXPointer a markup:ReferencedPublication ;
+    rdfs:label "XPointer Framework"@en ;
+    cit:citedEdition "XPointer Framework, 25 March 2003" ;
+    rdfs:comment "The fragment-identifier grammar is a character-level syntax. OWL 2 DL cannot state that grammar. Not an import."@en .
+
+wsdl:citedCoreProposed a markup:ReferencedPublication ;
+    rdfs:label "WSDL 2.0 Part 1 Proposed Recommendation"@en ;
+    cit:citedEdition "Web Services Description Language (WSDL) Version 2.0 Part 1: Core Language, W3C Proposed Recommendation 23 May 2007" ;
+    rdfs:comment "Earlier edition of the core recommendation. Cited and not imported. The modeled text is the Recommendation of 26 June 2007."@en .
+
+wsdl:citedAdjunctsProposed a markup:ReferencedPublication ;
+    rdfs:label "WSDL 2.0 Part 2 Proposed Recommendation"@en ;
+    cit:citedEdition "Web Services Description Language (WSDL) Version 2.0 Part 2: Adjuncts, W3C Proposed Recommendation 23 May 2007" ;
+    rdfs:comment "Earlier edition of the adjuncts recommendation. Cited and not imported. The modeled text is the Recommendation of 26 June 2007."@en .
+
+wsdl:citedRfc2119 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2119"@en ;
+    cit:citedEdition "RFC 2119, March 1997" ;
+    rdfs:comment "Requirement keywords. No ontology of this RFC is in the family."@en .
+
+wsdl:citedRfc3023 a markup:ReferencedPublication ;
+    rdfs:label "RFC 3023"@en ;
+    cit:citedEdition "RFC 3023, XML Media Types, January 2001" ;
+    rdfs:comment "Cited for the application/xml media-type rules. No ontology of this RFC is imported. application/wsdl+xml is the registration in this recommendation."@en .

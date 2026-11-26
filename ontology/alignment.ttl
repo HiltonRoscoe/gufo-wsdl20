@@ -1,0 +1,31 @@
+@prefix wsdl: <https://hiltonroscoe.com/ns/gufo/wsdl#> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Alignment only. This module does not import XML, Namespaces, XML Schema, or SOAP.
+# markup:alignsWith is not redeclared.
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#alignment> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/wsdl#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    rdfs:label "WSDL 2.0 alignment"@en ;
+    rdfs:comment """
+        The description component aligns with the XML element that spells it.
+        Cited edition: Extensible Markup Language (XML) 1.0 (Fourth Edition), 16 August 2006.
+        Modeled edition: XML 1.0 (Fifth Edition, 26 November 2008).
+        T2. Not an import and not a subclass.
+        This owner axiom is false of wsdl:Description: xml1:Element is classified by exactly one element type.
+    """@en .
+
+xml1:Element a owl:NamedIndividual ;
+    rdfs:comment "The element class of XML 1.0 (Fifth Edition, 26 November 2008). This individual is the alignment target. This module does not import that ontology and does not subclass the element."@en .
+
+wsdl:Description markup:alignsWith xml1:Element .
+
+[ a owl:Axiom ;
+    owl:annotatedSource wsdl:Description ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xml1:Element ;
+    rdfs:comment "This owner axiom is false: xml1:Element is classified by exactly one element type. A description component is not an element. Cited XML 1.0 Fourth Edition, 16 August 2006. Modeled XML 1.0 (Fifth Edition, 26 November 2008). Not a subclass."@en ] .

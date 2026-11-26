@@ -1,0 +1,123 @@
+@prefix wsdl: <https://hiltonroscoe.com/ns/gufo/wsdl#> .
+@prefix iri: <https://hiltonroscoe.com/ns/gufo/iri#> .
+@prefix uri: <https://hiltonroscoe.com/ns/gufo/uri#> .
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#components-cq> a owl:Ontology ;
+    dc:title "WSDL 2.0 component competency questions"@en ;
+    rdfs:comment "Positive counts for the example description. Negatives are inconsistency probes or disjointness. No expected count of 0."@en .
+
+wsdl:cq-address-is-iri a cq:Question ;
+    cq:id "endpoint-address-is-iri" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX wsdl: <https://hiltonroscoe.com/ns/gufo/wsdl#>
+        PREFIX iri: <https://hiltonroscoe.com/ns/gufo/iri#>
+        SELECT ?address WHERE {
+            wsdl:exampleEndpoint wsdl:endpointAddress ?address .
+            ?address a iri:IRI .
+        }
+        """ .
+
+wsdl:cq-service-implements a cq:Question ;
+    cq:id "service-implements-interface" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX wsdl: <https://hiltonroscoe.com/ns/gufo/wsdl#>
+        SELECT ?interface WHERE {
+            wsdl:exampleService a wsdl:Service ;
+                wsdl:implementsInterface ?interface .
+            ?interface a wsdl:Interface .
+        }
+        """ .
+
+wsdl:cq-pattern a cq:Question ;
+    cq:id "operation-uses-in-out" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX wsdl: <https://hiltonroscoe.com/ns/gufo/wsdl#>
+        SELECT ?pattern WHERE {
+            wsdl:exampleBook wsdl:messageExchangePattern ?pattern .
+            ?pattern a wsdl:MessageExchangePattern .
+            FILTER (?pattern = wsdl:InOut)
+        }
+        """ .
+
+wsdl:cq-soap-is-binding a cq:Question ;
+    cq:id "soap-binding-is-a-binding" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX wsdl: <https://hiltonroscoe.com/ns/gufo/wsdl#>
+        SELECT ?binding WHERE {
+            ?binding a wsdl:SoapBinding , wsdl:Binding .
+            FILTER (?binding = wsdl:exampleSoap)
+        }
+        """ .
+
+wsdl:cq-defines a cq:Question ;
+    cq:id "recommendation-defines-language" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX wsdl: <https://hiltonroscoe.com/ns/gufo/wsdl#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        SELECT ?language WHERE {
+            wsdl:Wsdl20Recommendation a markup:Recommendation ;
+                markup:defines ?language .
+            ?language a wsdl:WsdlLanguage .
+        }
+        """ .
+
+wsdl:cq-description-not-interface a cq:Question ;
+    cq:id "description-is-not-an-interface" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix wsdl: <https://hiltonroscoe.com/ns/gufo/wsdl#> .
+        wsdl:exampleReservation a wsdl:Interface .
+        """ .
+
+wsdl:cq-description-not-item a cq:Question ;
+    cq:id "description-is-not-an-element-item" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix wsdl: <https://hiltonroscoe.com/ns/gufo/wsdl#> .
+        @prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+        wsdl:exampleReservation a infoset:ElementInformationItem .
+        """ .
+
+wsdl:cq-disjoint-description-interface a cq:Question ;
+    cq:id "description-disjoint-interface" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left wsdl:Description ;
+    cq:right wsdl:Interface .
+
+wsdl:cq-disjoint-bindings a cq:Question ;
+    cq:id "soap-binding-disjoint-http-binding" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left wsdl:SoapBinding ;
+    cq:right wsdl:HttpBinding .
+
+wsdl:cq-disjoint-item a cq:Question ;
+    cq:id "description-disjoint-element-item" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left wsdl:Description ;
+    cq:right infoset:ElementInformationItem .

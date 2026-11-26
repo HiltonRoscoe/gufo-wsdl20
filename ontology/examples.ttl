@@ -1,0 +1,62 @@
+@prefix wsdl: <https://hiltonroscoe.com/ns/gufo/wsdl#> .
+@prefix uri: <https://hiltonroscoe.com/ns/gufo/uri#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#examples> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/wsdl#adjuncts> ;
+    rdfs:label "WSDL 2.0 examples"@en ;
+    rdfs:comment "One description, one interface, one in-out operation, one SOAP binding, one service, and one endpoint. The endpoint address is a URI, hence an IRI."@en .
+
+wsdl:Wsdl20Recommendation a markup:Recommendation ;
+    rdfs:label "WSDL 2.0"@en ;
+    markup:defines wsdl:Wsdl20Language .
+
+wsdl:Wsdl20Language a wsdl:WsdlLanguage ;
+    rdfs:label "WSDL 2.0 language"@en .
+
+wsdl:exampleReservation a wsdl:Description ;
+    wsdl:targetNamespace wsdl:exampleNamespace ;
+    wsdl:hasInterface wsdl:exampleInterface ;
+    wsdl:hasBinding wsdl:exampleSoap ;
+    wsdl:hasService wsdl:exampleService .
+
+wsdl:exampleNamespace a uri:URI ;
+    rdfs:label "http://example.invalid/reservation"@en .
+
+wsdl:exampleInterface a wsdl:Interface ;
+    wsdl:componentName "reservation" ;
+    wsdl:hasInterfaceOperation wsdl:exampleBook .
+
+wsdl:exampleBook a wsdl:InterfaceOperation ;
+    wsdl:componentName "book" ;
+    wsdl:messageExchangePattern wsdl:InOut ;
+    wsdl:hasMessageReference wsdl:exampleRequest .
+
+wsdl:exampleRequest a wsdl:InterfaceMessageReference ;
+    wsdl:messageLabel "In" ;
+    wsdl:messageDirection wsdl:InDirection ;
+    wsdl:messageContentModel wsdl:ElementContent .
+
+wsdl:exampleSoap a wsdl:SoapBinding ;
+    wsdl:componentName "reservationSoap" ;
+    wsdl:bindingInterface wsdl:exampleInterface ;
+    wsdl:bindingTypeIri wsdl:exampleSoapType ;
+    wsdl:soapVersion "http://www.w3.org/2003/05/soap-envelope"^^<http://www.w3.org/2001/XMLSchema#anyURI> .
+
+wsdl:exampleSoapType a uri:URI ;
+    rdfs:label "http://www.w3.org/ns/wsdl/soap"@en .
+
+wsdl:exampleService a wsdl:Service ;
+    wsdl:componentName "reservationService" ;
+    wsdl:implementsInterface wsdl:exampleInterface ;
+    wsdl:hasEndpoint wsdl:exampleEndpoint .
+
+wsdl:exampleEndpoint a wsdl:Endpoint ;
+    wsdl:componentName "reservationEndpoint" ;
+    wsdl:endpointBinding wsdl:exampleSoap ;
+    wsdl:endpointAddress wsdl:exampleAddress .
+
+wsdl:exampleAddress a uri:URI ;
+    rdfs:label "http://example.invalid/reservation/book"@en .

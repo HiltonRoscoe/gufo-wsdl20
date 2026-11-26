@@ -1,0 +1,970 @@
+FILE references/REC-wsdl20-20070626.html
+SECTIONS
+web-services-description-language-wsdl-version-2-0-part-1-core-language		  Web Services Description Language (WSDL) Version 2.0 Part 1: Core Language
+w3c-recommendation-26-june-2007	web-services-description-language-wsdl-version-2-0-part-1-core-language	  W3C Recommendation 26 June 2007
+abstract	web-services-description-language-wsdl-version-2-0-part-1-core-language	  Abstract
+status-of-this-document	web-services-description-language-wsdl-version-2-0-part-1-core-language	  Status of this Document
+table-of-contents	web-services-description-language-wsdl-version-2-0-part-1-core-language	  Table of Contents
+appendices	table-of-contents	  Appendices
+1-introduction	web-services-description-language-wsdl-version-2-0-part-1-core-language	  1. Introduction
+1-1-service-description	1-introduction	  1.1 Service Description
+1-2-the-meaning-of-a-service-description	1-introduction	  1.2 The Meaning of a Service Description
+1-3-document-conformance	1-introduction	  1.3 Document Conformance
+1-4-notational-conventions	1-introduction	  1.4 Notational Conventions
+1-4-1-rfc-2119-keywords	1-4-notational-conventions	  1.4.1 RFC 2119 Keywords
+1-4-2-rfc-3986-namespaces	1-4-notational-conventions	  1.4.2 RFC 3986 Namespaces
+1-4-3-xml-schema-anyuri	1-4-notational-conventions	  1.4.3 XML Schema anyURI
+1-4-4-prefixes-and-namespaces-used-in-this-specification	1-4-notational-conventions	  1.4.4 Prefixes and Namespaces Used in This Specification
+tabprefns	1-4-notational-conventions	  1.4.5 Terms Used in This Specification
+1-4-6-xml-information-set-properties	1-4-notational-conventions	  1.4.6 XML Information Set Properties
+1-4-7-wsdl-2-0-component-model-properties	1-4-notational-conventions	  1.4.7 WSDL 2.0 Component Model Properties
+1-4-8-z-notation	1-4-notational-conventions	  1.4.8 Z Notation
+1-4-9-bnf-pseudo-schemas	1-4-notational-conventions	  1.4.9 BNF Pseudo-Schemas
+1-4-10-assertions	1-4-notational-conventions	  1.4.10 Assertions
+2-component-model	web-services-description-language-wsdl-version-2-0-part-1-core-language	  2. Component Model
+zed-OPTIONAL	2-component-model	  2.1 Description
+2-1-1-the-description-component	zed-OPTIONAL	  2.1.1 The Description Component
+zed-DescriptionCM	zed-OPTIONAL	  2.1.2 XML Representation of Description Component
+Description-1005	zed-DescriptionCM	  2.1.2.1  targetNamespace   attribute information item 
+Description-1006	zed-OPTIONAL	  2.1.3 Mapping Description's XML Representation to Component Properties
+Types-1008	2-component-model	  2.2 Interface
+2-2-1-the-interface-component	Types-1008	  2.2.1 The Interface Component
+zed-InterfaceCM	Types-1008	  2.2.2 XML Representation of Interface Component
+2-2-2-1-name-attribute-information-item-with-interface-owner-element	zed-InterfaceCM	  2.2.2.1  name   attribute information item  with  interface  [owner element]
+2-2-2-2-extends-attribute-information-item	zed-InterfaceCM	  2.2.2.2  extends   attribute information item 
+Interface-1011	zed-InterfaceCM	  2.2.2.3  styleDefault   attribute information item 
+Interface-1012	Types-1008	  2.2.3 Mapping Interface's XML Representation to Component Properties
+tab_Interface_Mapping	2-component-model	  2.3 Interface Fault
+2-3-1-the-interface-fault-component	tab_Interface_Mapping	  2.3.1 The Interface Fault Component
+zed-InterfaceFaultCM	tab_Interface_Mapping	  2.3.2 XML Representation of Interface Fault Component
+2-3-2-1-name-attribute-information-item-with-fault-owner-element	zed-InterfaceFaultCM	  2.3.2.1  name   attribute information item  with  fault  [owner element]
+2-3-2-2-element-attribute-information-item-with-fault-owner-element	zed-InterfaceFaultCM	  2.3.2.2  element   attribute information item  with  fault  [owner element]
+2-3-3-mapping-interface-fault-s-xml-representation-to-component-properties	tab_Interface_Mapping	  2.3.3 Mapping Interface Fault's XML Representation to Component Properties
+InterfaceFault-1017	2-component-model	  2.4 Interface Operation
+2-4-1-the-interface-operation-component	InterfaceFault-1017	  2.4.1 The Interface Operation Component
+zed-InterfaceOperationCM	2-4-1-the-interface-operation-component	  2.4.1.1 Message Exchange Pattern
+zed-MessageExchangePattern	2-4-1-the-interface-operation-component	  2.4.1.2 Operation Style
+InterfaceOperation-1023	InterfaceFault-1017	  2.4.2 XML Representation of Interface Operation Component
+2-4-2-1-name-attribute-information-item-with-operation-owner-element	InterfaceOperation-1023	  2.4.2.1  name   attribute information item  with  operation  [owner element]
+2-4-2-2-pattern-attribute-information-item-with-operation-owner-element	InterfaceOperation-1023	  2.4.2.2  pattern   attribute information item  with  operation  [owner element]
+2-4-2-3-style-attribute-information-item-with-operation-owner-element	InterfaceOperation-1023	  2.4.2.3  style   attribute information item  with  operation  [owner element]
+2-4-3-mapping-interface-operation-s-xml-representation-to-component-properties	InterfaceFault-1017	  2.4.3 Mapping Interface Operation's XML Representation to Component Properties
+tab_InterfaceOperation_Mapping	2-component-model	  2.5 Interface Message Reference
+2-5-1-the-interface-message-reference-component	tab_InterfaceOperation_Mapping	  2.5.1 The Interface Message Reference Component
+zed-InterfaceMessageReferenceCM	tab_InterfaceOperation_Mapping	  2.5.2 XML Representation of Interface Message Reference Component
+2-5-2-1-messagelabel-attribute-information-item-with-input-or-output-owner-element	zed-InterfaceMessageReferenceCM	  2.5.2.1  messageLabel   attribute information item  with  input  or  output  [owner element]
+2-5-2-2-element-attribute-information-item-with-input-or-output-owner-element	zed-InterfaceMessageReferenceCM	  2.5.2.2  element   attribute information item  with  input  or  output  [owner element]
+2-5-3-mapping-interface-message-reference-s-xml-representation-to-component-properties	tab_InterfaceOperation_Mapping	  2.5.3 Mapping Interface Message Reference's XML Representation to Component Properties
+InterfaceMessageReference-1036	2-component-model	  2.6 Interface Fault Reference
+2-6-1-the-interface-fault-reference-component	InterfaceMessageReference-1036	  2.6.1 The Interface Fault Reference Component
+zed-InterfaceFaultReferenceCM	InterfaceMessageReference-1036	  2.6.2 XML Representation of Interface Fault Reference
+2-6-2-1-ref-attribute-information-item-with-infault-or-outfault-owner-element	zed-InterfaceFaultReferenceCM	  2.6.2.1  ref   attribute information item  with  infault , or  outfault  [owner element]
+2-6-2-2-messagelabel-attribute-information-item-with-infault-or-outfault-owner-element	zed-InterfaceFaultReferenceCM	  2.6.2.2  messageLabel   attribute information item  with  infault , or  outfault  [owner element]
+InterfaceFaultReference-1040	InterfaceMessageReference-1036	  2.6.3 Mapping Interface Fault Reference's XML Representation to Component Properties
+tab_InterfaceFaultReference_Mapping	2-component-model	  2.7 Binding
+2-7-1-the-binding-component	tab_InterfaceFaultReference_Mapping	  2.7.1 The Binding Component
+zed-BindingCM	tab_InterfaceFaultReference_Mapping	  2.7.2 XML Representation of Binding Component
+2-7-2-1-name-attribute-information-item-with-binding-owner-element	zed-BindingCM	  2.7.2.1  name   attribute information item  with  binding  [owner element]
+2-7-2-2-interface-attribute-information-item-with-binding-owner-element	zed-BindingCM	  2.7.2.2  interface   attribute information item  with  binding  [owner element]
+2-7-2-3-type-attribute-information-item-with-binding-owner-element	zed-BindingCM	  2.7.2.3  type   attribute information item  with  binding  [owner element]
+2-7-2-4-binding-extension-elements	zed-BindingCM	  2.7.2.4 Binding extension elements
+2-7-3-mapping-binding-s-xml-representation-to-component-properties	tab_InterfaceFaultReference_Mapping	  2.7.3 Mapping Binding's XML Representation to Component Properties
+tab_Binding_Mapping	2-component-model	  2.8 Binding Fault
+2-8-1-the-binding-fault-component	tab_Binding_Mapping	  2.8.1 The Binding Fault Component
+zed-BindingFaultCM	tab_Binding_Mapping	  2.8.2 XML Representation of Binding Fault Component
+2-8-2-1-ref-attribute-information-item-with-fault-owner-element	zed-BindingFaultCM	  2.8.2.1  ref   attribute information item  with  fault  [owner element]
+2-8-2-2-binding-fault-extension-elements	zed-BindingFaultCM	  2.8.2.2 Binding Fault extension elements
+2-8-3-mapping-binding-fault-s-xml-representation-to-component-properties	tab_Binding_Mapping	  2.8.3 Mapping Binding Fault's XML Representation to Component Properties
+tab_Binding_Fault_Mapping	2-component-model	  2.9 Binding Operation
+2-9-1-the-binding-operation-component	tab_Binding_Fault_Mapping	  2.9.1 The Binding Operation Component
+zed-BindingOperationCM	tab_Binding_Fault_Mapping	  2.9.2 XML Representation of Binding Operation Component
+2-9-2-1-ref-attribute-information-item-with-operation-owner-element	zed-BindingOperationCM	  2.9.2.1  ref   attribute information item  with  operation  [owner element]
+2-9-2-2-binding-operation-extension-elements	zed-BindingOperationCM	  2.9.2.2 Binding Operation extension elements
+2-9-3-mapping-binding-operation-s-xml-representation-to-component-properties	tab_Binding_Fault_Mapping	  2.9.3 Mapping Binding Operation's XML Representation to Component Properties
+tab_Binding_Operation_Mapping	2-component-model	  2.10 Binding Message Reference
+2-10-1-the-binding-message-reference-component	tab_Binding_Operation_Mapping	  2.10.1 The Binding Message Reference Component
+zed-BindingMessageReferenceCM	tab_Binding_Operation_Mapping	  2.10.2 XML Representation of Binding Message Reference Component
+2-10-2-1-messagelabel-attribute-information-item-with-input-or-output-owner-element	zed-BindingMessageReferenceCM	  2.10.2.1  messageLabel   attribute information item  with  input  or  output  [owner element]
+2-10-2-2-binding-message-reference-extension-elements	zed-BindingMessageReferenceCM	  2.10.2.2 Binding Message Reference extension elements
+2-10-3-mapping-binding-message-reference-s-xml-representation-to-component-properties	tab_Binding_Operation_Mapping	  2.10.3 Mapping Binding Message Reference's XML Representation to Component Properties
+tab_Binding_Message_Reference_Mapping	2-component-model	  2.11 Binding Fault Reference
+2-11-1-the-binding-fault-reference-component	tab_Binding_Message_Reference_Mapping	  2.11.1 The Binding Fault Reference Component
+zed-BindingFaultReferenceCM	tab_Binding_Message_Reference_Mapping	  2.11.2 XML Representation of Binding Fault Reference Component
+2-11-2-1-ref-attribute-information-item-with-infault-or-outfault-owner-element	zed-BindingFaultReferenceCM	  2.11.2.1  ref   attribute information item  with  infault  or  outfault  [owner element]
+2-11-2-2-messagelabel-attribute-information-item-with-infault-or-outfault-owner-element	zed-BindingFaultReferenceCM	  2.11.2.2  messageLabel   attribute information item  with  infault  or  outfault  [owner element]
+2-11-2-3-binding-fault-reference-extension-elements	zed-BindingFaultReferenceCM	  2.11.2.3 Binding Fault Reference extension elements
+2-11-3-mapping-binding-fault-reference-s-xml-representation-to-component-properties	tab_Binding_Message_Reference_Mapping	  2.11.3 Mapping Binding Fault Reference's XML Representation to Component Properties
+tab_Binding_Fault_Reference_Mapping	2-component-model	  2.12 Service
+2-12-1-the-service-component	tab_Binding_Fault_Reference_Mapping	  2.12.1 The Service Component
+zed-ServiceCM	tab_Binding_Fault_Reference_Mapping	  2.12.2 XML Representation of Service Component
+2-12-2-1-name-attribute-information-item-with-service-owner-element	zed-ServiceCM	  2.12.2.1  name   attribute information item  with  service  [owner element]
+2-12-2-2-interface-attribute-information-item-with-service-owner-element	zed-ServiceCM	  2.12.2.2  interface   attribute information item  with  service  [owner element]
+2-12-3-mapping-service-s-xml-representation-to-component-properties	tab_Binding_Fault_Reference_Mapping	  2.12.3 Mapping Service's XML Representation to Component Properties
+tab_Service_Mapping	2-component-model	  2.13 Endpoint
+2-13-1-the-endpoint-component	tab_Service_Mapping	  2.13.1 The Endpoint Component
+zed-EndpointCM	tab_Service_Mapping	  2.13.2 XML Representation of Endpoint Component
+2-13-2-1-name-attribute-information-item-with-endpoint-owner-element	zed-EndpointCM	  2.13.2.1  name   attribute information item  with  endpoint  [owner element]
+2-13-2-2-binding-attribute-information-item-with-endpoint-owner-element	zed-EndpointCM	  2.13.2.2  binding   attribute information item  with  endpoint  [owner element]
+2-13-2-3-address-attribute-information-item-with-endpoint-owner-element	zed-EndpointCM	  2.13.2.3  address   attribute information item  with  endpoint  [owner element]
+2-13-2-4-endpoint-extension-elements	zed-EndpointCM	  2.13.2.4 Endpoint extension elements
+2-13-3-mapping-endpoint-s-xml-representation-to-component-properties	tab_Service_Mapping	  2.13.3 Mapping Endpoint's XML Representation to Component Properties
+tab_Endpoint_Mapping	2-component-model	  2.14 XML Schema 1.0 Simple Types Used in the Component Model
+zed-Boolean	2-component-model	  2.15 Equivalence of Components
+Equivalence-1063	2-component-model	  2.16 Symbol Spaces
+property-.name	2-component-model	  2.17 QName resolution
+QName-resolution-1064	2-component-model	  2.18 Comparing URIs and IRIs
+Compare-URI-IRI-1065	web-services-description-language-wsdl-version-2-0-part-1-core-language	  3. Types
+3-1-using-w3c-xml-schema-definition-language	Compare-URI-IRI-1065	  3.1 Using W3C XML Schema Definition Language
+tab_SchemaVisibility	3-1-using-w3c-xml-schema-definition-language	  3.1.1 Importing XML Schema
+Description-1068	tab_SchemaVisibility	  3.1.1.1  namespace   attribute information item 
+Schema-1070	tab_SchemaVisibility	  3.1.1.2  schemaLocation   attribute information item 
+3-1-2-inlining-xml-schema	3-1-using-w3c-xml-schema-definition-language	  3.1.2 Inlining XML Schema
+Schema-1073	3-1-using-w3c-xml-schema-definition-language	  3.1.3 References to Element Declarations and Type Definitions
+3-2-using-other-schema-languages	Compare-URI-IRI-1065	  3.2 Using Other Schema Languages
+Schema-1076	Compare-URI-IRI-1065	  3.3 Describing Messages that Refer to Services and Endpoints
+3-3-1-wsdlx-interface-attribute-information-item	Schema-1076	  3.3.1  wsdlx:interface   attribute information item 
+Types-1077	Schema-1076	  3.3.2  wsdlx:binding   attribute information item 
+Types-1078	Schema-1076	  3.3.3  wsdlx:interface  and  wsdlx:binding  Consistency
+Schema-1079	Schema-1076	  3.3.4 Use of  wsdlx:interface  and  wsdlx:binding  with  xs:anyURI 
+4-modularizing-wsdl-2-0-descriptions	web-services-description-language-wsdl-version-2-0-part-1-core-language	  4. Modularizing WSDL 2.0 descriptions
+4-1-including-descriptions	4-modularizing-wsdl-2-0-descriptions	  4.1 Including Descriptions
+4-1-1-location-attribute-information-item-with-include-owner-element	4-1-including-descriptions	  4.1.1  location   attribute information item  with  include  [owner element]
+Include-1081	4-modularizing-wsdl-2-0-descriptions	  4.2 Importing Descriptions
+Import-1083	Include-1081	  4.2.1  namespace   attribute information item 
+Import-1086	Include-1081	  4.2.2  location   attribute information item  with  import  [owner element]
+4-3-extensions	4-modularizing-wsdl-2-0-descriptions	  4.3 Extensions
+ImportInclude-1087	web-services-description-language-wsdl-version-2-0-part-1-core-language	  5. Documentation
+6-language-extensibility	web-services-description-language-wsdl-version-2-0-part-1-core-language	  6. Language Extensibility
+Extension-1088	6-language-extensibility	  6.1 Element-based Extensibility
+exttype	Extension-1088	  6.1.1 Mandatory extensions
+Extensibility-1091	Extension-1088	  6.1.2  required   attribute information item 
+6-2-attribute-based-extensibility	6-language-extensibility	  6.2 Attribute-based Extensibility
+6-3-extensibility-semantics	6-language-extensibility	  6.3 Extensibility Semantics
+7-locating-wsdl-2-0-documents	web-services-description-language-wsdl-version-2-0-part-1-core-language	  7. Locating WSDL 2.0 Documents
+Location-1092	7-locating-wsdl-2-0-documents	  7.1  wsdli:wsdlLocation   attribute information item 
+Location-1094	web-services-description-language-wsdl-version-2-0-part-1-core-language	  8. Conformance
+8-1-xml-information-set-conformance	Location-1094	  8.1 XML Information Set Conformance
+9-xml-syntax-summary-non-normative	web-services-description-language-wsdl-version-2-0-part-1-core-language	  9. XML Syntax Summary (Non-Normative)
+10-references	web-services-description-language-wsdl-version-2-0-part-1-core-language	  10. References
+10-1-normative-references	10-references	  10.1 Normative References
+WSDL-PART2	10-references	  10.2 Informative References
+Fuzz2000	web-services-description-language-wsdl-version-2-0-part-1-core-language	  A. The application/wsdl+xml Media Type
+a-1-registration	Fuzz2000	  A.1 Registration
+a-2-fragment-identifiers	Fuzz2000	  A.2 Fragment Identifiers
+zed-ComponentToDesignator	a-2-fragment-identifiers	  A.2.1 The Description Component
+zed-wsdlDescription	a-2-fragment-identifiers	  A.2.2 The Element Declaration Component
+zed-wsdlElementDeclaration	a-2-fragment-identifiers	  A.2.3 The Type Definition Component
+zed-wsdlTypeDefinition	a-2-fragment-identifiers	  A.2.4 The Interface Component
+zed-wsdlInterface	a-2-fragment-identifiers	  A.2.5 The Interface Fault Component
+zed-wsdlInterfaceFault	a-2-fragment-identifiers	  A.2.6 The Interface Operation Component
+zed-wsdlInterfaceOperation	a-2-fragment-identifiers	  A.2.7 The Interface Message Reference Component
+zed-wsdlInterfaceMessageReference	a-2-fragment-identifiers	  A.2.8 The Interface Fault Reference Component
+zed-wsdlInterfaceFaultReference	a-2-fragment-identifiers	  A.2.9 The Binding Component
+zed-BindingInterfaceDesignator	a-2-fragment-identifiers	  A.2.10 The Binding Fault Component
+zed-wsdlBindingFault	a-2-fragment-identifiers	  A.2.11 The Binding Operation Component
+zed-wsdlBindingOperation	a-2-fragment-identifiers	  A.2.12 The Binding Message Reference Component
+zed-wsdlBindingMessageReference	a-2-fragment-identifiers	  A.2.13 The Binding Fault Reference Component
+zed-wsdlBindingFaultReference	a-2-fragment-identifiers	  A.2.14 The Service Component
+zed-wsdlService	a-2-fragment-identifiers	  A.2.15 The Endpoint Component
+zed-wsdlEndpoint	a-2-fragment-identifiers	  A.2.16 Extension Components
+zed-wsdlExtension	Fuzz2000	  A.3 Security considerations
+b-acknowledgements-non-normative	web-services-description-language-wsdl-version-2-0-part-1-core-language	  B. Acknowledgements (Non-Normative)
+c-iri-references-for-wsdl-2-0-components-non-normative	web-services-description-language-wsdl-version-2-0-part-1-core-language	  C. IRI-References for WSDL 2.0 Components (Non-Normative)
+c-1-wsdl-2-0-iris	c-iri-references-for-wsdl-2-0-components-non-normative	  C.1 WSDL 2.0 IRIs
+c-2-canonical-form-for-wsdl-2-0-component-designators	c-iri-references-for-wsdl-2-0-components-non-normative	  C.2 Canonical Form for WSDL 2.0 Component Designators
+CanonFragId-1103	c-iri-references-for-wsdl-2-0-components-non-normative	  C.3 Example
+iri-ref-example-iris	web-services-description-language-wsdl-version-2-0-part-1-core-language	  D. Component Summary (Non-Normative)
+component-summary	web-services-description-language-wsdl-version-2-0-part-1-core-language	  E. Assertion Summary (Non-Normative)
+PRODUCTIONS
+PROVISIONS
+1-4-1-rfc-2119-keywords	MUST	The keywords “MUST”, “MUST NOT”, “REQUIRED”, “SHALL”, “SHALL NOT”, “SHOULD”, “SHOULD NOT”, “RECOMMENDED”, “MAY”, and “OPTIONAL” in this document are to be interpreted as described in RFC 2119 [ IETF RFC 2119 ].
+1-4-10-assertions	MAY	The assertion identifiers MAY be used by implementations of this specification for any purpose, e.g.
+2-component-model	REQUIRED	Such properties are marked as REQUIRED, whereas those that are not required to be present are marked as OPTIONAL.
+2-component-model	OPTIONAL	In order to simplify the presentation of the rules that deal with sets of components, for all OPTIONAL properties whose type is a set, the absence of such a property from a component MUST be treated as semantically equivalent to the presence of a property with the same name and whose value is the empty set.
+2-component-model	OPTIONAL	In other words, every OPTIONAL set-valued property MUST be assumed to have the empty set as its default value, to be used in case the property is absent.
+2-1-1-the-description-component	OPTIONAL	The properties of the Description component are as follows: { interfaces } OPTIONAL.
+2-1-1-the-description-component	OPTIONAL	{ bindings } OPTIONAL.
+2-1-1-the-description-component	OPTIONAL	{ services } OPTIONAL.
+2-1-1-the-description-component	OPTIONAL	{ element declarations } OPTIONAL.
+2-1-1-the-description-component	REQUIRED	{ type definitions } REQUIRED.
+2-1-1-the-description-component	MUST	However, any WSDL 2.0 document that contains component definitions that refer by QName to WSDL 2.0 components that belong to a different namespace MUST contain a wsdl:import element information item for that namespace (see 4.2 Importing Descriptions ).
+2-1-1-the-description-component	MAY	In addition to WSDL 2.0 components and type system components, additional extension components MAY be added via extensibility 6.
+2-1-1-the-description-component	MAY	Further, additional properties to WSDL 2.0 and type system components MAY also be added via extensibility.
+zed-DescriptionCM	SHOULD	The value of the targetNamespace attribute information item SHOULD be dereferencable.
+zed-DescriptionCM	SHOULD	† It SHOULD resolve to a human or machine processable document that directly or indirectly defines the intended semantics of those components.
+zed-DescriptionCM	MAY	† It MAY resolve to a WSDL 2.0 document that provides service description information for that namespace.
+zed-DescriptionCM	SHOULD	† If a WSDL 2.0 document is split into multiple WSDL 2.0 documents (which may be combined as needed via 4.1 Including Descriptions ), then the targetNamespace attribute information item SHOULD resolve to a master WSDL 2.0 document that includes all the WSDL 2.0 documents needed for that service description.
+zed-DescriptionCM	MUST	That is, if two distinct components of the same kind ( Interface , Binding , etc.) are in the same target namespace, then their QNames MUST be unique.
+zed-DescriptionCM	MAY	However, different kinds of components (e.g., an Interface component and a Binding component) MAY have the same QName.
+zed-DescriptionCM	REQUIRED	One or more attribute information item s amongst its [attributes] as follows: A REQUIRED targetNamespace attribute information item as described below in 2.1.2.1 targetNamespace attribute information item .
+zed-DescriptionCM	OPTIONAL	An OPTIONAL types element information item (see 3.
+Description-1005	MUST	Its value MUST be an absolute IRI (see [ IETF RFC 3987 ]) and should be dereferencable.
+Description-1006	MAY	It MAY also include any declarations from some other type system which describes the [local name], [namespace name], [attributes] and [children] properties of an element information item .
+Description-1006	MUST	Each XML Schema element declaration MUST have a unique QName.
+Description-1006	MAY	The set MAY also include any definitions from some other type system which describes the [attributes] and [children] properties of an element information item .
+Description-1006	MUST	Each XML Schema type definition MUST have a unique QName.
+2-2-1-the-interface-component	MUST NOT	To avoid circular definitions, an interface MUST NOT appear in the set of interfaces it extends, either directly or indirectly.
+2-2-1-the-interface-component	REQUIRED	The properties of the Interface component are as follows: { name } REQUIRED.
+2-2-1-the-interface-component	OPTIONAL	{ extended interfaces } OPTIONAL.
+2-2-1-the-interface-component	OPTIONAL	{ interface faults } OPTIONAL.
+2-2-1-the-interface-component	OPTIONAL	{ interface operations } OPTIONAL.
+2-2-1-the-interface-component	MUST	For each Interface component in the { interfaces } property of a Description component, the { name } property MUST be unique.
+zed-InterfaceCM	REQUIRED	> <documentation />* [ <fault /> | <operation /> ]* </ interface > </description> The XML representation for an Interface component is an element information item with the following Infoset properties: A [local name] of interface A [namespace name] of "http://www.w3.org/ns/wsdl" One or more attribute information item s amongst its [attributes] as follows: A REQUIRED name attribute information item as described below in 2.2.2.1 name attribute information item with interface [owner element] .
+zed-InterfaceCM	OPTIONAL	An OPTIONAL extends attribute information item as described below in 2.2.2.2 extends attribute information item .
+zed-InterfaceCM	OPTIONAL	An OPTIONAL styleDefault attribute information item as described below in 2.2.2.3 styleDefault attribute information item .
+2-2-2-2-extends-attribute-information-item	MUST NOT	The list of xs:QName in an extends attribute information item MUST NOT contain duplicates.
+Interface-1011	MUST	Its value, if present, MUST contain absolute IRIs (see [ IETF RFC 3987 ]).
+Interface-1012	MUST NOT	Recall that, per 2.2.1 The Interface Component , the Interface components in the { extended interfaces } property of a given Interface component MUST NOT contain that Interface component in any of their { extended interfaces } properties, that is to say, recursive extension of interfaces is disallowed.
+2-3-1-the-interface-fault-component	MAY	An Interface Fault component describes a fault that MAY occur during invocation of an operation of the interface.
+2-3-1-the-interface-fault-component	REQUIRED	The properties of the Interface Fault component are as follows: { name } REQUIRED.
+2-3-1-the-interface-fault-component	REQUIRED	{ message content model } REQUIRED.
+2-3-1-the-interface-fault-component	OPTIONAL	{ element declaration } OPTIONAL.
+2-3-1-the-interface-fault-component	MUST	When the { message content model } property has the value #any or #none the { element declaration } property MUST be empty.
+2-3-1-the-interface-fault-component	REQUIRED	† { parent } REQUIRED.
+2-3-1-the-interface-fault-component	MUST	In cases where, due to an interface extending one or more other interfaces, two or more Interface Fault components have the same value for their { name } property, then the component models of those Interface Fault components MUST be equivalent (see 2.15 Equivalence of Components ).
+2-3-1-the-interface-fault-component	MUST NOT	Within the same Interface component, if two Interface Fault components are not equivalent then their { name } properties MUST NOT be equal.
+2-3-1-the-interface-fault-component	SHOULD	For the above reason, it is considered good practice to ensure, where necessary, that the local name of the { name } property of Interface Fault components within a namespace SHOULD be unique, thus allowing such derivation to occur without inadvertent error.
+zed-InterfaceFaultCM	REQUIRED	> <documentation />* </ fault > </interface> </description> The XML representation for an Interface Fault component is an element information item with the following Infoset properties: A [local name] of fault A [namespace name] of "http://www.w3.org/ns/wsdl" One or more attribute information item s amongst its [attributes] as follows: A REQUIRED name attribute information item as described below in 2.3.2.1 name attribute information item with fault [owner element] .
+zed-InterfaceFaultCM	OPTIONAL	An OPTIONAL element attribute information item as described below in 2.3.2.2 element attribute information item with fault [owner element] .
+2-3-3-mapping-interface-fault-s-xml-representation-to-component-properties	MUST	If the element attribute information item has a value, then it MUST resolve to an Element Declaration component from the { element declarations } property of the Description component.
+2-4-1-the-interface-operation-component	MAY	The companion specification, [ WSDL 2.0 Adjuncts ] defines a set of such patterns and defines identifying IRIs any of which MAY be used as the value of the { message exchange pattern } property.
+2-4-1-the-interface-operation-component	REQUIRED	The properties of the Interface Operation component are as follows: { name } REQUIRED.
+2-4-1-the-interface-operation-component	REQUIRED	{ message exchange pattern } REQUIRED.
+2-4-1-the-interface-operation-component	MUST	This xs:anyURI MUST be an absolute IRI (see [ IETF RFC 3987 ]).
+2-4-1-the-interface-operation-component	OPTIONAL	† { interface message references } OPTIONAL.
+2-4-1-the-interface-operation-component	OPTIONAL	{ interface fault references } OPTIONAL.
+2-4-1-the-interface-operation-component	OPTIONAL	{ style } OPTIONAL.
+2-4-1-the-interface-operation-component	MUST	(See 2.4.1.2 Operation Style .) These xs:anyURI s MUST be absolute IRIs (see [ IETF RFC 3986 ]).
+2-4-1-the-interface-operation-component	REQUIRED	† { parent } REQUIRED.
+2-4-1-the-interface-operation-component	MUST	For each Interface Operation component in the { interface operations } property of an Interface component, the { name } property MUST be unique.
+2-4-1-the-interface-operation-component	MUST	In cases where, due to an interface extending one or more other interfaces, two or more Interface Operation components have the same value for their { name } property, then the component models of those Interface Operation components MUST be equivalent (see 2.15 Equivalence of Components ).
+2-4-1-the-interface-operation-component	MUST NOT	Within the same Interface component, if two Interface Operation components are not equivalent then their { name } properties MUST NOT be equal.
+2-4-1-the-interface-operation-component	SHOULD	For the above reason, it is considered good practice to ensure, where necessary, that the { name } property of Interface Operation components within a namespace SHOULD be unique, thus allowing such derivation to occur without inadvertent error.
+zed-MessageExchangePattern	MUST	An Interface Operation component MUST satisfy the specification defined by each operation style identified by its { style } property.
+zed-MessageExchangePattern	MAY	Although a given operation style has the ability to constrain all input and output messages and faults of an operation, it MAY choose to constrain any combination thereof, e.g.
+InterfaceOperation-1023	REQUIRED	> <documentation />* [ <input /> | <output /> | <infault /> | <outfault /> ]* </ operation > </interface> </description> The XML representation for an Interface Operation component is an element information item with the following Infoset properties: A [local name] of operation A [namespace name] of "http://www.w3.org/ns/wsdl" Two or more attribute information item s amongst its [attributes] as follows: A REQUIRED name attribute information item as described below in 2.4.2.1 name attribute information item with operation [owner element] .
+InterfaceOperation-1023	OPTIONAL	An OPTIONAL pattern attribute information item as described below in 2.4.2.2 pattern attribute information item with operation [owner element] .
+InterfaceOperation-1023	OPTIONAL	An OPTIONAL style attribute information item as described below in 2.4.2.3 style attribute information item with operation [owner element] .
+2-5-1-the-interface-message-reference-component	REQUIRED	The properties of the Interface Message Reference component are as follows: { message label } REQUIRED.
+2-5-1-the-interface-message-reference-component	MUST	The value of this property MUST match the name of a placeholder message defined by the message exchange pattern.
+2-5-1-the-interface-message-reference-component	REQUIRED	† { direction } REQUIRED.
+2-5-1-the-interface-message-reference-component	MUST	† &#160; The direction MUST be the same as the direction of the message identified by the { message label } property in the { message exchange pattern } of the Interface Operation component this is contained within.
+2-5-1-the-interface-message-reference-component	REQUIRED	† { message content model } REQUIRED.
+2-5-1-the-interface-message-reference-component	OPTIONAL	{ element declaration } OPTIONAL.
+2-5-1-the-interface-message-reference-component	MUST	When the { message content model } property has the value #any or #none , the { element declaration } property MUST be empty.
+2-5-1-the-interface-message-reference-component	REQUIRED	† { parent } REQUIRED.
+2-5-1-the-interface-message-reference-component	MUST	For each Interface Message Reference component in the { interface message references } property of an Interface Operation component, its { message label } property MUST be unique.
+zed-InterfaceMessageReferenceCM	OPTIONAL	> <documentation />* </ output > </operation> </interface> </description> The XML representation for an Interface Message Reference component is an element information item with the following Infoset properties: A [local name] of input or output A [namespace name] of "http://www.w3.org/ns/wsdl" Zero or more attribute information item s amongst its [attributes] as follows: An OPTIONAL messageLabel attribute information item as described below in 2.5.2.1 messageLabel attribute information item with input or output [owner element] .
+zed-InterfaceMessageReferenceCM	OPTIONAL	An OPTIONAL element attribute information item as described below in 2.5.2.2 element attribute information item with input or output [owner element] .
+2-5-3-mapping-interface-message-reference-s-xml-representation-to-component-properties	MUST	If the messageLabel attribute information item of an interface message reference element information item is present, then its actual value MUST match the { message label } of some placeholder message with { direction } equal to the message direction.
+2-5-3-mapping-interface-message-reference-s-xml-representation-to-component-properties	MUST	† If the messageLabel attribute information item of an interface message reference element information item is absent then there MUST be a unique placeholder message with { direction } equal to the message direction.
+2-5-3-mapping-interface-message-reference-s-xml-representation-to-component-properties	MUST	If the local name is input then the message exchange pattern MUST have at least one placeholder message with direction "In".
+2-5-3-mapping-interface-message-reference-s-xml-representation-to-component-properties	MUST	† If the local name is output then the message exchange pattern MUST have at least one placeholder message with direction "Out".
+2-5-3-mapping-interface-message-reference-s-xml-representation-to-component-properties	MUST	† If the local name is infault then the message exchange pattern MUST support at least one fault in the "In" direction.
+2-5-3-mapping-interface-message-reference-s-xml-representation-to-component-properties	MUST	† If the local name is outfault then the message exchange pattern MUST support at least one fault in the "Out" direction.
+2-5-3-mapping-interface-message-reference-s-xml-representation-to-component-properties	MUST	If the element attribute information item has a value, then it MUST resolve to an Element Declaration component from the { element declarations } property of the Description component.
+2-6-1-the-interface-fault-reference-component	REQUIRED	The properties of the Interface Fault Reference component are as follows: { interface fault } REQUIRED.
+2-6-1-the-interface-fault-reference-component	REQUIRED	{ message label } REQUIRED.
+2-6-1-the-interface-fault-reference-component	MUST	The value of this property MUST match the name of a placeholder message defined by the message exchange pattern.
+2-6-1-the-interface-fault-reference-component	REQUIRED	† { direction } REQUIRED.
+2-6-1-the-interface-fault-reference-component	MUST	The direction MUST be consistent with the direction implied by the fault propagation ruleset used in the message exchange pattern of the operation.
+2-6-1-the-interface-fault-reference-component	REQUIRED	{ parent } REQUIRED.
+2-6-1-the-interface-fault-reference-component	MUST	For each Interface Fault Reference component in the { interface fault references } property of an Interface Operation component, the combination of its { interface fault } and { message label } properties MUST be unique.
+zed-InterfaceFaultReferenceCM	REQUIRED	> <documentation />* </ outfault >* </operation> </interface> </description> The XML representation for an Interface Fault Reference component is an element information item with the following Infoset properties: A [local name] of infault or outfault A [namespace name] of "http://www.w3.org/ns/wsdl" One or more attribute information item s amongst its [attributes] as follows: A REQUIRED ref attribute information item as described below in 2.6.2.1 ref attribute information item with infault, or outfault [owner element] .
+zed-InterfaceFaultReferenceCM	OPTIONAL	An OPTIONAL messageLabel attribute information item as described below in 2.6.2.2 messageLabel attribute information item with infault, or outfault [owner element] .
+2-6-2-2-messagelabel-attribute-information-item-with-infault-or-outfault-owner-element	MUST	The messageLabel attribute information item MUST be present in the XML representation of an Interface Fault Reference component with a given { direction }, if the { message exchange pattern } of the parent Interface Operation component has more than one fault with that direction.
+InterfaceFaultReference-1040	MUST	The messageLabel attribute information item of an interface fault reference element information item MUST be present if the message exchange pattern has more than one placeholder message with { direction } equal to the message direction.
+InterfaceFaultReference-1040	MUST	† If the messageLabel attribute information item of an interface fault reference element information item is present then its actual value MUST match the { message label } of some placeholder message with { direction } equal to the message direction.
+InterfaceFaultReference-1040	MUST	† If the messageLabel attribute information item of an interface fault reference element information item is absent then there MUST be a unique placeholder message with { direction } equal to the message direction.
+2-7-1-the-binding-component	MAY	Furthermore, binding information MAY be specified on a per-operation basis (see 2.9.1 The Binding Operation Component ) within an interface, in addition to across all operations of an interface.
+2-7-1-the-binding-component	MUST	If a Binding component specifies any operation-specific binding details (by including Binding Operation components) or any fault binding details (by including Binding Fault components), then it MUST specify an interface the Binding component applies to, so as to indicate which interface the operations come from.
+2-7-1-the-binding-component	MAY	† Conversely, a Binding component which omits any operation-specific binding details and any fault binding details MAY omit specifying an interface.
+2-7-1-the-binding-component	MAY	Binding components that do not specify an interface MAY be used to specify operation-independent binding details for Service components with different interfaces.
+2-7-1-the-binding-component	MAY	Other specifications MAY define additional binding details.
+2-7-1-the-binding-component	MUST	A Binding component that defines bindings for an Interface component MUST define bindings for all the operations of that Interface component.
+2-7-1-the-binding-component	MUST	one that does not specify an Interface component) is applied to a specific Interface component in the context of an Endpoint component (see 2.13.1 The Endpoint Component ), the Binding component MUST define bindings for each Interface Operation and Interface Fault component of the Interface component, via a combination of properties defined on the Binding component itself and default binding rules specific to its binding type.
+2-7-1-the-binding-component	MUST	† A Binding component that defines bindings for an Interface component MUST define bindings for all the faults of that Interface component that are referenced from any of the operations in that Interface component.
+2-7-1-the-binding-component	REQUIRED	The properties of the Binding component are as follows: { name } REQUIRED.
+2-7-1-the-binding-component	OPTIONAL	{ interface } OPTIONAL.
+2-7-1-the-binding-component	REQUIRED	{ type } REQUIRED.
+2-7-1-the-binding-component	MUST	This xs:anyURI MUST be an absolute IRI as defined by [ IETF RFC 3987 ].
+2-7-1-the-binding-component	MUST	Specifications (such as [ WSDL 2.0 Adjuncts ]) that define such concrete binding details MUST specify appropriate values for this property.
+2-7-1-the-binding-component	MAY	The value of this property MAY be the namespace name of the extension elements or attributes which define those concrete binding details.
+2-7-1-the-binding-component	OPTIONAL	{ binding faults } OPTIONAL.
+2-7-1-the-binding-component	OPTIONAL	{ binding operations } OPTIONAL.
+2-7-1-the-binding-component	MUST	For each Binding component in the { bindings } property of a Description component, the { name } property MUST be unique.
+zed-BindingCM	REQUIRED	type=" xs:anyURI " > <documentation />* [ <fault /> | <operation /> ]* </ binding > </description> The XML representation for a Binding component is an element information item with the following Infoset properties: A [local name] of binding A [namespace name] of "http://www.w3.org/ns/wsdl" Two or more attribute information item s amongst its [attributes] as follows: A REQUIRED name attribute information item as described below in 2.7.2.1 name attribute information item with binding [owner element] .
+zed-BindingCM	OPTIONAL	An OPTIONAL interface attribute information item as described below in 2.7.2.2 interface attribute information item with binding [owner element] .
+zed-BindingCM	REQUIRED	An REQUIRED type attribute information item as described below in 2.7.2.3 type attribute information item with binding [owner element] .
+2-8-1-the-binding-fault-component	REQUIRED	The properties of the Binding Fault component are as follows: { interface fault } REQUIRED.
+2-8-1-the-binding-fault-component	REQUIRED	{ parent } REQUIRED.
+2-8-1-the-binding-fault-component	MUST	For each Binding Fault component in the { binding faults } property of a Binding component, the { interface fault } property MUST be unique.
+zed-BindingFaultCM	REQUIRED	<description> <binding> < fault ref=" xs:QName " > <documentation />* </ fault > </binding> </description> The XML representation for a Binding Fault component is an element information item with the following Infoset properties: A [local name] of fault A [namespace name] of "http://www.w3.org/ns/wsdl" One or more attribute information item s amongst its [attributes] as follows: A REQUIRED ref attribute information item as described below in 2.8.2.1 ref attribute information item with fault [owner element] .
+2-9-1-the-binding-operation-component	REQUIRED	The properties of the Binding Operation component are as follows: { interface operation } REQUIRED.
+2-9-1-the-binding-operation-component	OPTIONAL	{ binding message references } OPTIONAL.
+2-9-1-the-binding-operation-component	OPTIONAL	{ binding fault references } OPTIONAL.
+2-9-1-the-binding-operation-component	REQUIRED	{ parent } REQUIRED.
+2-9-1-the-binding-operation-component	MUST	For each Binding Operation component in the { binding operations } property of a Binding component, the { interface operation } property MUST be unique.
+zed-BindingOperationCM	REQUIRED	<description> <binding> < operation ref=" xs:QName " > <documentation />* [ <input /> | <output /> | <infault /> | <outfault /> ]* </ operation > </binding> </description> The XML representation for a Binding Operation component is an element information item with the following Infoset properties: A [local name] of operation A [namespace name] of "http://www.w3.org/ns/wsdl" One or more attribute information item s amongst its [attributes] as follows: A REQUIRED ref attribute information item as described below in 2.9.2.1 ref attribute information item with operation [owner element] .
+2-10-1-the-binding-message-reference-component	REQUIRED	The properties of the Binding Message Reference component are as follows: { interface message reference } REQUIRED.
+2-10-1-the-binding-message-reference-component	REQUIRED	{ parent } REQUIRED.
+2-10-1-the-binding-message-reference-component	MUST	For each Binding Message Reference component in the { binding message references } property of a Binding Operation component, the { interface message reference } property MUST be unique.
+zed-BindingMessageReferenceCM	OPTIONAL	Zero or more attribute information item s amongst its [attributes] as follows: An OPTIONAL messageLabel attribute information item as described below in 2.10.2.1 messageLabel attribute information item with input or output [owner element] .
+2-10-3-mapping-binding-message-reference-s-xml-representation-to-component-properties	MUST	If the messageLabel attribute information item of a binding message reference element information item is present then its actual value MUST match the { message label } of some placeholder message with { direction } equal to the message direction.
+2-10-3-mapping-binding-message-reference-s-xml-representation-to-component-properties	MUST	† If the messageLabel attribute information item of a binding message reference element information item is absent then there MUST be a unique placeholder message with { direction } equal to the message direction.
+2-11-1-the-binding-fault-reference-component	REQUIRED	The properties of the Binding Fault Reference component are as follows: { interface fault reference } REQUIRED.
+2-11-1-the-binding-fault-reference-component	REQUIRED	{ parent } REQUIRED.
+2-11-1-the-binding-fault-reference-component	MUST	For each Binding Fault Reference component in the { binding fault references } property of a Binding Operation component, the { interface fault reference } property MUST be unique.
+zed-BindingFaultReferenceCM	REQUIRED	One or more attribute information item s amongst its [attributes] as follows: A REQUIRED ref attribute information item as described below in 2.11.2.1 ref attribute information item with infault or outfault [owner element] .
+zed-BindingFaultReferenceCM	OPTIONAL	An OPTIONAL messageLabel attribute information item as described below in 2.11.2.2 messageLabel attribute information item with infault or outfault [owner element] .
+2-11-3-mapping-binding-fault-reference-s-xml-representation-to-component-properties	MUST	The messageLabel attribute information item of a binding fault reference element information item MUST be present if the message exchange pattern has more than one placeholder message with { direction } equal to the message direction.
+2-11-3-mapping-binding-fault-reference-s-xml-representation-to-component-properties	MUST	† If the messageLabel attribute information item of a binding fault reference element information item is present then its actual value MUST match the { message label } of some placeholder message with { direction } equal to the message direction.
+2-11-3-mapping-binding-fault-reference-s-xml-representation-to-component-properties	MUST	† If the messageLabel attribute information item of a binding fault reference element information item is absent then there MUST be a unique placeholder message with { direction } equal to the message direction.
+2-11-3-mapping-binding-fault-reference-s-xml-representation-to-component-properties	MUST	There MUST be an Interface Fault Reference component in the { interface fault references } of the Interface Operation being bound with { message label } equal to the effective message label and with { interface fault } equal to an Interface Fault component with { name } equal to the actual value of the ref attribute information item .
+2-12-1-the-service-component	REQUIRED	The properties of the Service component are as follows: { name } REQUIRED.
+2-12-1-the-service-component	REQUIRED	{ interface } REQUIRED.
+2-12-1-the-service-component	REQUIRED	{ endpoints } REQUIRED.
+2-12-1-the-service-component	MUST	For each Service component in the { services } property of a Description component, the { name } property MUST be unique.
+zed-ServiceCM	REQUIRED	<description> < service name=" xs:NCName " interface=" xs:QName " > <documentation />* <endpoint />+ </ service > </description> The XML representation for a Service component is an element information item with the following Infoset properties: A [local name] of service A [namespace name] of "http://www.w3.org/ns/wsdl" Two or more attribute information item s amongst its [attributes] as follows: A REQUIRED name attribute information item as described below in 2.12.2.1 name attribute information item with service [owner element] .
+zed-ServiceCM	REQUIRED	A REQUIRED interface attribute information item as described below in 2.12.2.2 interface attribute information item with service [owner element] .
+2-13-1-the-endpoint-component	REQUIRED	The properties of the Endpoint component are as follows: { name } REQUIRED.
+2-13-1-the-endpoint-component	REQUIRED	{ binding } REQUIRED.
+2-13-1-the-endpoint-component	OPTIONAL	{ address } OPTIONAL.
+2-13-1-the-endpoint-component	MUST	This xs:anyURI MUST be an absolute IRI as defined by [ IETF RFC 3987 ].
+2-13-1-the-endpoint-component	REQUIRED	{ parent } REQUIRED.
+2-13-1-the-endpoint-component	MUST	For each Endpoint component in the { endpoints } property of a Service component, the { name } property MUST be unique.
+2-13-1-the-endpoint-component	MUST	For each Endpoint component in the { endpoints } property of a Service component, the { binding } property MUST either be a Binding component with an unspecified { interface } property or a Binding component with an { interface } property equal to the { interface } property of the Service component.
+zed-EndpointCM	REQUIRED	Two or more attribute information item s amongst its [attributes] as follows: A REQUIRED name attribute information item as described below in 2.13.2.1 name attribute information item with endpoint [owner element] .
+zed-EndpointCM	REQUIRED	A REQUIRED binding attribute information item as described below in 2.13.2.2 binding attribute information item with endpoint [owner element] .
+zed-EndpointCM	OPTIONAL	An OPTIONAL address attribute information item as described below in 2.13.2.3 address attribute information item with endpoint [owner element] .
+zed-Boolean	MUST	Extension properties which are not string values, sets of strings or references MUST describe their values' equivalence rules.
+zed-Boolean	MUST	Note that, if this Binding component has an { interface } property, then its value MUST be the Interface component that the Binding component is applied to.
+property-.name	MUST NOT	A Description component MUST NOT have such broken references.
+QName-resolution-1064	MUST	When such absolute URIs and IRIs are being compared to determine equivalence (see 2.15 Equivalence of Components ), they MUST be compared character-by-character as indicated in [ IETF RFC 3987 ].
+Compare-URI-IRI-1065	MAY	When extensions are used to enable the use of a non-Infoset data model, or a non-Schema constraint language, the wsdl:required attribute information item MAY be used to require support for that extension.
+Compare-URI-IRI-1065	MAY	Such type system components MAY appear in additional collection properties on the Description component.
+Compare-URI-IRI-1065	MAY	Such components MAY appear in additional collection properties on the Description component.
+3-1-using-w3c-xml-schema-definition-language	MAY	XML Schema MAY be used as the schema language via import or inlining.
+3-1-using-w3c-xml-schema-definition-language	MUST NOT	A WSDL 2.0 document MUST NOT refer to XML Schema components in a given namespace UNLESS an xs:import or xs:schema element information item for that namespace is present OR the namespace is the XML Schema namespace, http://www.w3.org/2001/XMLSchema, which contains built-in types as defined in XML Schema Part 2: Datatypes Second Edition [ XML Schema: Datatypes ].
+3-1-using-w3c-xml-schema-definition-language	MUST	A WSDL 2.0 document that refers to any element declaration or type definition component of the XML Schema namespace, except the built-in primitive and derived types, MUST import http://www.w3.org/2001/XMLSchema.
+tab_SchemaVisibility	MUST	For each component in the imported namespace, a corresponding Element Declaration component or Type Definition component MUST appear in the { element declarations } or { type definitions } property respectively of the Description component corresponding to the WSDL document that imports the schema, or that imports directly or indirectly a WSDL document that imports the schema.
+tab_SchemaVisibility	MUST NOT	† Schema components not in an imported namespace MUST NOT appear in the { element declarations } or { type definitions } properties.
+tab_SchemaVisibility	REQUIRED	One or two attribute information item s as follows: A REQUIRED namespace attribute information item as described below.
+tab_SchemaVisibility	OPTIONAL	An OPTIONAL schemaLocation attribute information item as described below.
+Description-1068	MUST	The referenced schema MUST contain a targetNamespace attribute information item on its xs:schema element information item .
+Description-1068	MUST	† The value of the targetNamespace attribute information item of the xs:schema element information item of an imported schema MUST equal the value of the namespace of the import element information item in the importing WSDL 2.0 document.
+3-1-2-inlining-xml-schema	MUST	For each component defined and declared in the inlined schema document or included by xs:include , a corresponding Element Declaration component or Type Definition component MUST appear in the { element declarations } property or { type definitions } property respectively of the Description component corresponding to the WSDL document that contains the schema, or that imports directly or indirectly a WSDL document that contains the schema.
+3-1-2-inlining-xml-schema	MUST NOT	† Schema components not defined or declared in the inlined schema document or included by xs:include MUST NOT appear in the { element declarations } or { type definitions } properties.
+3-1-2-inlining-xml-schema	MAY	If the namespace referenced in a QName is contained in an inline schema, it MAY be imported without a schemaLocation attribute, so long as the inline schema has been resolved in the current component model.
+3-1-2-inlining-xml-schema	MAY	Inside an inlined XML schema, the xs:import and xs:include element information item s MAY be used to refer to other XML schemas inlined in the same or other WSDL 2.0 document, provided that an appropriate value, such as a fragment identifier (see [ XML Schema: Structures ] 4.3.1) is specified for their schemaLocation attribute information item s.
+3-1-2-inlining-xml-schema	MAY	A WSDL 2.0 document MAY inline two or more schemas from the same targetNamespace .
+3-1-2-inlining-xml-schema	MUST NOT	A WSDL 2.0 document MUST NOT define the same element or type in more than one inlined schema.
+3-1-2-inlining-xml-schema	OPTIONAL	Additional OPTIONAL attribute information item s as specified for the xs:schema element information item by the XML Schema specification.
+3-2-using-other-schema-languages	MAY	An extension element information item MAY appear under the types element information item to identify the schema language employed, and to locate the schema instance defining the grammar for Interface Message Reference and Interface Fault components.
+3-2-using-other-schema-languages	MAY	Depending upon the schema language used, an element information item MAY be defined to allow inlining, if and only if the schema language can be expressed in XML.
+3-2-using-other-schema-languages	MUST	A specification of extension syntax for an alternative schema language MUST include the declaration of an element information item , intended to appear as a child of the wsdl:types element information item , which references, names, and locates the schema instance (an import element information item ).
+3-2-using-other-schema-languages	SHOULD	† The extension specification SHOULD, if necessary, define additional properties of the Description component (and extension attributes) to hold the components of the referenced type system.
+3-2-using-other-schema-languages	MUST	A specification of extension syntax for an alternative schema language MUST use a namespace that is different than the namespace of XML Schema.
+3-2-using-other-schema-languages	MUST	The namespace used for an alternate schema language MUST be an absolute IRI.
+Types-1078	MUST	If wsdlx:interface and wsdlx:binding are used together then they MUST satisfy the same consistency rules that apply to the { interface } property of a Service component and the { binding } property of a nested Endpoint component, that is either the binding refers the interface of the service or the binding refers to no interface.
+4-1-including-descriptions	REQUIRED	One or more attribute information item s amongst its [attributes] as follows: A REQUIRED location attribute information item as described below in 4.1.1 location attribute information item with include [owner element] .
+4-1-1-location-attribute-information-item-with-include-owner-element	MUST	The IRI indicated by location MUST resolve to a WSDL 2.0 document.
+4-1-1-location-attribute-information-item-with-include-owner-element	MUST	Locating WSDL 2.0 Documents ) The actual value of the targetNamespace attribute information item of the included WSDL 2.0 document MUST match the actual value of the targetNamespace attribute information item of the description element information item which is the [parent] of the include element information item .
+Include-1081	MUST	As with XML schema, any WSDL 2.0 document that references a foreign component MUST have a wsdl:import element information item for the associated foreign namespace (but which does not necessarily provide a location attribute information item that identifies the WSDL 2.0 document in which the referenced component is defined).
+Include-1081	MUST	If a WSDL 2.0 document contains more than one wsdl:import element information item for a given value of the namespace attribute information item , then they MUST provide different values for the location attribute information item .
+Include-1081	MAY	† Repeating the wsdl:import element information item for the same namespace value MAY be used as a way to provide alternate locations to find information about a given namespace.
+Include-1081	REQUIRED	One or more attribute information item s amongst its [attributes] as follows: A REQUIRED namespace attribute information item as described below in 4.2.1 namespace attribute information item .
+Include-1081	OPTIONAL	An OPTIONAL location attribute information item as described below in 4.2.2 location attribute information item with import [owner element] .
+Import-1083	MAY	Its actual value indicates that the containing WSDL 2.0 document MAY contain qualified references to WSDL 2.0 components in that namespace (via one or more prefixes declared with namespace declarations in the normal way).
+Import-1083	MUST NOT	This value MUST NOT match the actual value of targetNamespace attribute information item in the enclosing WSDL 2.0 document.
+Import-1083	MUST	† &#160; If the location attribute in the import element information item is dereferencable, then it MUST reference a WSDL 2.0 document.
+Import-1083	MUST	† If the location attribute information item of the import element information item is dereferencable, then the actual value of the namespace attribute information item MUST be identical to the actual value of the targetNamespace attribute information item of the referenced WSDL 2.0 document (see 7.
+4-3-extensions	MUST NOT	The semantics of an extension MUST NOT depend on how components are brought into a component model instance via <import> or <include>.
+ImportInclude-1087	MAY	The xml:lang attribute (see [ XML 1.0 ]) MAY be used to indicate the language used in the contents of the documentation element information item .
+6-language-extensibility	SHOULD	The meaning of an extension SHOULD be defined (directly or indirectly) in a document that is available at its namespace IRI.
+Extension-1088	MAY	Such element information item s MAY be used to annotate WSDL 2.0 constructs such as interface, operation, etc.
+exttype	MAY	A mandatory extension is an extension that MAY change the meaning of the element to which it is attached, such that the meaning of that element is no longer governed by this specification.
+exttype	MUST NOT	An extension that is NOT marked as mandatory MUST NOT invalidate the meaning of any part of a WSDL 2.0 document.
+exttype	MUST NOT	If a WSDL 2.0 document declares an extension as optional (i.e., NON-mandatory), then the Web service MUST NOT assume that the client supports that extension unless the Web service knows (through some other means) that the client has in fact elected to engage and support that extension.
+exttype	SHOULD	If a Web service requires a client to follow a particular convention that is likely to be automatable in WSDL 2.0 toolkits, then that convention SHOULD be indicated in the WSDL 2.0 document as a wsdl:required extension, rather than just being conveyed out of band, even if that convention is not currently implemented in WSDL 2.0 toolkits.
+exttype	MAY	On the other hand, a client MAY engage an extension that is declared as optional in the WSDL 2.0 document.
+exttype	MUST	Therefore, the Web service MUST support every extension that is declared as optional in the WSDL 2.0 document, in addition to supporting every extension that is declared as mandatory.
+6-3-extensibility-semantics	MAY	The presence of an optional extension element or attribute MAY therefore augment the semantics of a WSDL 2.0 document in ways that do not invalidate the existing semantics.
+6-3-extensibility-semantics	MAY	However, the presence of a mandatory extension element MAY alter the semantics of a WSDL 2.0 document in ways that invalidate the existing semantics.
+6-3-extensibility-semantics	SHOULD NOT	Extension elements SHOULD NOT alter the existing semantics in ways that are likely to confuse users.
+7-locating-wsdl-2-0-documents	MAY	The location of a WSDL 2.0 MAY therefore be specified by an IRI for an XML resource whose document root is a description element information item or an IRI-reference for a description element information item within an XML resource.
+7-locating-wsdl-2-0-documents	MAY	As an XML vocabulary, WSDL 2.0 documents, WSDL2.0 document fragments or QName references to WSDL 2.0 components MAY appear within other XML documents.
+7-locating-wsdl-2-0-documents	MAY	This attribute MAY appear on any XML element which allows attributes from other namespaces to occur.
+7-locating-wsdl-2-0-documents	MUST NOT	It MUST NOT appear on a wsdl:description element or any of its children/descendants.
+Location-1092	MUST	Its actual value MUST be a list of pairs of IRIs; where the first IRI of a pair, which MUST be an absolute IRI as defined in [ IETF RFC 3987 ], indicates a WSDL 2.0 (or 1.1) namespace name, and, the second a hint as to the location of a WSDL 2.0 document defining WSDL 2.0 components (or WSDL 1.1 elements [ WSDL 1.1 ]) for that namespace name.
+Location-1092	MAY	† The second IRI of a pair MAY be absolute or relative.
+Location-1092	MUST	For each pair of IRIs, if the location IRI of the pair is dereferencable, then it MUST reference a WSDL 2.0 (or 1.1) document whose target namespace is the namespace IRI of the pair.
+8-1-xml-information-set-conformance	MUST	The following information items MUST be present in the input Infosets to enable correct processing of WSDL 2.0 documents: Document Information Items with [ children ] and [ base URI ] properties.
+a-2-fragment-identifiers	MUST	For QNames, any prefix MUST be defined by a preceding xmlns pointer part.
+a-2-fragment-identifiers	MUST	The fragment identifier in a WSDL 2.0 component IRI-reference MUST resolve to some component as defined by the construction rules in Table A-1 .
+c-2-canonical-form-for-wsdl-2-0-component-designators	MAY	The IRI-references described above MAY be used as WSDL 2.0 component designators.
+c-2-canonical-form-for-wsdl-2-0-component-designators	SHOULD	For ease of comparison, the fragment identifier of WSDL 2.0 component designators SHOULD conform to the following canonicalization rules: The fragment identifier consists of a sequence zero or more xmlns() pointer parts followed by exactly one wsdl.*() pointer part.
+component-summary	SHOULD	Summary of Assertions about WSDL 2.0 Documents Id Assertion Description-1004 If a WSDL 2.0 document is split into multiple WSDL 2.0 documents (which may be combined as needed via 4.1 Including Descriptions ), then the targetNamespace attribute information item SHOULD resolve to a master WSDL 2.0 document that includes all the WSDL 2.0 documents needed for that service description.
+component-summary	MUST	Description-1005 Zero or more element information item s amongst its [children], in order as follows: Description-1006 Its value MUST be an absolute IRI (see [ IETF RFC 3987 ]) and should be dereferencable.
+component-summary	MUST	Import-1082 As with XML schema, any WSDL 2.0 document that references a foreign component MUST have a wsdl:import element information item for the associated foreign namespace (but which does not necessarily provide a location attribute information item that identifies the WSDL 2.0 document in which the referenced component is defined).
+component-summary	MUST	Import-1083 If a WSDL 2.0 document contains more than one wsdl:import element information item for a given value of the namespace attribute information item , then they MUST provide different values for the location attribute information item .
+component-summary	MUST NOT	Import-1084 This value MUST NOT match the actual value of targetNamespace attribute information item in the enclosing WSDL 2.0 document.
+component-summary	MUST	Import-1085 If the location attribute in the import element information item is dereferencable, then it MUST reference a WSDL 2.0 document.
+component-summary	MUST	Import-1086 If the location attribute information item of the import element information item is dereferencable, then the actual value of the namespace attribute information item MUST be identical to the actual value of the targetNamespace attribute information item of the referenced WSDL 2.0 document (see 7.
+component-summary	MUST	Include-1080 The IRI indicated by location MUST resolve to a WSDL 2.0 document.
+component-summary	MUST	Include-1081 The actual value of the targetNamespace attribute information item of the included WSDL 2.0 document MUST match the actual value of the targetNamespace attribute information item of the description element information item which is the [parent] of the include element information item .
+component-summary	MUST	Interface-1012 Its value, if present, MUST contain absolute IRIs (see [ IETF RFC 3987 ]).
+component-summary	MUST	InterfaceFault-1017 If the element attribute information item has a value, then it MUST resolve to an Element Declaration component from the { element declarations } property of the Description component.
+component-summary	MUST	InterfaceFaultReference-1040 The messageLabel attribute information item MUST be present in the XML representation of an Interface Fault Reference component with a given { direction }, if the { message exchange pattern } of the parent Interface Operation component has more than one fault with that direction.
+component-summary	MUST	InterfaceMessageReference-1036 If the element attribute information item has a value, then it MUST resolve to an Element Declaration component from the { element declarations } property of the Description component.
+component-summary	MUST NOT	Location-1092 It MUST NOT appear on a wsdl:description element or any of its children/descendants.
+component-summary	MUST	Location-1094 For each pair of IRIs, if the location IRI of the pair is dereferencable, then it MUST reference a WSDL 2.0 (or 1.1) document whose target namespace is the namespace IRI of the pair.
+component-summary	MUST	MessageLabel-1030 If the messageLabel attribute information item of an interface message reference element information item is present, then its actual value MUST match the { message label } of some placeholder message with { direction } equal to the message direction.
+component-summary	MUST	MessageLabel-1031 If the messageLabel attribute information item of an interface message reference element information item is absent then there MUST be a unique placeholder message with { direction } equal to the message direction.
+component-summary	MUST	MessageLabel-1032 If the local name is input then the message exchange pattern MUST have at least one placeholder message with direction "In".
+component-summary	MUST	MessageLabel-1033 If the local name is output then the message exchange pattern MUST have at least one placeholder message with direction "Out".
+component-summary	MUST	MessageLabel-1034 If the local name is infault then the message exchange pattern MUST support at least one fault in the "In" direction.
+component-summary	MUST	MessageLabel-1035 If the local name is outfault then the message exchange pattern MUST support at least one fault in the "Out" direction.
+component-summary	MUST	MessageLabel-1041 The messageLabel attribute information item of an interface fault reference element information item MUST be present if the message exchange pattern has more than one placeholder message with { direction } equal to the message direction.
+component-summary	MUST	MessageLabel-1042 If the messageLabel attribute information item of an interface fault reference element information item is present then its actual value MUST match the { message label } of some placeholder message with { direction } equal to the message direction.
+component-summary	MUST	MessageLabel-1043 If the messageLabel attribute information item of an interface fault reference element information item is absent then there MUST be a unique placeholder message with { direction } equal to the message direction.
+component-summary	MUST	MessageLabel-1053 If the messageLabel attribute information item of a binding message reference element information item is present then its actual value MUST match the { message label } of some placeholder message with { direction } equal to the message direction.
+component-summary	MUST	MessageLabel-1054 If the messageLabel attribute information item of a binding message reference element information item is absent then there MUST be a unique placeholder message with { direction } equal to the message direction.
+component-summary	MUST	MessageLabel-1056 The messageLabel attribute information item of a binding fault reference element information item MUST be present if the message exchange pattern has more than one placeholder message with { direction } equal to the message direction.
+component-summary	MUST	MessageLabel-1057 If the messageLabel attribute information item of a binding fault reference element information item is present then its actual value MUST match the { message label } of some placeholder message with { direction } equal to the message direction.
+component-summary	MUST	MessageLabel-1058 If the messageLabel attribute information item of a binding fault reference element information item is absent then there MUST be a unique placeholder message with { direction } equal to the message direction.
+component-summary	MUST NOT	QName-resolution-1064 A Description component MUST NOT have such broken references.
+component-summary	MUST NOT	Schema-1066 A WSDL 2.0 document MUST NOT refer to XML Schema components in a given namespace UNLESS an xs:import or xs:schema element information item for that namespace is present OR the namespace is the XML Schema namespace, http://www.w3.org/2001/XMLSchema, which contains built-in types as defined in XML Schema Part 2: Datatypes Second Edition [ XML Schema: Datatypes ].
+component-summary	MUST	Schema-1069 The referenced schema MUST contain a targetNamespace attribute information item on its xs:schema element information item .
+component-summary	MUST	Schema-1070 The value of the targetNamespace attribute information item of the xs:schema element information item of an imported schema MUST equal the value of the namespace of the import element information item in the importing WSDL 2.0 document.
+component-summary	MUST NOT	Schema-1073 A WSDL 2.0 document MUST NOT define the same element or type in more than one inlined schema.
+component-summary	MUST	Schema-1075 A specification of extension syntax for an alternative schema language MUST use a namespace that is different than the namespace of XML Schema.
+component-summary	MUST	Schema-1076 The namespace used for an alternate schema language MUST be an absolute IRI.
+component-summary	MUST	Schema-1079 If wsdlx:interface and wsdlx:binding are used together then they MUST satisfy the same consistency rules that apply to the { interface } property of a Service component and the { binding } property of a nested Endpoint component, that is either the binding refers the interface of the service or the binding refers to no interface.
+component-summary	MUST	Types-1074 A specification of extension syntax for an alternative schema language MUST include the declaration of an element information item , intended to appear as a child of the wsdl:types element information item , which references, names, and locates the schema instance (an import element information item ).
+component-summary	MUST	Summary of Assertions about WSDL 2.0 Components Id Assertion Binding-1044 If a Binding component specifies any operation-specific binding details (by including Binding Operation components) or any fault binding details (by including Binding Fault components), then it MUST specify an interface the Binding component applies to, so as to indicate which interface the operations come from.
+component-summary	MUST	Binding-1045 A Binding component that defines bindings for an Interface component MUST define bindings for all the operations of that Interface component.
+component-summary	MUST	one that does not specify an Interface component) is applied to a specific Interface component in the context of an Endpoint component (see 2.13.1 The Endpoint Component ), the Binding component MUST define bindings for each Interface Operation and Interface Fault component of the Interface component, via a combination of properties defined on the Binding component itself and default binding rules specific to its binding type.
+component-summary	MUST	Binding-1047 A Binding component that defines bindings for an Interface component MUST define bindings for all the faults of that Interface component that are referenced from any of the operations in that Interface component.
+component-summary	MUST	Binding-1048 This xs:anyURI MUST be an absolute IRI as defined by [ IETF RFC 3987 ].
+component-summary	MUST	Binding-1049 For each Binding component in the { bindings } property of a Description component, the { name } property MUST be unique.
+component-summary	MUST	BindingFault-1050 For each Binding Fault component in the { binding faults } property of a Binding component, the { interface fault } property MUST be unique.
+component-summary	MUST	BindingFaultReference-1055 For each Binding Fault Reference component in the { binding fault references } property of a Binding Operation component, the { interface fault reference } property MUST be unique.
+component-summary	MUST	BindingFaultReference-1059 There MUST be an Interface Fault Reference component in the { interface fault references } of the Interface Operation being bound with { message label } equal to the effective message label and with { interface fault } equal to an Interface Fault component with { name } equal to the actual value of the ref attribute information item .
+component-summary	MUST	BindingMessageReference-1052 For each Binding Message Reference component in the { binding message references } property of a Binding Operation component, the { interface message reference } property MUST be unique.
+component-summary	MUST	BindingOperation-1051 For each Binding Operation component in the { binding operations } property of a Binding component, the { interface operation } property MUST be unique.
+component-summary	MUST	Compare-URI-IRI-1065 When such absolute URIs and IRIs are being compared to determine equivalence (see 2.15 Equivalence of Components ), they MUST be compared character-by-character as indicated in [ IETF RFC 3987 ].
+component-summary	SHOULD	Description-1001 The value of the targetNamespace attribute information item SHOULD be dereferencable.
+component-summary	SHOULD	Description-1002 It SHOULD resolve to a human or machine processable document that directly or indirectly defines the intended semantics of those components.
+component-summary	MAY	Description-1003 It MAY resolve to a WSDL 2.0 document that provides service description information for that namespace.
+component-summary	MUST	Description-1067 For each component in the imported namespace, a corresponding Element Declaration component or Type Definition component MUST appear in the { element declarations } or { type definitions } property respectively of the Description component corresponding to the WSDL document that imports the schema, or that imports directly or indirectly a WSDL document that imports the schema.
+component-summary	MUST NOT	Description-1068 Schema components not in an imported namespace MUST NOT appear in the { element declarations } or { type definitions } properties.
+component-summary	MUST	Description-1071 For each component defined and declared in the inlined schema document or included by xs:include , a corresponding Element Declaration component or Type Definition component MUST appear in the { element declarations } property or { type definitions } property respectively of the Description component corresponding to the WSDL document that contains the schema, or that imports directly or indirectly a WSDL document that contains the schema.
+component-summary	MUST NOT	Description-1072 Schema components not defined or declared in the inlined schema document or included by xs:include MUST NOT appear in the { element declarations } or { type definitions } properties.
+component-summary	MUST	Endpoint-1061 This xs:anyURI MUST be an absolute IRI as defined by [ IETF RFC 3987 ].
+component-summary	MUST	Endpoint-1062 For each Endpoint component in the { endpoints } property of a Service component, the { binding } property MUST either be a Binding component with an unspecified { interface } property or a Binding component with an { interface } property equal to the { interface } property of the Service component.
+component-summary	MUST	Equivalence-1063 Extension properties which are not string values, sets of strings or references MUST describe their values' equivalence rules.
+component-summary	MUST NOT	Extensibility-1089 An extension that is NOT marked as mandatory MUST NOT invalidate the meaning of any part of a WSDL 2.0 document.
+component-summary	MUST NOT	Extensibility-1090 If a WSDL 2.0 document declares an extension as optional (i.e., NON-mandatory), then the Web service MUST NOT assume that the client supports that extension unless the Web service knows (through some other means) that the client has in fact elected to engage and support that extension.
+component-summary	MUST	Extensibility-1091 Therefore, the Web service MUST support every extension that is declared as optional in the WSDL 2.0 document, in addition to supporting every extension that is declared as mandatory.
+component-summary	SHOULD	Extension-1088 The meaning of an extension SHOULD be defined (directly or indirectly) in a document that is available at its namespace IRI.
+component-summary	MUST	FragId-1095 For QNames, any prefix MUST be defined by a preceding xmlns pointer part.
+component-summary	MUST	FragId-1096 The fragment identifier in a WSDL 2.0 component IRI-reference MUST resolve to some component as defined by the construction rules in Table A-1 .
+component-summary	MUST NOT	ImportInclude-1087 The semantics of an extension MUST NOT depend on how components are brought into a component model instance via <import> or <include>.
+component-summary	MUST NOT	Interface-1009 To avoid circular definitions, an interface MUST NOT appear in the set of interfaces it extends, either directly or indirectly.
+component-summary	MUST	Interface-1010 For each Interface component in the { interfaces } property of a Description component, the { name } property MUST be unique.
+component-summary	MUST NOT	Interface-1011 The list of xs:QName in an extends attribute information item MUST NOT contain duplicates.
+component-summary	MUST	InterfaceFault-1014 When the { message content model } property has the value #any or #none the { element declaration } property MUST be empty.
+component-summary	MUST	InterfaceFault-1015 In cases where, due to an interface extending one or more other interfaces, two or more Interface Fault components have the same value for their { name } property, then the component models of those Interface Fault components MUST be equivalent (see 2.15 Equivalence of Components ).
+component-summary	SHOULD	InterfaceFault-1016 For the above reason, it is considered good practice to ensure, where necessary, that the local name of the { name } property of Interface Fault components within a namespace SHOULD be unique, thus allowing such derivation to occur without inadvertent error.
+component-summary	MUST	InterfaceFaultReference-1037 The value of this property MUST match the name of a placeholder message defined by the message exchange pattern.
+component-summary	MUST	InterfaceFaultReference-1038 The direction MUST be consistent with the direction implied by the fault propagation ruleset used in the message exchange pattern of the operation.
+component-summary	MUST	InterfaceFaultReference-1039 For each Interface Fault Reference component in the { interface fault references } property of an Interface Operation component, the combination of its { interface fault } and { message label } properties MUST be unique.
+component-summary	MUST	InterfaceMessageReference-1026 The direction MUST be the same as the direction of the message identified by the { message label } property in the { message exchange pattern } of the Interface Operation component this is contained within.
+component-summary	MUST	InterfaceMessageReference-1028 When the { message content model } property has the value #any or #none , the { element declaration } property MUST be empty.
+component-summary	MUST	InterfaceMessageReference-1029 For each Interface Message Reference component in the { interface message references } property of an Interface Operation component, its { message label } property MUST be unique.
+component-summary	MUST	InterfaceOperation-1018 This xs:anyURI MUST be an absolute IRI (see [ IETF RFC 3987 ]).
+component-summary	MUST	InterfaceOperation-1019 These xs:anyURI s MUST be absolute IRIs (see [ IETF RFC 3986 ]).
+component-summary	MUST	InterfaceOperation-1020 In cases where, due to an interface extending one or more other interfaces, two or more Interface Operation components have the same value for their { name } property, then the component models of those Interface Operation components MUST be equivalent (see 2.15 Equivalence of Components ).
+component-summary	SHOULD	InterfaceOperation-1021 For the above reason, it is considered good practice to ensure, where necessary, that the { name } property of Interface Operation components within a namespace SHOULD be unique, thus allowing such derivation to occur without inadvertent error.
+component-summary	MUST	InterfaceOperation-1023 An Interface Operation component MUST satisfy the specification defined by each operation style identified by its { style } property.
+component-summary	MUST	Location-1093 Its actual value MUST be a list of pairs of IRIs; where the first IRI of a pair, which MUST be an absolute IRI as defined in [ IETF RFC 3987 ], indicates a WSDL 2.0 (or 1.1) namespace name, and, the second a hint as to the location of a WSDL 2.0 document defining WSDL 2.0 components (or WSDL 1.1 elements [ WSDL 1.1 ]) for that namespace name.
+component-summary	MUST	MessageLabel-1024 The value of this property MUST match the name of a placeholder message defined by the message exchange pattern.
+component-summary	MUST	Service-1060 For each Service component in the { services } property of a Description component, the { name } property MUST be unique.
+component-summary	MUST	Types-1007 Each XML Schema element declaration MUST have a unique QName.
+component-summary	MUST	Types-1008 Each XML Schema type definition MUST have a unique QName.
+FILE references/REC-wsdl20-adjuncts-20070626.html
+SECTIONS
+web-services-description-language-wsdl-version-2-0-part-2-adjuncts		  Web Services Description Language (WSDL) Version 2.0 Part 2: Adjuncts
+w3c-recommendation-26-june-2007	web-services-description-language-wsdl-version-2-0-part-2-adjuncts	  W3C Recommendation 26 June 2007
+abstract	web-services-description-language-wsdl-version-2-0-part-2-adjuncts	  Abstract
+status-of-this-document	web-services-description-language-wsdl-version-2-0-part-2-adjuncts	  Status of this Document
+table-of-contents	web-services-description-language-wsdl-version-2-0-part-2-adjuncts	  Table of Contents
+appendices	table-of-contents	  Appendices
+1-introduction	web-services-description-language-wsdl-version-2-0-part-2-adjuncts	  1. Introduction
+1-1-notational-conventions	1-introduction	  1.1 Notational Conventions
+tabprefns	1-introduction	  1.2 Assertions
+2-predefined-message-exchange-patterns	web-services-description-language-wsdl-version-2-0-part-2-adjuncts	  2. Predefined Message Exchange Patterns
+MEPDescriptiveness-2002	2-predefined-message-exchange-patterns	  2.1 Template for Message Exchange Patterns
+2-1-1-pattern-name	MEPDescriptiveness-2002	  2.1.1 Pattern Name
+2-2-fault-propagation-rules	2-predefined-message-exchange-patterns	  2.2 Fault Propagation Rules
+MEPTermination-2006	2-2-fault-propagation-rules	  2.2.1 Fault Replaces Message propagation rule
+FaultDelivery-2008	2-2-fault-propagation-rules	  2.2.2 Message Triggers Fault propagation rule
+FaultDelivery-2010	2-2-fault-propagation-rules	  2.2.3 No Faults propagation rule
+NoFaults-2011	2-predefined-message-exchange-patterns	  2.3 Message Exchange Patterns
+2-3-1-in-only-message-exchange-pattern	NoFaults-2011	  2.3.1 In-Only message exchange pattern
+InOnlyFaults-2013	NoFaults-2011	  2.3.2 Robust In-Only message exchange pattern
+RobustInOnlyFaults-2014	NoFaults-2011	  2.3.3 In-Out message exchange pattern
+InOutFaults-2016	2-predefined-message-exchange-patterns	  2.4 Security Considerations
+3-predefined-extensions	web-services-description-language-wsdl-version-2-0-part-2-adjuncts	  3. Predefined Extensions
+3-1-operation-safety	3-predefined-extensions	  3.1 Operation safety
+3-1-1-relationship-to-wsdl-component-model	3-1-operation-safety	  3.1.1 Relationship to WSDL Component Model
+OperationSafety-2027	3-1-operation-safety	  3.1.2 XML Representation
+OperationSafety-2028	3-1-operation-safety	  3.1.3 Mapping from XML Representation to Component Properties
+tab_safety_Mapping	web-services-description-language-wsdl-version-2-0-part-2-adjuncts	  4. Predefined Operation Styles
+4-1-rpc-style	tab_safety_Mapping	  4.1 RPC Style
+RPCStyle-2041	4-1-rpc-style	  4.1.1  wrpc:signature  Extension
+WRPC-2049	4-1-rpc-style	  4.1.2 XML Representation of the  wrpc:signature  Extension
+rpc-signature-xsd	4-1-rpc-style	  4.1.3  wrpc:signature  Extension Mapping To Properties of an Interface Operation component
+tab_InterfaceOperation_RPC_Signature_Mapping	tab_safety_Mapping	  4.2 IRI Style
+IRIStyle-2056	tab_safety_Mapping	  4.3 Multipart style
+MultipartStyle-2063	web-services-description-language-wsdl-version-2-0-part-2-adjuncts	  5. WSDL SOAP Binding Extension
+SOAPHTTPProperties-2064	MultipartStyle-2063	  5.1 SOAP Syntax Summary (Non-Normative)
+5-2-identifying-the-use-of-the-soap-binding	MultipartStyle-2063	  5.2 Identifying the use of the SOAP Binding
+5-3-soap-binding-rules	MultipartStyle-2063	  5.3 SOAP Binding Rules
+SOAPBinding-2068	MultipartStyle-2063	  5.4 Specifying the SOAP Version
+5-4-1-description	SOAPBinding-2068	  5.4.1 Description
+SOAPBinding-2069	SOAPBinding-2068	  5.4.2 Relationship to WSDL Component Model
+property-Binding.soapversion	SOAPBinding-2068	  5.4.3 XML Representation
+5-4-4-mapping-from-xml-representation-to-component-properties	SOAPBinding-2068	  5.4.4 Mapping from XML Representation to Component properties
+tab_SOAP_version_Mapping	MultipartStyle-2063	  5.5 Specifying the SOAP Underlying Protocol
+5-5-1-description	tab_SOAP_version_Mapping	  5.5.1 Description
+SOAPBinding-2070	tab_SOAP_version_Mapping	  5.5.2 Relationship to WSDL Component Model
+property-Binding.soapunderlyingprotocol	tab_SOAP_version_Mapping	  5.5.3 XML Representation
+5-5-4-mapping-from-xml-representation-to-component-properties	tab_SOAP_version_Mapping	  5.5.4 Mapping from XML Representation to Component Properties
+tab_SOAP_Binding_Mapping	MultipartStyle-2063	  5.6 Binding Faults
+5-6-1-description	tab_SOAP_Binding_Mapping	  5.6.1 Description
+SOAPBindingFault-2071	tab_SOAP_Binding_Mapping	  5.6.2 Relationship to WSDL Component Model
+property-BindingFault.soapfaultsubcodes	tab_SOAP_Binding_Mapping	  5.6.3 XML Representation
+5-6-4-mapping-xml-representation-to-component-properties	tab_SOAP_Binding_Mapping	  5.6.4 Mapping XML Representation to Component Properties
+tab_SOAP_Fault_Mapping	MultipartStyle-2063	  5.7 Binding Operations
+5-7-1-description	tab_SOAP_Fault_Mapping	  5.7.1 Description
+5-7-2-relationship-to-wsdl-component-model	tab_SOAP_Fault_Mapping	  5.7.2 Relationship to WSDL Component Model
+SOAPAction-2075	tab_SOAP_Fault_Mapping	  5.7.3 XML Representation
+5-7-4-mapping-from-xml-representation-to-component-properties	tab_SOAP_Fault_Mapping	  5.7.4 Mapping from XML Representation to Component Properties
+tab_SOAP_Operation_Mapping	MultipartStyle-2063	  5.8 Declaring SOAP Modules
+5-8-1-description	tab_SOAP_Operation_Mapping	  5.8.1 Description
+5-8-2-relationship-to-wsdl-component-model	tab_SOAP_Operation_Mapping	  5.8.2 Relationship to WSDL Component Model
+property-BindingFaultReference.soapmodules	tab_SOAP_Operation_Mapping	  5.8.3 SOAP Module component
+property-SOAPModule.parent	tab_SOAP_Operation_Mapping	  5.8.4 XML Representation
+5-8-5-mapping-from-xml-representation-to-component-properties	tab_SOAP_Operation_Mapping	  5.8.5 Mapping from XML Representation to Component Properties
+tab_SOAP_Module_Mapping	tab_SOAP_Operation_Mapping	  5.8.6 IRI Identification Of A SOAP Module component
+5-9-declaring-soap-header-blocks	MultipartStyle-2063	  5.9 Declaring SOAP Header Blocks
+5-9-1-description	5-9-declaring-soap-header-blocks	  5.9.1 Description
+5-9-2-relationship-to-wsdl-component-model	5-9-declaring-soap-header-blocks	  5.9.2 Relationship to WSDL Component Model
+property-BindingFault.soapheaders	5-9-declaring-soap-header-blocks	  5.9.3 SOAP Header Block component
+property-SOAPHeaderBlock.parent	5-9-declaring-soap-header-blocks	  5.9.4 XML Representation
+5-9-5-mapping-xml-representation-to-component-properties	5-9-declaring-soap-header-blocks	  5.9.5 Mapping XML Representation to Component Properties
+SOAPHeaderBlock-2079	5-9-declaring-soap-header-blocks	  5.9.6 IRI Identification Of A SOAP Header Block component
+5-10-wsdl-soap-1-2-binding	MultipartStyle-2063	  5.10 WSDL SOAP 1.2 Binding
+5-10-1-identifying-a-wsdl-soap-1-2-binding	5-10-wsdl-soap-1-2-binding	  5.10.1 Identifying a WSDL SOAP 1.2 Binding
+5-10-2-description	5-10-wsdl-soap-1-2-binding	  5.10.2 Description
+5-10-3-soap-1-2-binding-rules	5-10-wsdl-soap-1-2-binding	  5.10.3 SOAP 1.2 Binding Rules
+SOAPHTTPSelection-2082	5-10-wsdl-soap-1-2-binding	  5.10.4 Binding WSDL 2.0 MEPs to SOAP 1.2 MEPs
+5-10-4-1-wsdl-in-out-to-soap-request-response	SOAPHTTPSelection-2082	  5.10.4.1 WSDL In-Out to SOAP Request-Response
+5-10-4-1-1-the-client	5-10-4-1-wsdl-in-out-to-soap-request-response	  5.10.4.1.1 The Client
+5-10-4-1-2-the-service	5-10-4-1-wsdl-in-out-to-soap-request-response	  5.10.4.1.2 The Service
+5-10-4-2-wsdl-in-out-to-soap-soap-response	SOAPHTTPSelection-2082	  5.10.4.2 WSDL In-Out to SOAP SOAP-Response
+5-10-4-2-1-the-client	5-10-4-2-wsdl-in-out-to-soap-soap-response	  5.10.4.2.1 The Client
+5-10-4-2-2-the-service	5-10-4-2-wsdl-in-out-to-soap-soap-response	  5.10.4.2.2 The Service
+5-10-4-3-wsdl-in-only-to-soap-request-response	SOAPHTTPSelection-2082	  5.10.4.3 WSDL In-Only to SOAP Request-Response
+5-10-4-3-1-the-client	5-10-4-3-wsdl-in-only-to-soap-request-response	  5.10.4.3.1 The Client
+5-10-4-3-2-the-service	5-10-4-3-wsdl-in-only-to-soap-request-response	  5.10.4.3.2 The Service
+5-10-4-4-wsdl-robust-in-only-to-soap-request-response	SOAPHTTPSelection-2082	  5.10.4.4 WSDL Robust-In-Only to SOAP Request-Response
+5-10-4-4-1-the-client	5-10-4-4-wsdl-robust-in-only-to-soap-request-response	  5.10.4.4.1 The Client
+5-10-4-4-2-the-service	5-10-4-4-wsdl-robust-in-only-to-soap-request-response	  5.10.4.4.2 The Service
+5-11-conformance	MultipartStyle-2063	  5.11 Conformance
+6-wsdl-http-binding-extension	web-services-description-language-wsdl-version-2-0-part-2-adjuncts	  6. WSDL HTTP Binding Extension
+instance_data	6-wsdl-http-binding-extension	  6.1 Identifying the use of the HTTP Binding
+6-2-http-syntax-summary-non-normative	6-wsdl-http-binding-extension	  6.2 HTTP Syntax Summary (Non-Normative)
+6-3-supported-extensions	6-wsdl-http-binding-extension	  6.3 Supported Extensions
+6-4-http-binding-rules	6-wsdl-http-binding-extension	  6.4 HTTP Binding Rules
+6-4-1-http-method-selection	6-4-http-binding-rules	  6.4.1 HTTP Method Selection
+HTTPBinding-2083	6-4-http-binding-rules	  6.4.2 HTTP Content Encoding Selection
+HTTPBinding-2085	6-4-http-binding-rules	  6.4.3 Payload Construction And Serialization Format
+HTTPBinding-2088	HTTPBinding-2085	  6.4.3.1 Serialization rules for XML messages
+HTTPBinding-2089	6-4-http-binding-rules	  6.4.4 Default input and output serialization format
+method_value	6-4-http-binding-rules	  6.4.5 HTTP Header Construction
+HTTPHeader-2092	6-4-http-binding-rules	  6.4.6 HTTP Request IRI
+HTTPBindingOperation-2093	6-wsdl-http-binding-extension	  6.5 Binding Operations
+6-5-1-description	HTTPBindingOperation-2093	  6.5.1 Description
+InterfaceOperation-2097	HTTPBindingOperation-2093	  6.5.2 Relationship to WSDL Component Model
+property-BindingOperation.httpqueryparameterseparator	HTTPBindingOperation-2093	  6.5.3 Specification of serialization rules allowed
+HTTPBindingOperation-2101	HTTPBindingOperation-2093	  6.5.4 XML Representation
+6-5-5-mapping-from-xml-representation-to-component-properties	HTTPBindingOperation-2093	  6.5.5 Mapping from XML Representation to Component Properties
+tab_HTTP_Operation_Mapping	6-wsdl-http-binding-extension	  6.6 Declaring HTTP Headers
+6-6-1-description	tab_HTTP_Operation_Mapping	  6.6.1 Description
+6-6-2-relationship-to-wsdl-component-model	tab_HTTP_Operation_Mapping	  6.6.2 Relationship to WSDL Component Model
+HTTPHeader-2102	tab_HTTP_Operation_Mapping	  6.6.3 HTTP Header component
+property-HTTPHeader.parent	tab_HTTP_Operation_Mapping	  6.6.4 XML Representation
+6-6-5-mapping-from-xml-representation-to-component-properties	tab_HTTP_Operation_Mapping	  6.6.5 Mapping from XML Representation to Component Properties
+tab_HTTP_Header_Mapping	tab_HTTP_Operation_Mapping	  6.6.6 IRI Identification Of An HTTP Header component
+6-7-specifying-http-error-code-for-faults	6-wsdl-http-binding-extension	  6.7 Specifying HTTP Error Code for Faults
+6-7-1-description	6-7-specifying-http-error-code-for-faults	  6.7.1 Description
+HTTPBindingFault-2105	6-7-specifying-http-error-code-for-faults	  6.7.2 Relationship to WSDL Component Model
+HTTPBindingFault-2106	6-7-specifying-http-error-code-for-faults	  6.7.3 XML Representation
+6-7-4-mapping-from-xml-representation-to-component-properties	6-7-specifying-http-error-code-for-faults	  6.7.4 Mapping from XML Representation to Component Properties
+tab_HTTP_Fault_Mapping	6-wsdl-http-binding-extension	  6.8 Serialization Format of Instance Data
+http_sfstyles	tab_HTTP_Fault_Mapping	  6.8.1 Serialization of the instance data in parts of the HTTP request IRI
+HTTPSerialization-2108	http_sfstyles	  6.8.1.1 Construction of the request IRI using the {http location} property
+HTTPSerialization-2110	tab_HTTP_Fault_Mapping	  6.8.2 Serialization as "application/x-www-form-urlencoded"
+HTTPSerialization-2112	HTTPSerialization-2110	  6.8.2.1 Case of elements cited in the {http location} property
+6-8-2-2-serialization-of-content-of-the-instance-data-not-cited-in-the-http-location-property	HTTPSerialization-2110	  6.8.2.2 Serialization of content of the instance data not cited in the {http location} property
+HTTPSerialization-2113	6-8-2-2-serialization-of-content-of-the-instance-data-not-cited-in-the-http-location-property	  6.8.2.2.1 Construction of the query string
+urlencoded_example_querystring	6-8-2-2-serialization-of-content-of-the-instance-data-not-cited-in-the-http-location-property	  6.8.2.2.2 Controlling the serialization of the query string in the request IRI
+tab_HTTP_URLEnc_Ignore	6-8-2-2-serialization-of-content-of-the-instance-data-not-cited-in-the-http-location-property	  6.8.2.2.3 Serialization in the request IRI
+urlencoded_example	6-8-2-2-serialization-of-content-of-the-instance-data-not-cited-in-the-http-location-property	  6.8.2.2.4 Serialization in the message body
+urlencoded_example_body	tab_HTTP_Fault_Mapping	  6.8.3 Serialization as "application/xml"
+HTTPSerialization-2120	tab_HTTP_Fault_Mapping	  6.8.4 Serialization as "multipart/form-data"
+HTTPSerialization-2125	6-wsdl-http-binding-extension	  6.9 Specifying the Content Encoding
+6-9-1-description	HTTPSerialization-2125	  6.9.1 Description
+6-9-2-relationship-to-wsdl-component-model	HTTPSerialization-2125	  6.9.2 Relationship to WSDL Component Model
+property-BindingFault.httpcontentencoding	HTTPSerialization-2125	  6.9.3 XML Representation
+6-9-4-mapping-from-xml-representation-to-component-properties	HTTPSerialization-2125	  6.9.4 Mapping from XML Representation to Component Properties
+tab_HTTP_Content_Coding_Mapping	6-wsdl-http-binding-extension	  6.10 Specifying the Use of HTTP Cookies
+6-10-1-description	tab_HTTP_Content_Coding_Mapping	  6.10.1 Description
+6-10-2-relationship-to-wsdl-component-model	tab_HTTP_Content_Coding_Mapping	  6.10.2 Relationship to WSDL Component Model
+property-Binding.httpcookies	tab_HTTP_Content_Coding_Mapping	  6.10.3 XML Representation
+6-10-4-mapping-from-xml-representation-to-component-properties	tab_HTTP_Content_Coding_Mapping	  6.10.4 Mapping from XML Representation to Component Properties
+HTTPCookies-2126	6-wsdl-http-binding-extension	  6.11 Specifying HTTP Access Authentication
+6-11-1-description	HTTPCookies-2126	  6.11.1 Description
+6-11-2-relationship-to-wsdl-component-model	HTTPCookies-2126	  6.11.2 Relationship to WSDL Component Model
+HTTPAccessAuthentication-2127	HTTPCookies-2126	  6.11.3 XML Representation
+6-11-4-mapping-from-xml-representation-to-component-properties	HTTPCookies-2126	  6.11.4 Mapping from XML Representation to Component Properties
+tab_HTTP_Access_Authentication_Mapping	6-wsdl-http-binding-extension	  6.12 Conformance
+7-references	web-services-description-language-wsdl-version-2-0-part-2-adjuncts	  7. References
+7-1-normative-references	7-references	  7.1 Normative References
+XForms10	7-references	  7.2 Informative References
+XPTR	web-services-description-language-wsdl-version-2-0-part-2-adjuncts	  A. Acknowledgements (Non-Normative)
+b-component-summary-non-normative	web-services-description-language-wsdl-version-2-0-part-2-adjuncts	  B. Component Summary (Non-Normative)
+component-summary	web-services-description-language-wsdl-version-2-0-part-2-adjuncts	  C. Assertion Summary (Non-Normative)
+PRODUCTIONS
+PROVISIONS
+1-1-notational-conventions	MUST	The keywords "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in RFC2119 [ IETF RFC 2119 ].
+tabprefns	MAY	The assertion identifiers MAY be used by implementations of this specification for any purpose, e.g.
+2-predefined-message-exchange-patterns	MAY	Note: A node MAY be accessible via more than one physical address or transport.
+2-predefined-message-exchange-patterns	MAY	Like interfaces and operations, WSDL message exchange patterns do not exhaustively describe the set of messages exchanged between a service and other nodes; by some prior agreement, another node and/or the service MAY send messages (to each other or to other nodes) that are not described by the pattern.
+2-2-fault-propagation-rules	MUST	Nodes that generate faults MUST attempt to propagate the faults in accordance with the governing ruleset, but it is understood that any delivery of a network message is best effort, not guaranteed.
+2-2-fault-propagation-rules	MUST	When a fault is generated, the generating node MUST attempt to propagate the fault, and MUST do so in the direction and to the recipient specified by the ruleset.
+2-2-fault-propagation-rules	MAY	† &#160; However, extensions or binding extensions MAY modify these rulesets.
+MEPTermination-2006	MAY	When the Fault Replaces Message propagation rule is in effect, any message after the first in the pattern MAY be replaced with a fault message, which MUST have identical direction.
+MEPTermination-2006	MUST	† The fault message MUST be delivered to the same target node as the message it replaces, unless otherwise specified by an extension or binding extension.
+MEPTermination-2006	MUST	If there is no path to this node, the fault MUST be discarded.
+FaultDelivery-2008	MAY	When the Message Triggers Fault propagation rule is in effect, any message, including the first in the pattern, MAY trigger a fault message, which MUST have opposite direction.
+FaultDelivery-2008	MUST	† The fault message MUST be delivered to the originator of the triggering message, unless otherwise specified by an extension or binding extension.
+FaultDelivery-2008	MAY	Any node MAY propagate a fault message, and MUST NOT do so more than once for each triggering message.
+FaultDelivery-2008	MUST	If there is no path to the originator, the fault MUST be discarded.
+FaultDelivery-2010	MUST NOT	When the No Faults propagation rule is in effect, faults MUST NOT be propagated.
+3-1-operation-safety	MAY	This extension MAY be used for setting defaults in bindings, such as in the HTTP binding (see 6.5.5 Mapping from XML Representation to Component Properties ).
+3-1-1-relationship-to-wsdl-component-model	REQUIRED	The safety extension adds the following property to the Interface Operation component model (defined in [ WSDL 2.0 Core Language ]): { safe } REQUIRED.
+3-1-1-relationship-to-wsdl-component-model	MAY	If this property is "false", then no assertion has been made about the safety of the operation, thus the operation MAY or MAY NOT be safe.
+3-1-1-relationship-to-wsdl-component-model	SHOULD	However, an operation SHOULD be marked safe if it meets the criteria for a safe interaction defined in Section 3.4 of [ Web Architecture ].
+OperationSafety-2027	OPTIONAL	> </operation> </interface> </description> The XML representation for the safety extension is an attribute information item with the following Infoset properties: An OPTIONAL safe attribute information item with the following Infoset properties: † A [local name] of safe A [namespace name] of "http://www.w3.org/ns/wsdl-extensions" A type of xs:boolean
+4-1-rpc-style	MUST	An Interface Operation component conforming to the RPC style MUST obey the constraints listed further below.
+4-1-rpc-style	MUST	Also, if the wrpc:signature extension is engaged simultaneously, the corresponding attribute information item MUST be valid according to the schema for the extension and additionally MUST obey the constraints listed in 4.1.1 wrpc:signature Extension and 4.1.2 XML Representation of the wrpc:signature Extension .
+4-1-rpc-style	MUST	Furthermore, the associated messages MUST conform to the rules below, described using XML Schema [ XML Schema Structures ].
+4-1-rpc-style	MUST	If the RPC style is used by an Interface Operation component then its { message exchange pattern } property MUST have the value either "http://www.w3.org/ns/wsdl/in-only" or "http://www.w3.org/ns/wsdl/in-out".
+4-1-rpc-style	MUST	"http://www.w3.org/ns/wsdl/in-only", then the conditions stated below that refer to output elements MUST be considered to be implicitly satisfied.
+4-1-rpc-style	MUST	The value of the { message content model } property for the Interface Message Reference components of the { interface message references } property MUST be "#element".
+4-1-rpc-style	MUST	† The content model of input and output { element declaration } elements MUST be defined using a complex type that contains a sequence from XML Schema.
+4-1-rpc-style	MUST	† The input sequence MUST only contain elements and element wildcards.
+4-1-rpc-style	MUST NOT	† It MUST NOT contain other structures such as xs:choice .
+4-1-rpc-style	MUST NOT	The input sequence MUST NOT contain more than one element wildcard.
+4-1-rpc-style	MUST	† The element wildcard, if present, MUST appear after any elements.
+4-1-rpc-style	MUST	† The output sequence MUST only contain elements.
+4-1-rpc-style	MUST NOT	† It MUST NOT contain other structures such as xs:choice .
+4-1-rpc-style	MUST	Both the input and output sequences MUST contain only local element children.
+4-1-rpc-style	MAY	† Note that these child elements MAY contain the following attributes: nillable , minOccurs and maxOccurs .
+4-1-rpc-style	MUST	The local name of input element's QName MUST be the same as the Interface Operation component's name.
+4-1-rpc-style	MUST	† Input and output elements MUST both be in the same namespace.
+4-1-rpc-style	MUST NOT	† The complex type that defines the body of an input or an output element MUST NOT contain any local attributes.
+4-1-rpc-style	MUST	If elements with the same qualified name appear as children of both the input and output elements, then they MUST both be declared using the same named type.
+4-1-rpc-style	MUST NOT	† The input or output sequence MUST NOT contain multiple children elements declared with the same name.
+RPCStyle-2041	MAY	The wrpc:signature extension attribute information item MAY be used in conjunction with the RPC style to describe the exact signature of the function represented by an operation that uses the RPC style.
+RPCStyle-2041	OPTIONAL	When present, the wrpc:signature extension contributes the following property to the Interface Operation component it is applied to: { rpc signature } OPTIONAL, but MUST be present when the style is RPC † .
+RPCStyle-2041	MUST	Values for the second component MUST be chosen among the following four: "#in", "#out", "#inout" "#return".
+RPCStyle-2041	MUST	† The value of the { rpc signature } property MUST satisfy the following conditions: The value of the first component of each pair (q, t) MUST be unique within the list.
+RPCStyle-2041	MUST	† For each child element of the input and output messages of the operation, a pair (q, t) , whose first component q is equal to the qualified name of that element, MUST be present in the list, with the caveat that elements that appear with cardinality greater than one MUST be treated as a single element.
+RPCStyle-2041	MUST	† For each pair (q, #in) , there MUST be a child element of the input element with a name of q .
+RPCStyle-2041	MUST NOT	There MUST NOT be a child element of the output element with the name of q .
+RPCStyle-2041	MUST	† For each pair (q, #out) , there MUST be a child element of the output element with a name of q .
+RPCStyle-2041	MUST NOT	There MUST NOT be a child element of the input element with the name of q .
+RPCStyle-2041	MUST	† For each pair (q, #inout) , there MUST be a child element of the input element with a name of q .
+RPCStyle-2041	MUST	There MUST also be a child element of the output element with the name of q .
+RPCStyle-2041	MUST	† For each pair (q, #return) , there MUST be a child element of the output element with a name of q .
+RPCStyle-2041	MUST NOT	There MUST NOT be a child element of the input element with the name of q .
+RPCStyle-2041	MUST	During the composition of L1 and L2 , the relative order of members in the original list MUST be preserved.
+WRPC-2049	MUST	Additionally, each even-numbered item (0, 2, 4, ...) in the list MUST be of type xs:QName and each odd-numbered item (1, 3, 5, ...) in the list MUST be of the subtype of xs:token described in the previous paragraph.
+tab_InterfaceOperation_RPC_Signature_Mapping	MUST	When using this style, the value of the { message content model } property of the Interface Message Reference component corresponding to the initial message of the message exchange pattern MUST be "#element".
+tab_InterfaceOperation_RPC_Signature_Mapping	MUST	This schema MUST adhere to the rules below: The content model of this element is defined using a complex type that contains a sequence from XML Schema.
+tab_InterfaceOperation_RPC_Signature_Mapping	MUST	The sequence MUST only contain elements.
+tab_InterfaceOperation_RPC_Signature_Mapping	MUST NOT	† It MUST NOT contain other structures such as xs:choice .
+tab_InterfaceOperation_RPC_Signature_Mapping	MUST	The sequence MUST contain only local element children.
+tab_InterfaceOperation_RPC_Signature_Mapping	MUST	The localPart of the element's QName MUST be the same as the Interface Operation component's { name }.
+tab_InterfaceOperation_RPC_Signature_Mapping	MUST NOT	† The complex type that defines the body of the element or its children elements MUST NOT contain any attributes.
+tab_InterfaceOperation_RPC_Signature_Mapping	MUST	† The children elements of the sequence MUST derive from xs:simpleType , and MUST NOT be of the type or derive from xs:QName , xs:NOTATION , xs:hexBinary or xs:base64Binary .
+IRIStyle-2056	MUST	When using this style, the value of the { message content model } property of the Interface Message Reference component corresponding to the initial message of the message exchange pattern MUST be "#element".
+IRIStyle-2056	MUST	This schema MUST adhere to the rules below: The content model of this element is defined using a complex type that contains a sequence from XML Schema.
+IRIStyle-2056	MUST	The sequence MUST only contain elements.
+IRIStyle-2056	MUST NOT	† It MUST NOT contain other structures such as xs:choice .
+IRIStyle-2056	MUST	The sequence MUST contain only local element children.
+IRIStyle-2056	MUST	† The attributes minOccurs and maxOccurs for these child elements MUST have a value 1 .
+IRIStyle-2056	MUST	The localPart of the element's QName MUST be the same as the Interface Operation component's { name }.
+IRIStyle-2056	MUST NOT	† The complex type that defines the body of the element or its children elements MUST NOT contain any attributes.
+IRIStyle-2056	MUST NOT	† The sequence MUST NOT contain multiple children element declared with the same local name.
+MultipartStyle-2063	MUST NOT	These properties MUST NOT be used unless the underlying protocol is HTTP.
+5-3-soap-binding-rules	MUST	&#160; When formulating the SOAP envelope to be transmitted, the contents of the payload (i.e., the contents of the SOAP Body element information item of the SOAP envelope) MUST be what is defined by the corresponding Interface Message Reference component.
+5-3-soap-binding-rules	MUST	The following binding rules MUST be adhered to: If the value of the { message content model } property of the Interface Message Reference component is "#any", then the payload MAY be any one XML element.
+5-3-soap-binding-rules	MUST	If the value is "#none", then the payload MUST be empty.
+5-3-soap-binding-rules	MUST	† If the value is "#element", then the payload MUST be the element information item identified by the { element declaration } property of the Interface Message Reference component.
+5-3-soap-binding-rules	MUST	† If the Interface Message Reference component is declared using a non-XML type system (as considered in the Types section of [ WSDL 2.0 Core Language ]), then additional binding rules MUST be defined to indicate how to map those components into the SOAP envelope.
+5-3-soap-binding-rules	MAY	If the { soap headers } property as defined in section 5.9 Declaring SOAP Header Blocks exists and is not empty in a Binding Message Reference or Binding Fault component, then an element information item conforming to the element declaration of a SOAP Header Block component's { element declaration } property, in the { soap headers } property, MAY be turned into a SOAP header block for the corresponding message.
+5-3-soap-binding-rules	REQUIRED	If the value of the SOAP Header Block component's { required } property is "true", the inclusion of this SOAP header block is REQUIRED, otherwise it is OPTIONAL.
+5-3-soap-binding-rules	MUST	And, if the SOAP Header Block component's { mustUnderstand } property is present and its value is "true", that particular SOAP header block MUST be marked with a mustUnderstand attribute information item with a value of "true" or "1" as per the SOAP specification.
+5-4-1-description	MUST	Every SOAP binding MUST indicate what version of SOAP is in use for the operations of the interface that this binding applies to.
+SOAPBinding-2069	REQUIRED	The SOAP protocol specification adds the following property to the WSDL component model (as defined in [ WSDL 2.0 Core Language ]): { soap version } REQUIRED.
+5-5-1-description	MUST	Every SOAP binding MUST indicate what underlying protocol is in use.
+SOAPBinding-2070	REQUIRED	The SOAP protocol specification adds the following property to the WSDL component model (as defined in [ WSDL 2.0 Core Language ]): { soap underlying protocol } REQUIRED.
+property-Binding.soapunderlyingprotocol	REQUIRED	</binding> </description> The XML representation for specifying the SOAP protocol is a REQUIRED attribute information item with the following Infoset properties: A [local name] of protocol A [namespace name] of "http://www.w3.org/ns/wsdl/soap" A type of xs:anyURI
+5-6-1-description	MUST	For every Interface Fault component contained in an Interface component, a mapping to a SOAP Fault MUST be described.
+SOAPBindingFault-2071	REQUIRED	The SOAP Fault binding extension adds the following properties to the WSDL component model (as defined in [ WSDL 2.0 Core Language ]): { soap fault code } REQUIRED.
+SOAPBindingFault-2071	MUST	A union of xs:QName and xs:token , to the Binding Fault component, where: when the value of the { soap version } is "1.2", the allowed QNames MUST be the ones defined by [ SOAP 1.2 Part 1: Messaging Framework (Second Edition) ], section 5.4.6 † ; the allowed token value is "#any".
+SOAPBindingFault-2071	REQUIRED	{ soap fault subcodes } REQUIRED.
+property-BindingFault.soapfaultsubcodes	OPTIONAL	> <documentation />* </fault>* </binding> </description> The XML representation for binding a SOAP Fault are two attribute information item s with the following Infoset properties: wsoap:code OPTIONAL attribute information item A [local name] of code A [namespace name] of "http://www.w3.org/ns/wsdl/soap" A type of union of xs:QName and xs:token where the allowed token value is "#any" wsoap:subcodes OPTIONAL attribute information item A [local name] of subcodes A [namespace name] of "http://www.w3.org/ns/wsdl/soap" A type of union of list of xs:QName , and xs:token where the allowed token value is "#any"
+5-7-2-relationship-to-wsdl-component-model	OPTIONAL	The SOAP Operation binding extension specification adds the following property to the WSDL component model (as defined in [ WSDL 2.0 Core Language ]): { soap mep default } OPTIONAL.
+5-7-2-relationship-to-wsdl-component-model	OPTIONAL	{ soap mep } OPTIONAL.
+5-7-2-relationship-to-wsdl-component-model	OPTIONAL	{ soap action } OPTIONAL.
+SOAPAction-2075	OPTIONAL	> </operation> </binding> </description> The XML representation for binding a Binding Operation are two attribute information item s with the following Infoset properties: wsoap:mep OPTIONAL attribute information item A [local name] of mep A [namespace name] of "http://www.w3.org/ns/wsdl/soap" A type of xs:anyURI wsoap:action OPTIONAL attribute information item A [local name] of action A [namespace name] of "http://www.w3.org/ns/wsdl/soap" A type of xs:anyURI The following attribute information item for the binding element information item is defined: wsoap:mepDefault OPTIONAL attribute information item A [local name] of mepDefault A [namespace name] of " http://www.w3.org/ns/wsdl/soap " A type of xs:anyURI
+5-8-2-relationship-to-wsdl-component-model	OPTIONAL	The SOAP Module component adds the following property to the WSDL component model (as defined in [ WSDL 2.0 Core Language ]): { soap modules } OPTIONAL.
+5-8-2-relationship-to-wsdl-component-model	OPTIONAL	A set of SOAP Module components as defined in 5.8.3 SOAP Module component to the Binding component Similarly, { soap modules } OPTIONAL, to the Binding Operation component Similarly, { soap modules } OPTIONAL, to the Binding Message Reference component Similarly, { soap modules } OPTIONAL, to the Binding Fault component Similarly, { soap modules } OPTIONAL, to the Binding Fault Reference component The SOAP modules applicable for a particular operation of any service, consists of all the modules specified in the input or output Binding Message Reference components, the infault or outfault Binding Fault Reference components, those specified within the Binding Fault components, those specified within the Binding Operation components and those specified within the Binding component.
+property-BindingFaultReference.soapmodules	REQUIRED	The properties of the SOAP Module component are as follows: { ref } REQUIRED.
+property-BindingFaultReference.soapmodules	REQUIRED	{ required } REQUIRED.
+property-BindingFaultReference.soapmodules	REQUIRED	{ parent } REQUIRED.
+property-SOAPModule.parent	REQUIRED	/>* </outfault> </operation> </binding> </description> The XML representation for a SOAP Module component is an element information item with the following Infoset properties: A [local name] of module A [namespace name] of "http://www.w3.org/ns/wsdl/soap" One or more attribute information item s amongst its [attributes] as follows: A REQUIRED ref attribute information item with the following Infoset properties: A [local name] of ref A [namespace name] which has no value A type of xs:anyURI An OPTIONAL required attribute information item with the following Infoset properties: A [local name] of required A [namespace name] which has no value A type of xs:boolean Zero or more namespace qualified attribute information item s.
+property-SOAPModule.parent	MUST NOT	The [namespace name] of such attribute information item s MUST NOT be "http://www.w3.org/ns/wsdl" and MUST NOT be "http://www.w3.org/ns/wsdl/soap".
+property-SOAPModule.parent	MUST NOT	The [namespace name] of such element information item s MUST NOT be "http://www.w3.org/ns/wsdl" and MUST NOT be "http://www.w3.org/ns/wsdl/soap".
+5-9-2-relationship-to-wsdl-component-model	OPTIONAL	The SOAP Header Blocks binding extension specification adds the following property to the WSDL component model (as defined in [ WSDL 2.0 Core Language ]): { soap headers } OPTIONAL.
+5-9-2-relationship-to-wsdl-component-model	OPTIONAL	Similarly, { soap headers } OPTIONAL, to the Binding Fault component.
+property-BindingFault.soapheaders	MAY	The presence of a SOAP Header Block component in a WSDL description indicates that the service supports headers, and MAY require a client interacting with the service to use the described header block.
+property-BindingFault.soapheaders	REQUIRED	The properties of the SOAP Header Block component are as follows: { element declaration } REQUIRED.
+property-BindingFault.soapheaders	REQUIRED	{ mustUnderstand } REQUIRED.
+property-BindingFault.soapheaders	MUST	When its value is "true", the SOAP header block MUST be decorated with a SOAP mustUnderstand attribute information item with a value of "true"; if so, the XML element declaration referenced by the { element declaration } property MUST allow this SOAP mustUnderstand attribute information item .
+property-BindingFault.soapheaders	REQUIRED	{ required } REQUIRED.
+property-BindingFault.soapheaders	MUST	If the value is "true", then the SOAP header block MUST be included in the message.
+property-BindingFault.soapheaders	MAY	† If it is "false", then the SOAP header block MAY be included.
+property-BindingFault.soapheaders	REQUIRED	{ parent } REQUIRED.
+property-SOAPHeaderBlock.parent	REQUIRED	</output>* </operation>* </binding> </description> The XML representation for a SOAP Header Block component is an element information item with the following Infoset properties: A [local name] of header A [namespace name] of "http://www.w3.org/ns/wsdl/soap" One or more attribute information item s amongst its [attributes] as follows: A REQUIRED element attribute information item with the following Infoset properties: A [local name] of element A [namespace name] which has no value A type of xs:QName An OPTIONAL mustUnderstand attribute information item with the following Infoset properties: A [local name] of mustUnderstand A [namespace name] which has no value A type of xs:boolean An OPTIONAL required attribute information item with the following Infoset properties: A [local name] of required A [namespace name] which has no value A type of xs:boolean Zero or more namespace qualified attribute information item s.
+property-SOAPHeaderBlock.parent	MUST NOT	The [namespace name] of such attribute information item s MUST NOT be "http://www.w3.org/ns/wsdl" and MUST NOT be "http://www.w3.org/ns/wsdl/soap".
+property-SOAPHeaderBlock.parent	MUST NOT	The [namespace name] of such element information item s MUST NOT be "http://www.w3.org/ns/wsdl" and MUST NOT be "http://www.w3.org/ns/wsdl/soap".
+5-9-5-mapping-xml-representation-to-component-properties	MUST	The value of the element attribute information item MUST resolve to a global element declaration from the { element declarations } property of the Description component.
+5-10-2-description	MAY	Other values MAY be used for this property in conjunction with the SOAP 1.2 binding extension defined by this specification provided that the semantics of such protocols are consistent with this binding extension.
+5-10-3-soap-1-2-binding-rules	MUST	Otherwise, the Interface Operation component's { message exchange pattern } property MUST have the value "http://www.w3.org/ns/wsdl/in-out", and the SOAP MEP is the URI "http://www.w3.org/2003/05/soap/mep/request-response/" identifying the SOAP Request-Response Message Exchange Pattern as defined in [ SOAP 1.2 Part 2: Adjuncts (Second Edition) ].
+5-10-3-soap-1-2-binding-rules	MUST	&#160; If any, the value of the SOAP "Detail" element MUST be the element information item identified by the { element declaration } property of the Interface Fault component.
+5-10-4-1-wsdl-in-out-to-soap-request-response	MAY	Extensions (such as [ WSA 1.0 Core ]) MAY alter these mappings.
+5-10-4-2-wsdl-in-out-to-soap-soap-response	MAY	Extensions (such as [ WSA 1.0 Core ]) MAY alter these mappings.
+5-10-4-2-1-the-client	MUST	The value of the { message content model } property for the Interface Message Reference components of the { interface message references } property MUST be either "#element" or "#none".
+5-10-4-3-wsdl-in-only-to-soap-request-response	MAY	Extensions (such as [ WSA 1.0 Core ]) MAY alter these mappings.
+5-10-4-4-wsdl-robust-in-only-to-soap-request-response	MAY	Extensions (such as [ WSA 1.0 Core ]) MAY alter these mappings.
+6-3-supported-extensions	MUST	An implementation of the HTTP binding extension MUST support the following extensions: "http://www.w3.org/ns/wsdl-extensions/safe" (see 3.1 Operation safety )
+6-4-1-http-method-selection	MUST	When formulating the HTTP message to be transmitted, the HTTP request method used MUST be selected using one of the following: † For a given Interface Operation component, if there is a Binding Operation component whose { interface operation } property matches the component in question and its { http method } property has a value, then the value of the { http method } property.
+HTTPBinding-2083	MUST	When formulating the HTTP message to be transmitted, content encoding for a given Binding Message Reference component is determined as follows: † If the { http content encoding } property has a non-empty value, a Content-Encoding header-field MUST be inserted with the value of this property.
+HTTPBinding-2083	MUST	Otherwise, if the value of the parent Binding Operation component's { http content encoding default } property has a non-empty value, a Content-Encoding header-field MUST be inserted with the value of this property.
+HTTPBinding-2083	MUST	Otherwise, if the value of the grandparent Binding component's { http content encoding default } property has a non-empty value, a Content-Encoding header-field MUST be inserted with the value of this property.
+HTTPBinding-2083	MUST	When formulating the HTTP fault message to be transmitted, content encoding for a given Binding Fault component is determined as follows: † If the { http content encoding } property has a non-empty value, then a Content-Encoding header-field MUST be inserted with the value of this property.
+HTTPBinding-2083	MUST	If the { http content encoding default } property has a non-empty value, then a Content-Encoding header-field MUST be inserted with the value of this property.
+HTTPBinding-2085	MUST	the contents of the HTTP message body) MUST be what is defined by the corresponding Interface Message Reference or Interface Fault components, serialized as specified by the serialization format used.
+HTTPBinding-2085	MUST	The HTTP request serialization format MUST be in the media type range specified by the { http input serialization } property.
+HTTPBinding-2085	MUST	The HTTP response serialization format MUST be in the media type range specified by the { http output serialization } property.
+HTTPBinding-2085	MUST	The HTTP serialization format of a fault MUST be in the media type range specified by the { http fault serialization } property.
+HTTPBinding-2085	MAY	The serialization format MAY have associated media type parameters (specified with the parameter production of media-range in Section 14.1 of [ IETF RFC 2616 ].
+HTTPBinding-2085	MUST	If the value is "#none", then the payload MUST be empty and the value of the corresponding serialization property ({ http input serialization } or { http output serialization }) is ignored.
+HTTPBinding-2085	MUST	If the Interface Message Reference component or the Interface Fault component is declared using a non-XML type system (as considered in the Types section of [ WSDL 2.0 Core Language ]), then additional binding rules MUST be defined in an extension specification to indicate how to map those components into the HTTP envelope.
+HTTPBinding-2089	MAY	Mechanisms other than setting the serialization properties MAY modify the serialization format of the instance data corresponding to the message.
+method_value	MAY	If the { http headers } property as defined in section 6.6 Declaring HTTP Headers exists and is not empty in a Binding Message Reference or Binding Fault component, HTTP headers conforming to each HTTP Header component contained in this { http headers } property MAY be serialized as follows: † The HTTP header field name used is the value of the { name } property of the HTTP Header component.
+method_value	MUST NOT	The HTTP binding MUST NOT set an HTTP header field corresponding to the value of the { name } property already set by another mechanism, such as the HTTP stack or another feature.
+method_value	REQUIRED	If the value of an HTTP Header component's { required } property is "true", the inclusion of this HTTP header field is REQUIRED † , otherwise it is OPTIONAL.
+6-5-1-description	MAY	This binding extension specification provides a binding to HTTP of Interface Operation components whose { message exchange pattern } property has a value amongst: "http://www.w3.org/ns/wsdl/in-only" "http://www.w3.org/ns/wsdl/robust-in-only" "http://www.w3.org/ns/wsdl/in-out" This HTTP binding extension MAY be used with other message exchange patterns, such as outbound message exchange patterns, provided that additional semantics are defined, for example through an extension.
+6-5-1-description	MUST	† In cases where only one single message is being sent, the message body of the HTTP response MUST be empty.
+6-5-1-description	MUST	† For successful responses, the HTTP response code MUST be: 202 when the MEP is "http://www.w3.org/ns/wsdl/in-only" † 204 when the MEP is "http://www.w3.org/ns/wsdl/robust-in-only" † For every Binding Operation component corresponding to such Interface Operation components, this binding extension specification allows the user to indicate the HTTP method to use, the input, output and fault serialization, and the location of the bound operation.
+InterfaceOperation-2097	OPTIONAL	The HTTP binding extension adds the following properties to the WSDL component model (as defined in [ WSDL 2.0 Core Language ]): { http location } OPTIONAL.
+InterfaceOperation-2097	MUST	It MUST contain an IRI reference and MUST NOT include a fragment identifier component.
+InterfaceOperation-2097	OPTIONAL	† { http method default } OPTIONAL.
+InterfaceOperation-2097	OPTIONAL	{ http method } OPTIONAL.
+InterfaceOperation-2097	REQUIRED	{ http input serialization } REQUIRED.
+InterfaceOperation-2097	REQUIRED	{ http output serialization } REQUIRED.
+InterfaceOperation-2097	REQUIRED	{ http fault serialization } REQUIRED.
+InterfaceOperation-2097	REQUIRED	{ http query parameter separator default } REQUIRED.
+InterfaceOperation-2097	OPTIONAL	{ http query parameter separator } OPTIONAL.
+property-BindingOperation.httpqueryparameterseparator	MUST	The value of the { http input serialization }, { http output serialization } and { http fault serialization } properties is similar to the value allowed for the Accept HTTP header defined by the HTTP 1.1 specification, Section 14.1 (see [ IETF RFC 2616 ]) and MUST follow the production rules defined in that section except for the following: † The prefix "Accept:" MUST NOT be used.
+property-BindingOperation.httpqueryparameterseparator	MAY	These properties indicate the range of media types and associated parameters with which an instance MAY be serialized.
+property-BindingOperation.httpqueryparameterseparator	MUST	The value of the serialization format used for a message is a media type which MUST be covered by this range.
+property-BindingOperation.httpqueryparameterseparator	SHOULD NOT	† &#160; Wild cards (for example, "application/*") SHOULD NOT be used in this attribute information item since they may lead to interoperability problems.
+HTTPBindingOperation-2101	OPTIONAL	> </operation> </binding> </description> The XML representation for binding an Operation are six attribute information item s with the following Infoset properties: An OPTIONAL location attribute information item with the following Infoset properties: A [local name] of location A [namespace name] of "http://www.w3.org/ns/wsdl/http" A type of xs:anyURI An OPTIONAL method attribute information item with the following Infoset properties: A [local name] of method A [namespace name] of "http://www.w3.org/ns/wsdl/http" A type of xs:string An OPTIONAL inputSerialization attribute information item with the following Infoset properties: A [local name] of inputSerialization A [namespace name] of "http://www.w3.org/ns/wsdl/http" A type of xs:string An OPTIONAL outputSerialization attribute information item with the following Infoset properties: A [local name] of outputSerialization A [namespace name] of "http://www.w3.org/ns/wsdl/http" A type of xs:string An OPTIONAL faultSerialization attribute information item with the following Infoset properties: A [local name] of faultSerialization A [namespace name] of "http://www.w3.org/ns/wsdl/http" A type of xs:string An OPTIONAL queryParameterSeparator attribute information item with the following Infoset properties: A [local name] of queryParameterSeparator A [namespace name] of "http://www.w3.org/ns/wsdl/http" A type of xs:string whose pattern facet is "[&;a-zA-Z0-9\-\._~!$'\(\):@/\?\*\+,]{1,1}", "&" and ";" being the most frequently used characters in practice.
+HTTPBindingOperation-2101	OPTIONAL	The following attribute information item s for the binding element information item are defined: An OPTIONAL methodDefault attribute information item with the following Infoset properties: A [local name] of methodDefault A [namespace name] of "http://www.w3.org/ns/wsdl/http" A type of xs:string An OPTIONAL queryParameterSeparatorDefault attribute information item with the following Infoset properties: A [local name] of queryParameterSeparatorDefault A [namespace name] of "http://www.w3.org/ns/wsdl/http" A type of xs:string whose length facet value is "1" .
+6-6-2-relationship-to-wsdl-component-model	OPTIONAL	The HTTP Header binding extension specification adds the following property to the WSDL component model (as defined in [ WSDL 2.0 Core Language ]): { http headers } OPTIONAL.
+6-6-2-relationship-to-wsdl-component-model	OPTIONAL	Similarly, { http headers } OPTIONAL, to the Binding Fault component.
+6-6-2-relationship-to-wsdl-component-model	MUST NOT	A Binding Message Reference or a Binding Fault component's { http headers } property MUST NOT contain multiple HTTP Header components with the same { name } property.
+HTTPHeader-2102	MAY	The presence of a HTTP Header component in a WSDL description indicates that the service support headers, and MAY require a client interacting with the service to use the described header field.
+HTTPHeader-2102	REQUIRED	The properties of the HTTP Header component are as follows: { name } REQUIRED.
+HTTPHeader-2102	REQUIRED	{ type definition } REQUIRED.
+HTTPHeader-2102	MUST	This type MUST be a simple type.
+HTTPHeader-2102	REQUIRED	† { required } REQUIRED.
+HTTPHeader-2102	MUST	If the value is "true", then the HTTP header field MUST be included in the message.
+HTTPHeader-2102	MAY	† If it is "false", then the HTTP header field MAY be included.
+HTTPHeader-2102	REQUIRED	{ parent } REQUIRED.
+property-HTTPHeader.parent	REQUIRED	</output>* </operation>* </binding> </description> The XML representation for a HTTP Header component is an element information item with the following Infoset properties: A [local name] of header A [namespace name] of "http://www.w3.org/ns/wsdl/http" One or more attribute information item s amongst its [attributes] as follows: A REQUIRED name attribute information item with the following Infoset properties: A [local name] of name A [namespace name] which has no value A type of xs:string whose pattern facet is "[!#-'*+\-.0-9A-Z^-z|~]+" .
+property-HTTPHeader.parent	REQUIRED	A REQUIRED type attribute information item with the following Infoset properties: A [local name] of type A [namespace name] which has no value A type of xs:QName An OPTIONAL required attribute information item with the following Infoset properties: A [local name] of required A [namespace name] which has no value A type of xs:boolean Zero or more namespace qualified attribute information item s.
+property-HTTPHeader.parent	MUST NOT	The [namespace name] of such attribute information item s MUST NOT be "http://www.w3.org/ns/wsdl" and MUST NOT be "http://www.w3.org/ns/wsdl/http".
+property-HTTPHeader.parent	MUST NOT	The [namespace name] of such element information item s MUST NOT be "http://www.w3.org/ns/wsdl" and MUST NOT be "http://www.w3.org/ns/wsdl/http".
+6-7-1-description	MAY	For every Interface Fault component contained in an Interface component, an HTTP error code MAY be defined.
+6-7-1-description	SHOULD	The fault definition SHOULD agree with the definition of the HTTP error codes, as specified in section 8 of [ IETF RFC 3205 ].
+HTTPBindingFault-2105	REQUIRED	The HTTP Fault binding extension adds the following property to the WSDL component model (as defined in [ WSDL 2.0 Core Language ]): { http error status code } REQUIRED.
+HTTPBindingFault-2106	OPTIONAL	> </fault>* </binding> </description> The XML representation for binding an HTTP Fault is an attribute information item with the following Infoset properties: a code OPTIONAL attribute information item A [local name] of code A [namespace name] of "http://www.w3.org/ns/wsdl/http" A type of union of xs:int and xs:token where the allowed token value is "#any"
+tab_HTTP_Fault_Mapping	MAY	Those MAY place restrictions on the style of the Interface Operation bound.
+http_sfstyles	MAY	Templating is used by the serialization formats defined in section 6.8 Serialization Format of Instance Data , and MAY be reused by other serialization formats.
+http_sfstyles	MAY	With this HTTP binding, part of the instance data for HTTP requests MAY be serialized in the HTTP request IRI, and another part MAY be serialized in the HTTP message body.
+http_sfstyles	MUST	The resulting IRI MUST be mapped to an URI for use in the HTTP Request as per section 3.1 "Mapping of IRIs to URIs" of the IRI specification [ IETF RFC 3987 ].
+http_sfstyles	MAY	† Additional rules for the serialization of the HTTP request IRI MAY be defined by a serialization format.
+HTTPSerialization-2108	MAY	The { http location } property MAY cite local names of elements from the instance data of the message to be serialized in request IRI.
+HTTPSerialization-2108	MUST	The { http location } property MUST conform to the following EBNF [ ISO/IEC 14977:1996 ] grammar, which represents the patterns for constructing the request IRI: † httpLocation ::= charData?
+HTTPSerialization-2108	SHOULD	(( openBrace | closeBrace | template ) charData?)* charData ::= [^{}]* openBrace ::= '{{' closeBrace ::= '}}' template ::= rawTemplate | encodedTemplate rawTemplate ::= '{!' NCName '}' encodedTemplate ::= '{' NCName '}' The request IRI is constructed as follows ( ALPHA and DIGIT below are defined as per [ IETF RFC 4234 ]): The local name in a template SHOULD match at least one element from the instance data of the input message.
+HTTPSerialization-2108	MUST NOT	elements referenced in templates) MUST NOT carry an xs:nil attribute whose value is "true" † .
+HTTPSerialization-2108	SHOULD	Encoding is performed as follows: The characters in the range: "&" | ";" | "!" | "$" | "'" | "(" | ")" | "*" | "+" | "," | "=" | ":" | "@" SHOULD be percent-encoded.
+HTTPSerialization-2108	MUST	The other characters, EXCEPT the ones in the range: ALPHA | DIGIT | "-" | "." | "_" | "~" , MUST be percent-encoded.
+HTTPSerialization-2108	MUST	Encoding is performed as follows: The value of the { http query parameter separator } property, if present; otherwise the value of the { http query parameter separator default } property, MUST be percent-encoded.
+HTTPSerialization-2108	SHOULD	The characters in the range: "&" | ";" | "!" | "$" | "'" | "(" | ")" | "*" | "+" | "," | "=" | ":" | "@" | "?" | "/" SHOULD be percent-encoded.
+HTTPSerialization-2108	MUST	The other characters, EXCEPT the ones in the range: ALPHA | DIGIT | "-" | "." | "_" | "~" , MUST be percent-encoded.
+HTTPSerialization-2108	MUST	Percent-encoding MUST be performed using the UTF-8 representation of the character as prescribed by section 6.4 of [ IETF RFC 3987 ].
+HTTPSerialization-2110	MUST	If this format is used then the { style } property of Interface Operation component being bound MUST contain a value of "http://www.w3.org/ns/wsdl/style/iri" as defined in 4.2 IRI Style , i.e.
+HTTPSerialization-2110	MAY	WSDL HTTP Binding Extension ), "application/x-www-form-urlencoded" MAY be used as a serialization format for an input message (HTTP Request), but MUST NOT be used as a serialization format for an output or fault message (HTTP Response).
+HTTPSerialization-2113	MUST NOT	The instance data MUST NOT contain elements with an xs:nil attribute whose value is "true".
+HTTPSerialization-2113	MUST	Replacement values falling outside the range ( ALPHA and DIGIT below are defined as per [ IETF RFC 4234 ]): ALPHA | DIGIT | "-" | "." | "_" | "~" | "!" | "$" | "&" | "'" | "(" | ")" | "*" | "+" | "," | ";" | "=" | ":" | "@" , MUST be percent-encoded.
+HTTPSerialization-2113	MUST	Percent-encoding MUST be performed using the UTF-8 representation of the character as prescribed by section 6.4 of [ IETF RFC 3987 ].
+urlencoded_example_querystring	REQUIRED	This serialization format adds the following property to the Binding Operation component: { http location ignore uncited } REQUIRED.
+urlencoded_example_querystring	MUST	This boolean indicates whether elements not cited in the { http location } property MUST be appended to the request IRI or ignored.
+urlencoded_example_querystring	MUST	When serializing an HTTP request that does not allow an HTTP message body, and when { http location ignore uncited } is "true", any element NOT cited in the { http location } property MUST be defined in the schema as nillable , or have a default value, or appear no less frequently than specified by the minOccurs value.
+urlencoded_example_querystring	SHOULD NOT	The element declaration SHOULD NOT combine a default value with nillable .
+urlencoded_example_querystring	OPTIONAL	† The XML representation for this property is an attribute information item with the following Infoset properties: An OPTIONAL ignoreUncited attribute information item with the following Infoset properties: A [local name] of ignoreUncited A [namespace name] of "http://www.w3.org/ns/wsdl/http" A type of xs:boolean The mapping from the XML representation to component properties is as follows: Table 6-7.
+urlencoded_example_body	MUST	The Content-Type HTTP header MUST have the value application/xml [ IETF RFC 3023 ], or a media type compatible with application/xml as specified in section 6.4.3.1 Serialization rules for XML messages .
+urlencoded_example_body	MAY	† Other HTTP headers MAY be used.
+HTTPSerialization-2120	MAY	WSDL HTTP Binding Extension ), "multipart/form-data" MAY be used as a serialization format for an input message (HTTP Request), but MUST NOT be used as a serialization format for an output or fault message (HTTP Response).
+HTTPSerialization-2120	MUST	Each element in the sequence is serialized into a part as follow: The Content-Disposition header MUST have the value form-data , and its name parameter is the local name of the element.
+HTTPSerialization-2120	MUST	† The Content-Type header MUST have the value: † application/xml (or a media type compatible with application/xml ) if the element has a complex type; application/octet-stream if the element is of type xs:base64Binary , xs:hexBinary , or a derived type; text/plain if the element has a simple type; The charset MUST be set appropriately.
+HTTPSerialization-2120	MUST	UTF-8 or UTF-16 MUST be at least supported.
+HTTPSerialization-2120	MUST NOT	The instance data MUST NOT contain elements with an xs:nil attribute whose value is "true".
+6-9-1-description	MAY	Every Binding Message Reference and Binding Fault component MAY indicate which content encodings, as defined in section 3.5 of [ IETF RFC 2616 ], are available for this particular message.
+6-9-2-relationship-to-wsdl-component-model	OPTIONAL	The HTTP binding extension specification adds the following properties to the WSDL component model (as defined in [ WSDL 2.0 Core Language ]): { http content encoding default } OPTIONAL.
+6-9-2-relationship-to-wsdl-component-model	OPTIONAL	{ http content encoding default } OPTIONAL.
+6-9-2-relationship-to-wsdl-component-model	OPTIONAL	{ http content encoding } OPTIONAL.
+6-9-2-relationship-to-wsdl-component-model	OPTIONAL	Similarly, { http content encoding } OPTIONAL, to the Binding Fault component These properties are not relevant when HTTP 1.0 is used.
+property-BindingFault.httpcontentencoding	OPTIONAL	/> </operation> </binding> </description> The XML representation for specifying the content encoding is an OPTIONAL attribute information item for the input , output , and fault element information item s with the following Infoset properties: A [local name] of contentEncoding A [namespace name] of "http://www.w3.org/ns/wsdl/http" A type of xs:string The XML representation for specifying the default content encoding is an OPTIONAL attribute information item for the binding element information item or binding 's child operation element information item s with the following Infoset properties: A [local name] of contentEncodingDefault A [namespace name] of "http://www.w3.org/ns/wsdl/http" A type of xs:string
+6-10-2-relationship-to-wsdl-component-model	REQUIRED	The HTTP binding extension specification adds the following property to the WSDL component model (as defined in [ WSDL 2.0 Core Language ]): { http cookies } REQUIRED.
+property-Binding.httpcookies	OPTIONAL	> </binding> </description> The XML representation for specifying the use of HTTP cookies is an OPTIONAL attribute information item with the following Infoset properties: A [local name] of cookies A [namespace name] of "http://www.w3.org/ns/wsdl/http" A type of xs:boolean
+6-10-4-mapping-from-xml-representation-to-component-properties	MUST	A value of "true" means that the service relies on cookies and that the client MUST understand them.
+6-11-1-description	MAY	Every Endpoint component MAY indicate the use of an HTTP access authentication mechanism (as defined by [ IETF RFC 2616 ]) for the endpoint described.
+6-11-2-relationship-to-wsdl-component-model	OPTIONAL	The HTTP binding extension specification adds the following property to the WSDL component model (as defined in [ WSDL 2.0 Core Language ]): { http authentication scheme } OPTIONAL.
+6-11-2-relationship-to-wsdl-component-model	OPTIONAL	{ http authentication realm } OPTIONAL.
+6-11-2-relationship-to-wsdl-component-model	MUST	If the { http authentication scheme } property is present, then this property MUST be present.
+HTTPAccessAuthentication-2127	OPTIONAL	/> </endpoint> </service> </description> The XML representation for specifying the use of HTTP access authentication is two OPTIONAL attribute information item s with the following Infoset properties: An OPTIONAL authenticationScheme attribute information item with the following Infoset properties: A [local name] of authenticationScheme A [namespace name] of "http://www.w3.org/ns/wsdl/http" A type of xs:token where the allowed token values are "basic" and "digest".
+HTTPAccessAuthentication-2127	OPTIONAL	An OPTIONAL authenticationRealm attribute information item with the following Infoset properties: A [local name] of authenticationRealm A [namespace name] of "http://www.w3.org/ns/wsdl/http" A type of xs:string
+component-summary	OPTIONAL	Summary of Assertions about WSDL 2.0 Documents Id Assertion OperationSafety-2028 An OPTIONAL safe attribute information item with the following Infoset properties: WRPC-2050 Additionally, each even-numbered item (0, 2, 4, ...) in the list MUST be of type xs:QName and each odd-numbered item (1, 3, 5, ...) in the list MUST be of the subtype of xs:token described in the previous paragraph.
+component-summary	MAY	Summary of Assertions about WSDL 2.0 Components Id Assertion FaultPropagationModification-2005 However, extensions or binding extensions MAY modify these rulesets.
+component-summary	MUST	HTTPAccessAuthentication-2127 If the { http authentication scheme } property is present, then this property MUST be present.
+component-summary	MUST	HTTPBinding-2083 When formulating the HTTP message to be transmitted, the HTTP request method used MUST be selected using one of the following: HTTPBinding-2084 When formulating the HTTP message to be transmitted, content encoding for a given Binding Message Reference component is determined as follows: HTTPBinding-2085 When formulating the HTTP fault message to be transmitted, content encoding for a given Binding Fault component is determined as follows: HTTPBinding-2086 When formulating the HTTP message to be transmitted, the contents of the payload (i.e.
+component-summary	MUST	the contents of the HTTP message body) MUST be what is defined by the corresponding Interface Message Reference or Interface Fault components, serialized as specified by the serialization format used.
+component-summary	MUST	HTTPBinding-2087 If the value is "#none", then the payload MUST be empty and the value of the corresponding serialization property ({ http input serialization } or { http output serialization }) is ignored.
+component-summary	MUST	HTTPBinding-2088 If the Interface Message Reference component or the Interface Fault component is declared using a non-XML type system (as considered in the Types section of [ WSDL 2.0 Core Language ]), then additional binding rules MUST be defined in an extension specification to indicate how to map those components into the HTTP envelope.
+component-summary	SHOULD	HTTPBinding-2089 The serialization rules for messages whose { message content model } is either "#element" or "#any", AND the serialization rules for fault messages, are as follows: HTTPBindingFault-2105 The fault definition SHOULD agree with the definition of the HTTP error codes, as specified in section 8 of [ IETF RFC 3205 ].
+component-summary	MUST	HTTPBindingOperation-2095 In cases where only one single message is being sent, the message body of the HTTP response MUST be empty.
+component-summary	MUST	HTTPBindingOperation-2098 It MUST contain an IRI reference and MUST NOT include a fragment identifier component.
+component-summary	MUST	HTTPBindingOperation-2100 The value of the serialization format used for a message is a media type which MUST be covered by this range.
+component-summary	SHOULD NOT	HTTPBindingOperation-2101 Wild cards (for example, "application/*") SHOULD NOT be used in this attribute information item since they may lead to interoperability problems.
+component-summary	MUST	HTTPCookies-2126 A value of "true" means that the service relies on cookies and that the client MUST understand them.
+component-summary	MAY	HTTPHeader-2090 If the { http headers } property as defined in section 6.6 Declaring HTTP Headers exists and is not empty in a Binding Message Reference or Binding Fault component, HTTP headers conforming to each HTTP Header component contained in this { http headers } property MAY be serialized as follows: HTTPHeader-2091 The HTTP binding MUST NOT set an HTTP header field corresponding to the value of the { name } property already set by another mechanism, such as the HTTP stack or another feature.
+component-summary	REQUIRED	HTTPHeader-2092 If the value of an HTTP Header component's { required } property is "true", the inclusion of this HTTP header field is REQUIRED HTTPHeader-2102 A Binding Message Reference or a Binding Fault component's { http headers } property MUST NOT contain multiple HTTP Header components with the same { name } property.
+component-summary	MUST	HTTPHeader-2103 This type MUST be a simple type.
+component-summary	MUST	HTTPHeader-2104 If the value is "true", then the HTTP header field MUST be included in the message.
+component-summary	MUST NOT	HTTPQueryString-2115 The instance data MUST NOT contain elements with an xs:nil attribute whose value is "true".
+component-summary	MUST	HTTPQueryString-2116 When serializing an HTTP request that does not allow an HTTP message body, and when { http location ignore uncited } is "true", any element NOT cited in the { http location } property MUST be defined in the schema as nillable , or have a default value, or appear no less frequently than specified by the minOccurs value.
+component-summary	SHOULD NOT	The element declaration SHOULD NOT combine a default value with nillable .
+component-summary	MUST	HTTPSerialization-2099 The value of the { http input serialization }, { http output serialization } and { http fault serialization } properties is similar to the value allowed for the Accept HTTP header defined by the HTTP 1.1 specification, Section 14.1 (see [ IETF RFC 2616 ]) and MUST follow the production rules defined in that section except for the following: HTTPSerialization-2106 The { http location } property MUST conform to the following EBNF [ ISO/IEC 14977:1996 ] grammar, which represents the patterns for constructing the request IRI: HTTPSerialization-2107 If the { style } property of the Interface Operation bound has a value of "http://www.w3.org/ns/wsdl/style/iri" as defined in 4.2 IRI Style , and if the { http location } property of the Binding Operation component is present, the value of the { http location } property component is used as a template HTTPSerialization-2108 The resulting IRI MUST be mapped to an URI for use in the HTTP Request as per section 3.1 "Mapping of IRIs to URIs" of the IRI specification [ IETF RFC 3987 ].
+component-summary	SHOULD	HTTPSerialization-2109 The local name in a template SHOULD match at least one element from the instance data of the input message.
+component-summary	MUST	HTTPSerialization-2111 If this format is used then the { style } property of Interface Operation component being bound MUST contain a value of "http://www.w3.org/ns/wsdl/style/iri" as defined in 4.2 IRI Style , i.e.
+component-summary	MAY	WSDL HTTP Binding Extension ), "application/x-www-form-urlencoded" MAY be used as a serialization format for an input message (HTTP Request), but MUST NOT be used as a serialization format for an output or fault message (HTTP Response).
+component-summary	MUST	HTTPSerialization-2120 The Content-Type HTTP header MUST have the value application/xml [ IETF RFC 3023 ], or a media type compatible with application/xml as specified in section 6.4.3.1 Serialization rules for XML messages .
+component-summary	MAY	WSDL HTTP Binding Extension ), "multipart/form-data" MAY be used as a serialization format for an input message (HTTP Request), but MUST NOT be used as a serialization format for an output or fault message (HTTP Response).
+component-summary	MUST	HTTPSerialization-2123 The Content-Disposition header MUST have the value form-data , and its name parameter is the local name of the element.
+component-summary	MUST	HTTPSerialization-2124 The Content-Type header MUST have the value: HTTPSerialization-2125 The instance data MUST NOT contain elements with an xs:nil attribute whose value is "true".
+component-summary	MUST	IRIStyle-2051 When using this style, the value of the { message content model } property of the Interface Message Reference component corresponding to the initial message of the message exchange pattern MUST be "#element".
+component-summary	MUST	IRIStyle-2052 The sequence MUST only contain elements.
+component-summary	MUST	IRIStyle-2053 The sequence MUST contain only local element children.
+component-summary	MUST	IRIStyle-2054 The localPart of the element's QName MUST be the same as the Interface Operation component's { name }.
+component-summary	MUST NOT	IRIStyle-2055 The complex type that defines the body of the element or its children elements MUST NOT contain any attributes.
+component-summary	MUST	IRIStyle-2056 The children elements of the sequence MUST derive from xs:simpleType , and MUST NOT be of the type or derive from xs:QName , xs:NOTATION , xs:hexBinary or xs:base64Binary .
+component-summary	MUST	InOnlyComposition-2012 The in-only message exchange pattern consists of exactly one message as follows: InOutComposition-2015 The in-out message exchange pattern consists of exactly two messages, in order, as follows: InterfaceOperation-2096 202 when the MEP is "http://www.w3.org/ns/wsdl/in-only" InterfaceOperation-2097 204 when the MEP is "http://www.w3.org/ns/wsdl/robust-in-only" MultipartStyle-2057 When using this style, the value of the { message content model } property of the Interface Message Reference component corresponding to the initial message of the message exchange pattern MUST be "#element".
+component-summary	MUST	MultipartStyle-2058 The sequence MUST only contain elements.
+component-summary	MUST	MultipartStyle-2059 The sequence MUST contain only local element children.
+component-summary	MUST	MultipartStyle-2060 The attributes minOccurs and maxOccurs for these child elements MUST have a value 1 .
+component-summary	MUST	MultipartStyle-2061 The localPart of the element's QName MUST be the same as the Interface Operation component's { name }.
+component-summary	MUST NOT	MultipartStyle-2062 The complex type that defines the body of the element or its children elements MUST NOT contain any attributes.
+component-summary	MUST NOT	MultipartStyle-2063 The sequence MUST NOT contain multiple children element declared with the same local name.
+component-summary	SHOULD	OperationSafety-2027 However, an operation SHOULD be marked safe if it meets the criteria for a safe interaction defined in Section 3.4 of [ Web Architecture ].
+component-summary	MUST	RPCStyle-2029 If the RPC style is used by an Interface Operation component then its { message exchange pattern } property MUST have the value either "http://www.w3.org/ns/wsdl/in-only" or "http://www.w3.org/ns/wsdl/in-out".
+component-summary	MUST	RPCStyle-2030 The value of the { message content model } property for the Interface Message Reference components of the { interface message references } property MUST be "#element".
+component-summary	MUST	RPCStyle-2031 The content model of input and output { element declaration } elements MUST be defined using a complex type that contains a sequence from XML Schema.
+component-summary	MUST	RPCStyle-2032 The input sequence MUST only contain elements and element wildcards.
+component-summary	MUST NOT	RPCStyle-2033 The input sequence MUST NOT contain more than one element wildcard.
+component-summary	MUST	RPCStyle-2034 The element wildcard, if present, MUST appear after any elements.
+component-summary	MUST	RPCStyle-2035 The output sequence MUST only contain elements.
+component-summary	MUST	RPCStyle-2036 Both the input and output sequences MUST contain only local element children.
+component-summary	MUST	RPCStyle-2037 The local name of input element's QName MUST be the same as the Interface Operation component's name.
+component-summary	MUST	RPCStyle-2038 Input and output elements MUST both be in the same namespace.
+component-summary	MUST NOT	RPCStyle-2039 The complex type that defines the body of an input or an output element MUST NOT contain any local attributes.
+component-summary	MUST	RPCStyle-2040 If elements with the same qualified name appear as children of both the input and output elements, then they MUST both be declared using the same named type.
+component-summary	MUST NOT	RPCStyle-2041 The input or output sequence MUST NOT contain multiple children elements declared with the same name.
+component-summary	MUST	SOAPBinding-2065 When formulating the SOAP envelope to be transmitted, the contents of the payload (i.e., the contents of the SOAP Body element information item of the SOAP envelope) MUST be what is defined by the corresponding Interface Message Reference component.
+component-summary	MUST	SOAPBinding-2068 If the Interface Message Reference component is declared using a non-XML type system (as considered in the Types section of [ WSDL 2.0 Core Language ]), then additional binding rules MUST be defined to indicate how to map those components into the SOAP envelope.
+component-summary	MUST	SOAPBinding-2069 Every SOAP binding MUST indicate what version of SOAP is in use for the operations of the interface that this binding applies to.
+component-summary	MUST	SOAPBinding-2070 Every SOAP binding MUST indicate what underlying protocol is in use.
+component-summary	MUST	SOAPBindingFault-2071 For every Interface Fault component contained in an Interface component, a mapping to a SOAP Fault MUST be described.
+component-summary	MUST	SOAPBindingFault-2072 when the value of the { soap version } is "1.2", the allowed QNames MUST be the ones defined by [ SOAP 1.2 Part 1: Messaging Framework (Second Edition) ], section 5.4.6 SOAPHTTPProperties-2064 These properties MUST NOT be used unless the underlying protocol is HTTP.
+component-summary	MUST	SOAPHeaderBlock-2077 When its value is "true", the SOAP header block MUST be decorated with a SOAP mustUnderstand attribute information item with a value of "true"; if so, the XML element declaration referenced by the { element declaration } property MUST allow this SOAP mustUnderstand attribute information item .
+component-summary	MUST	SOAPHeaderBlock-2078 If the value is "true", then the SOAP header block MUST be included in the message.
+component-summary	MUST	SOAPHeaderBlock-2079 The value of the element attribute information item MUST resolve to a global element declaration from the { element declarations } property of the Description component.
+component-summary	MUST	Otherwise, the Interface Operation component's { message exchange pattern } property MUST have the value "http://www.w3.org/ns/wsdl/in-out", and the SOAP MEP is the URI "http://www.w3.org/2003/05/soap/mep/request-response/" identifying the SOAP Request-Response Message Exchange Pattern as defined in [ SOAP 1.2 Part 2: Adjuncts (Second Edition) ].
+component-summary	OPTIONAL	WRPC-2042 OPTIONAL, but MUST be present when the style is RPC WRPC-2043 Values for the second component MUST be chosen among the following four: "#in", "#out", "#inout" "#return".
+component-summary	MUST	WRPC-2044 The value of the first component of each pair (q, t) MUST be unique within the list.
+component-summary	MUST	WRPC-2045 For each child element of the input and output messages of the operation, a pair (q, t) , whose first component q is equal to the qualified name of that element, MUST be present in the list, with the caveat that elements that appear with cardinality greater than one MUST be treated as a single element.
+component-summary	MUST	WRPC-2046 For each pair (q, #in) , there MUST be a child element of the input element with a name of q .
+component-summary	MUST NOT	There MUST NOT be a child element of the output element with the name of q .
+component-summary	MUST	WRPC-2047 For each pair (q, #out) , there MUST be a child element of the output element with a name of q .
+component-summary	MUST NOT	There MUST NOT be a child element of the input element with the name of q .
+component-summary	MUST	WRPC-2048 For each pair (q, #inout) , there MUST be a child element of the input element with a name of q .
+component-summary	MUST	There MUST also be a child element of the output element with the name of q .
+component-summary	MUST	WRPC-2049 For each pair (q, #return) , there MUST be a child element of the output element with a name of q .
+component-summary	MUST NOT	There MUST NOT be a child element of the input element with the name of q .
+component-summary	MUST NOT	elements referenced in templates) MUST NOT carry an xs:nil attribute whose value is "true" SOAP12Binding-SOAPDetail-2081 If any, the value of the SOAP "Detail" element MUST be the element information item identified by the { element declaration } property of the Interface Fault component.
+component-summary	MUST	SOAPBinding-2066 If the value is "#none", then the payload MUST be empty.
+component-summary	MUST	SOAPBinding-2067 If the value is "#element", then the payload MUST be the element information item identified by the { element declaration } property of the Interface Message Reference component.
+component-summary	MUST	Summary of Assertions about Message Exchanges Id Assertion FaultDelivery-2008 The fault message MUST be delivered to the same target node as the message it replaces, unless otherwise specified by an extension or binding extension.
+component-summary	MUST	If there is no path to this node, the fault MUST be discarded.
+component-summary	MUST	FaultDelivery-2010 The fault message MUST be delivered to the originator of the triggering message, unless otherwise specified by an extension or binding extension.
+component-summary	MAY	Any node MAY propagate a fault message, and MUST NOT do so more than once for each triggering message.
+component-summary	MUST	If there is no path to the originator, the fault MUST be discarded.
+component-summary	MUST	FaultPropagation-2003 Nodes that generate faults MUST attempt to propagate the faults in accordance with the governing ruleset, but it is understood that any delivery of a network message is best effort, not guaranteed.
+component-summary	MUST	FaultPropagation-2004 When a fault is generated, the generating node MUST attempt to propagate the fault, and MUST do so in the direction and to the recipient specified by the ruleset.
+component-summary	MAY	FaultReplacesMessage-2007 When the Fault Replaces Message propagation rule is in effect, any message after the first in the pattern MAY be replaced with a fault message, which MUST have identical direction.
+component-summary	MAY	MEPDescriptiveness-2002 by some prior agreement, another node and/or the service MAY send messages (to each other or to other nodes) that are not described by the pattern.
+component-summary	MAY	MessageTriggersFault-2009 When the Message Triggers Fault propagation rule is in effect, any message, including the first in the pattern, MAY trigger a fault message, which MUST have opposite direction.
+component-summary	MUST NOT	NoFaults-2011 When the No Faults propagation rule is in effect, faults MUST NOT be propagated.
+component-summary	MAY	NodeIdentity-2001 A node MAY be accessible via more than one physical address or transport.
