@@ -1,0 +1,569 @@
+@prefix wsdl: <https://hiltonroscoe.com/ns/gufo/wsdl#> .
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix iri: <https://hiltonroscoe.com/ns/gufo/iri#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# Reference rows are in the spine comment and in docs/clause-map.md, before these axioms.
+# Infoset: cited and modeled edition "XML Information Set (Second Edition), 4 February 2004".
+# No owner axiom is false of using infoset:ElementInformationItem as the XML representation.
+# This owner axiom is false of wsdl:Description: an element information item is an abstract
+# description of one element. The component is not a subclass of that item.
+# IRI: RFC 3987, January 2005, and RFC 3986, STD 66, January 2005. No owner axiom is false
+# of an endpoint address. The address is iri:IRI. No second IRI class and no second URI class.
+# XML Schema structures and datatypes are the 28 October 2004 Second Editions.
+# xsdstr models the 5 April 2012 structures recommendation. xsddt models the 5 April 2012
+# datatypes recommendation. Those ontologies are not imported. Their classes are not declared here.
+# SOAP message classes are not declared here. https://hiltonroscoe.com/ns/gufo/soap# is not imported.
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#components> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/wsdl#> ,
+                <https://hiltonroscoe.com/ns/gufo/infoset#> ,
+                <https://hiltonroscoe.com/ns/gufo/infoset#information-items> ,
+                <https://hiltonroscoe.com/ns/gufo/iri#> ;
+    rdfs:label "WSDL 2.0 component model"@en ;
+    rdfs:comment """
+        The component model of the 26 June 2007 recommendations.
+        A description component is not the element that spells it and not a message exchange.
+        Schema element declarations and type definitions stay with the cited XML Schema editions.
+    """@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+# ---------------------------------------------------------------------------
+# Language, constraint, processor, and the exchange event
+# ---------------------------------------------------------------------------
+
+wsdl:WsdlLanguage a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "WSDL language"@en ;
+    skos:definition "The rule-set of WSDL 2.0: descriptions, interfaces, bindings, services, and the adjunct extensions."@en ;
+    cov:clauseNumber "1-1-service-description" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The recommendation is the publication. This class is the rule-set."@en .
+
+wsdl:WsdlConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "WSDL constraint"@en ;
+    skos:definition "A rule a WSDL description or a WSDL processor meets in order to conform to the 26 June 2007 recommendations."@en ;
+    cov:clauseNumber "1-3-document-conformance" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+wsdl:WsdlViolation a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf markup:Violation ;
+    rdfs:label "WSDL violation"@en ;
+    skos:definition "A situation in which a WSDL constraint fails of a description or a processor."@en ;
+    cov:clauseNumber "1-3-document-conformance" ;
+    rdfs:comment "Particular: situation. Stereotype: gufo:SituationType."@en .
+
+wsdl:WsdlProcessor a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "WSDL processor"@en ;
+    skos:definition "A software module that reads a WSDL description and offers the endpoints that description declares."@en ;
+    cov:clauseNumber "1-2-the-meaning-of-a-service-description" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. A functional complex. The processor is not the description and not the exchange."@en .
+
+wsdl:MessageExchange a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    owl:disjointWith wsdl:WsdlProcessor ;
+    rdfs:label "message exchange"@en ;
+    skos:definition "An event in which the messages named by one operation are sent and received."@en ;
+    cov:clauseNumber "1-2-the-meaning-of-a-service-description" ;
+    rdfs:comment "Particular: event. Stereotype: gufo:EventType. The exchange is not the description and not the processor."@en .
+
+# ---------------------------------------------------------------------------
+# Components. Objects with parts. Not element information items.
+# ---------------------------------------------------------------------------
+
+wsdl:Component a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    owl:disjointWith wsdl:WsdlProcessor , wsdl:MessageExchange , infoset:ElementInformationItem ;
+    rdfs:label "WSDL component"@en ;
+    skos:definition "One node of the WSDL component model. It has named properties. It is not the element information item that spells it."@en ;
+    cov:clauseNumber "1-4-7-wsdl-2-0-component-model-properties" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. This owner axiom is false of this class: an element information item is an abstract description of one element. A component's members are other components."@en .
+
+wsdl:xmlRepresentation a owl:ObjectProperty ;
+    rdfs:domain wsdl:Component ;
+    rdfs:range infoset:ElementInformationItem ;
+    rdfs:label "XML representation"@en ;
+    skos:definition "Relates a component to the element information item that spells it. The item stays the infoset class."@en ;
+    cov:clauseNumber "Description-1006" ;
+    rdfs:comment "No owner axiom is false of the range. The XML representation is an element information item. This ontology does not declare a second element class."@en .
+
+wsdl:componentName a owl:DatatypeProperty ;
+    rdfs:domain wsdl:Component ;
+    rdfs:range xsd:string ;
+    rdfs:label "component name"@en ;
+    skos:definition "The local name of a named component."@en ;
+    cov:clauseNumber "2-2-2-1-name-attribute-information-item-with-interface-owner-element" .
+
+wsdl:Description a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf wsdl:Component ;
+    owl:disjointWith infoset:ElementInformationItem ;
+    rdfs:label "description"@en ;
+    skos:definition "The top component of a WSDL description. It groups interfaces, bindings, and services that share one target namespace."@en ;
+    cov:clauseNumber "2-1-1-the-description-component" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. This owner axiom is false of this class: an element is classified by exactly one element type. The description is not that element."@en .
+
+wsdl:targetNamespace a owl:ObjectProperty ;
+    rdfs:domain wsdl:Description ;
+    rdfs:range iri:IRI ;
+    rdfs:label "target namespace"@en ;
+    skos:definition "The namespace IRI that qualifies the names of components defined in a description."@en ;
+    cov:clauseNumber "Description-1005" ;
+    rdfs:comment "The value is iri:IRI. No second IRI class is declared."@en .
+
+wsdl:hasInterface a owl:ObjectProperty ;
+    rdfs:domain wsdl:Description ;
+    rdfs:range wsdl:Interface ;
+    rdfs:label "has interface"@en ;
+    skos:definition "Relates a description to an interface component it defines."@en ;
+    cov:clauseNumber "2-1-1-the-description-component" .
+
+wsdl:hasBinding a owl:ObjectProperty ;
+    rdfs:domain wsdl:Description ;
+    rdfs:range wsdl:Binding ;
+    rdfs:label "has binding"@en ;
+    skos:definition "Relates a description to a binding component it defines."@en ;
+    cov:clauseNumber "2-1-1-the-description-component" .
+
+wsdl:hasService a owl:ObjectProperty ;
+    rdfs:domain wsdl:Description ;
+    rdfs:range wsdl:Service ;
+    rdfs:label "has service"@en ;
+    skos:definition "Relates a description to a service component it defines."@en ;
+    cov:clauseNumber "2-1-1-the-description-component" .
+
+wsdl:Interface a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf wsdl:Component ;
+    owl:disjointWith wsdl:Description ;
+    rdfs:label "interface"@en ;
+    skos:definition "A set of operations and faults a service offers. The interface is not the service."@en ;
+    cov:clauseNumber "2-2-1-the-interface-component" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. An interface does not categorize services: a binding also refers to an interface and a binding is not a service."@en .
+
+wsdl:extendsInterface a owl:ObjectProperty ;
+    rdfs:domain wsdl:Interface ;
+    rdfs:range wsdl:Interface ;
+    rdfs:label "extends interface"@en ;
+    skos:definition "Relates an interface to an interface whose operations and faults it inherits."@en ;
+    cov:clauseNumber "2-2-2-2-extends-attribute-information-item" .
+
+wsdl:hasInterfaceFault a owl:ObjectProperty ;
+    rdfs:domain wsdl:Interface ;
+    rdfs:range wsdl:InterfaceFault ;
+    rdfs:label "has interface fault"@en ;
+    skos:definition "Relates an interface to a fault it declares."@en ;
+    cov:clauseNumber "2-3-1-the-interface-fault-component" .
+
+wsdl:hasInterfaceOperation a owl:ObjectProperty ;
+    rdfs:domain wsdl:Interface ;
+    rdfs:range wsdl:InterfaceOperation ;
+    rdfs:label "has interface operation"@en ;
+    skos:definition "Relates an interface to an operation it declares."@en ;
+    cov:clauseNumber "2-4-2-1-name-attribute-information-item-with-operation-owner-element" .
+
+wsdl:InterfaceFault a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf wsdl:Component ;
+    owl:disjointWith wsdl:Description , wsdl:Interface ;
+    rdfs:label "interface fault"@en ;
+    skos:definition "A fault an interface can raise. The fault component is not a SOAP fault message."@en ;
+    cov:clauseNumber "2-3-1-the-interface-fault-component" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. No SOAP fault message class is declared here."@en .
+
+wsdl:InterfaceOperation a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf wsdl:Component ;
+    owl:disjointWith wsdl:Description , wsdl:Interface , wsdl:InterfaceFault ;
+    rdfs:label "interface operation"@en ;
+    skos:definition "One operation of an interface, with a message exchange pattern and message references."@en ;
+    cov:clauseNumber "zed-InterfaceOperationCM" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. The operation is not the exchange event."@en .
+
+wsdl:messageExchangePattern a owl:ObjectProperty ;
+    rdfs:domain wsdl:InterfaceOperation ;
+    rdfs:range wsdl:MessageExchangePattern ;
+    rdfs:label "message exchange pattern"@en ;
+    skos:definition "Relates an operation to the pattern that fixes its message labels and directions."@en ;
+    cov:clauseNumber "2-4-2-2-pattern-attribute-information-item-with-operation-owner-element" .
+
+wsdl:operationStyle a owl:ObjectProperty ;
+    rdfs:domain wsdl:InterfaceOperation ;
+    rdfs:range wsdl:OperationStyle ;
+    rdfs:label "operation style"@en ;
+    skos:definition "Relates an operation to a style that constrains its message shape."@en ;
+    cov:clauseNumber "2-4-2-3-style-attribute-information-item-with-operation-owner-element" .
+
+wsdl:hasMessageReference a owl:ObjectProperty ;
+    rdfs:domain wsdl:InterfaceOperation ;
+    rdfs:range wsdl:InterfaceMessageReference ;
+    rdfs:label "has message reference"@en ;
+    skos:definition "Relates an operation to a message placeholder it owns."@en ;
+    cov:clauseNumber "2-5-1-the-interface-message-reference-component" .
+
+wsdl:hasFaultReference a owl:ObjectProperty ;
+    rdfs:domain wsdl:InterfaceOperation ;
+    rdfs:range wsdl:InterfaceFaultReference ;
+    rdfs:label "has fault reference"@en ;
+    skos:definition "Relates an operation to a fault reference it owns."@en ;
+    cov:clauseNumber "2-6-1-the-interface-fault-reference-component" .
+
+wsdl:InterfaceMessageReference a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf wsdl:Component ;
+    owl:disjointWith wsdl:Description , wsdl:Interface , wsdl:InterfaceOperation , wsdl:InterfaceFault ;
+    rdfs:label "interface message reference"@en ;
+    skos:definition "A placeholder for one message of an operation, with a label, a direction, and a content model."@en ;
+    cov:clauseNumber "2-5-1-the-interface-message-reference-component" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. The placeholder is not a SOAP message."@en .
+
+wsdl:messageLabel a owl:DatatypeProperty ;
+    rdfs:domain wsdl:Component ;
+    rdfs:range xsd:string ;
+    rdfs:label "message label"@en ;
+    skos:definition "The label a message exchange pattern assigns to a message placeholder."@en ;
+    cov:clauseNumber "2-5-2-1-messagelabel-attribute-information-item-with-input-or-output-owner-element" .
+
+wsdl:messageDirection a owl:ObjectProperty ;
+    rdfs:domain wsdl:InterfaceMessageReference ;
+    rdfs:range wsdl:Direction ;
+    rdfs:label "message direction"@en ;
+    skos:definition "Whether the placeholder is an incoming or an outgoing message."@en ;
+    cov:clauseNumber "2-5-1-the-interface-message-reference-component" .
+
+wsdl:messageContentModel a owl:ObjectProperty ;
+    rdfs:domain wsdl:Component ;
+    rdfs:range wsdl:MessageContentModel ;
+    rdfs:label "message content model"@en ;
+    skos:definition "The content rule of a message or fault placeholder."@en ;
+    cov:clauseNumber "2-5-1-the-interface-message-reference-component" .
+
+wsdl:refersToElementDeclaration a owl:ObjectProperty ;
+    rdfs:label "refers to element declaration"@en ;
+    skos:definition "Relates a message or fault placeholder to an element declaration of the cited XML Schema edition. That declaration is not a class of this namespace."@en ;
+    cov:clauseNumber "2-5-2-2-element-attribute-information-item-with-input-or-output-owner-element" ;
+    rdfs:comment "No range in this namespace. XML Schema Part 1 Second Edition, 28 October 2004, is not the 5 April 2012 structures recommendation. https://hiltonroscoe.com/ns/gufo/xsdstr# is not imported."@en .
+
+wsdl:InterfaceFaultReference a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf wsdl:Component ;
+    owl:disjointWith wsdl:Description , wsdl:Interface , wsdl:InterfaceOperation , wsdl:InterfaceFault , wsdl:InterfaceMessageReference ;
+    rdfs:label "interface fault reference"@en ;
+    skos:definition "A reference from an operation to an interface fault, with a message label and a direction."@en ;
+    cov:clauseNumber "2-6-1-the-interface-fault-reference-component" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind."@en .
+
+wsdl:refersToInterfaceFault a owl:ObjectProperty ;
+    rdfs:domain wsdl:InterfaceFaultReference ;
+    rdfs:range wsdl:InterfaceFault ;
+    rdfs:label "refers to interface fault"@en ;
+    skos:definition "Relates a fault reference to the interface fault it names."@en ;
+    cov:clauseNumber "2-6-2-1-ref-attribute-information-item-with-infault-or-outfault-owner-element" .
+
+wsdl:Binding a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf wsdl:Component ;
+    owl:disjointWith wsdl:Description , wsdl:Interface , wsdl:InterfaceOperation , wsdl:Service ;
+    rdfs:label "binding"@en ;
+    skos:definition "A concrete protocol and format for the operations and faults of an interface."@en ;
+    cov:clauseNumber "2-7-1-the-binding-component" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. The binding is not a SOAP message and not an HTTP message."@en .
+
+wsdl:bindingInterface a owl:ObjectProperty ;
+    rdfs:domain wsdl:Binding ;
+    rdfs:range wsdl:Interface ;
+    rdfs:label "binding interface"@en ;
+    skos:definition "Relates a binding to the interface it concretizes."@en ;
+    cov:clauseNumber "2-7-2-2-interface-attribute-information-item-with-binding-owner-element" .
+
+wsdl:bindingTypeIri a owl:ObjectProperty ;
+    rdfs:domain wsdl:Binding ;
+    rdfs:range iri:IRI ;
+    rdfs:label "binding type IRI"@en ;
+    skos:definition "The IRI that identifies which binding extension a binding uses."@en ;
+    cov:clauseNumber "2-7-2-3-type-attribute-information-item-with-binding-owner-element" ;
+    rdfs:comment "The value is iri:IRI. No second IRI class is declared."@en .
+
+wsdl:hasBindingFault a owl:ObjectProperty ;
+    rdfs:domain wsdl:Binding ;
+    rdfs:range wsdl:BindingFault ;
+    rdfs:label "has binding fault"@en ;
+    skos:definition "Relates a binding to a binding fault it defines."@en ;
+    cov:clauseNumber "2-8-1-the-binding-fault-component" .
+
+wsdl:hasBindingOperation a owl:ObjectProperty ;
+    rdfs:domain wsdl:Binding ;
+    rdfs:range wsdl:BindingOperation ;
+    rdfs:label "has binding operation"@en ;
+    skos:definition "Relates a binding to a binding operation it defines."@en ;
+    cov:clauseNumber "2-9-1-the-binding-operation-component" .
+
+wsdl:BindingFault a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf wsdl:Component ;
+    owl:disjointWith wsdl:Binding , wsdl:InterfaceFault ;
+    rdfs:label "binding fault"@en ;
+    skos:definition "The concrete binding of one interface fault."@en ;
+    cov:clauseNumber "2-8-1-the-binding-fault-component" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind."@en .
+
+wsdl:BindingOperation a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf wsdl:Component ;
+    owl:disjointWith wsdl:Binding , wsdl:InterfaceOperation , wsdl:BindingFault ;
+    rdfs:label "binding operation"@en ;
+    skos:definition "The concrete binding of one interface operation."@en ;
+    cov:clauseNumber "2-9-1-the-binding-operation-component" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind."@en .
+
+wsdl:refersToInterfaceOperation a owl:ObjectProperty ;
+    rdfs:domain wsdl:BindingOperation ;
+    rdfs:range wsdl:InterfaceOperation ;
+    rdfs:label "refers to interface operation"@en ;
+    skos:definition "Relates a binding operation to the interface operation it concretizes."@en ;
+    cov:clauseNumber "2-9-2-1-ref-attribute-information-item-with-operation-owner-element" .
+
+wsdl:BindingMessageReference a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf wsdl:Component ;
+    owl:disjointWith wsdl:BindingOperation , wsdl:InterfaceMessageReference ;
+    rdfs:label "binding message reference"@en ;
+    skos:definition "The concrete binding of one interface message reference."@en ;
+    cov:clauseNumber "2-10-1-the-binding-message-reference-component" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind."@en .
+
+wsdl:BindingFaultReference a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf wsdl:Component ;
+    owl:disjointWith wsdl:BindingOperation , wsdl:BindingMessageReference , wsdl:InterfaceFaultReference ;
+    rdfs:label "binding fault reference"@en ;
+    skos:definition "The concrete binding of one interface fault reference."@en ;
+    cov:clauseNumber "2-11-1-the-binding-fault-reference-component" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind."@en .
+
+wsdl:Service a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf wsdl:Component ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty wsdl:implementsInterface ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass wsdl:Interface
+    ] ;
+    owl:disjointWith wsdl:Description , wsdl:Interface , wsdl:Binding ;
+    rdfs:label "service"@en ;
+    skos:definition "A deployed implementation of one interface, offered at one or more endpoints."@en ;
+    cov:clauseNumber "2-12-1-the-service-component" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. The service is not the interface."@en .
+
+wsdl:implementsInterface a owl:ObjectProperty ;
+    rdfs:domain wsdl:Service ;
+    rdfs:range wsdl:Interface ;
+    rdfs:label "implements interface"@en ;
+    skos:definition "Relates a service to the one interface it implements."@en ;
+    cov:clauseNumber "2-12-2-2-interface-attribute-information-item-with-service-owner-element" .
+
+wsdl:hasEndpoint a owl:ObjectProperty ;
+    rdfs:domain wsdl:Service ;
+    rdfs:range wsdl:Endpoint ;
+    rdfs:label "has endpoint"@en ;
+    skos:definition "Relates a service to an endpoint where it is offered."@en ;
+    cov:clauseNumber "2-13-1-the-endpoint-component" .
+
+wsdl:Endpoint a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf wsdl:Component ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty wsdl:endpointBinding ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass wsdl:Binding
+    ] ,
+    [
+        a owl:Restriction ;
+        owl:onProperty wsdl:endpointAddress ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass iri:IRI
+    ] ;
+    owl:disjointWith wsdl:Service , wsdl:Binding , iri:IRI ;
+    rdfs:label "endpoint"@en ;
+    skos:definition "A network address at which a service offers the operations of one binding."@en ;
+    cov:clauseNumber "2-13-1-the-endpoint-component" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. The endpoint is not its address. The address is iri:IRI. No second IRI class is declared."@en .
+
+wsdl:endpointBinding a owl:ObjectProperty ;
+    rdfs:domain wsdl:Endpoint ;
+    rdfs:range wsdl:Binding ;
+    rdfs:label "endpoint binding"@en ;
+    skos:definition "Relates an endpoint to the binding it uses."@en ;
+    cov:clauseNumber "2-13-2-2-binding-attribute-information-item-with-endpoint-owner-element" .
+
+wsdl:endpointAddress a owl:ObjectProperty ;
+    rdfs:domain wsdl:Endpoint ;
+    rdfs:range iri:IRI ;
+    rdfs:label "endpoint address"@en ;
+    skos:definition "The absolute IRI at which an endpoint is offered."@en ;
+    cov:clauseNumber "2-13-2-3-address-attribute-information-item-with-endpoint-owner-element" ;
+    rdfs:comment "No owner axiom is false of iri:IRI for this value. This ontology does not declare a second IRI class."@en .
+
+wsdl:Extension a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf wsdl:Component ;
+    owl:disjointWith wsdl:Description , wsdl:Binding , wsdl:Endpoint ;
+    rdfs:label "extension"@en ;
+    skos:definition "A component added by an extension element. It is not one of the core component kinds."@en ;
+    cov:clauseNumber "2-7-2-4-binding-extension-elements" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind."@en .
+
+wsdl:Documentation a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    owl:disjointWith wsdl:Component ;
+    rdfs:label "documentation"@en ;
+    skos:definition "Human-readable documentation carried with a WSDL element. It is not a component of the contract."@en ;
+    cov:clauseNumber "ImportInclude-1087" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. A functional complex. Not a component."@en .
+
+# ---------------------------------------------------------------------------
+# Include and import are relators between descriptions.
+# ---------------------------------------------------------------------------
+
+wsdl:Include a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Relator ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty gufo:mediates ;
+        owl:qualifiedCardinality "2"^^xsd:nonNegativeInteger ;
+        owl:onClass wsdl:Description
+    ] ;
+    owl:disjointWith wsdl:Component ;
+    rdfs:label "include"@en ;
+    skos:definition "A relation that pulls components of another description in the same target namespace into this description."@en ;
+    cov:clauseNumber "4-1-1-location-attribute-information-item-with-include-owner-element" ;
+    rdfs:comment "Particular: relator. Stereotype: gufo:Kind. It mediates two descriptions."@en .
+
+wsdl:Import a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Relator ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty gufo:mediates ;
+        owl:qualifiedCardinality "2"^^xsd:nonNegativeInteger ;
+        owl:onClass wsdl:Description
+    ] ;
+    owl:disjointWith wsdl:Include , wsdl:Component ;
+    rdfs:label "import"@en ;
+    skos:definition "A relation that makes components of a description in another namespace visible to this description."@en ;
+    cov:clauseNumber "Import-1083" ;
+    rdfs:comment "Particular: relator. Stereotype: gufo:Kind. It mediates two descriptions. It is not an XML Schema import."@en .
+
+wsdl:locationIri a owl:ObjectProperty ;
+    rdfs:domain wsdl:Include ;
+    rdfs:range iri:IRI ;
+    rdfs:label "location IRI"@en ;
+    skos:definition "The IRI from which an included description is retrieved."@en ;
+    cov:clauseNumber "4-1-1-location-attribute-information-item-with-include-owner-element" .
+
+wsdl:importedNamespace a owl:ObjectProperty ;
+    rdfs:domain wsdl:Import ;
+    rdfs:range iri:IRI ;
+    rdfs:label "imported namespace"@en ;
+    skos:definition "The target namespace of the description an import makes visible."@en ;
+    cov:clauseNumber "Import-1083" .
+
+# ---------------------------------------------------------------------------
+# Closed sets used by the component model. Not schema types.
+# ---------------------------------------------------------------------------
+
+wsdl:MessageContentModel a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( wsdl:AnyContent wsdl:NoneContent wsdl:OtherContent wsdl:ElementContent )
+    ] ;
+    rdfs:label "message content model"@en ;
+    skos:definition "The closed set of content rules for a message or fault placeholder: any, none, other, or element."@en ;
+    cov:clauseNumber "2-3-1-the-interface-fault-component" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Element content refers to a schema element declaration that is not declared here."@en .
+
+wsdl:AnyContent a gufo:AbstractIndividual , wsdl:MessageContentModel ;
+    rdfs:label "any content"@en .
+wsdl:NoneContent a gufo:AbstractIndividual , wsdl:MessageContentModel ;
+    rdfs:label "no content"@en .
+wsdl:OtherContent a gufo:AbstractIndividual , wsdl:MessageContentModel ;
+    rdfs:label "other content"@en .
+wsdl:ElementContent a gufo:AbstractIndividual , wsdl:MessageContentModel ;
+    rdfs:label "element content"@en .
+
+wsdl:Direction a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( wsdl:InDirection wsdl:OutDirection )
+    ] ;
+    rdfs:label "direction"@en ;
+    skos:definition "The closed set of message directions: in and out."@en ;
+    cov:clauseNumber "2-5-1-the-interface-message-reference-component" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+wsdl:InDirection a gufo:AbstractIndividual , wsdl:Direction ;
+    rdfs:label "in"@en .
+wsdl:OutDirection a gufo:AbstractIndividual , wsdl:Direction ;
+    rdfs:label "out"@en .
+
+wsdl:SymbolSpace a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "symbol space"@en ;
+    skos:definition "A partition of component names inside one target namespace. Names are unique inside one symbol space and may be reused across symbol spaces."@en ;
+    cov:clauseNumber "Equivalence-1063" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+wsdl:InterfaceSymbolSpace a wsdl:SymbolSpace ;
+    rdfs:label "interface symbol space"@en .
+wsdl:BindingSymbolSpace a wsdl:SymbolSpace ;
+    rdfs:label "binding symbol space"@en .
+wsdl:ServiceSymbolSpace a wsdl:SymbolSpace ;
+    rdfs:label "service symbol space"@en .
+
+wsdl:WsdlLocationHint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "WSDL location hint"@en ;
+    skos:definition "A pair of a namespace IRI and a location IRI that suggests where a description of that namespace can be retrieved."@en ;
+    cov:clauseNumber "Location-1092" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The pair is not a link relator. Both values are IRIs."@en .
+
+wsdl:hintNamespace a owl:ObjectProperty ;
+    rdfs:domain wsdl:WsdlLocationHint ;
+    rdfs:range iri:IRI ;
+    rdfs:label "hint namespace"@en ;
+    skos:definition "The namespace IRI of a location hint."@en ;
+    cov:clauseNumber "Location-1092" .
+
+wsdl:hintLocation a owl:ObjectProperty ;
+    rdfs:domain wsdl:WsdlLocationHint ;
+    rdfs:range iri:IRI ;
+    rdfs:label "hint location"@en ;
+    skos:definition "The retrieval IRI of a location hint."@en ;
+    cov:clauseNumber "Location-1092" .
+
+wsdl:ApplicationWsdlXml a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "application/wsdl+xml"@en ;
+    skos:definition "The media type registered for a WSDL 2.0 document serialized as XML."@en ;
+    cov:clauseNumber "a-1-registration" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. RFC 3023 is cited for the application/xml rules. No media-type class of that RFC is declared here."@en .
+
+wsdl:RequiredMarker a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Quality ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty gufo:inheresIn ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass wsdl:Extension
+    ] ;
+    owl:disjointWith wsdl:Component ;
+    rdfs:label "required marker"@en ;
+    skos:definition "A boolean quality of an extension that says a processor must understand the extension."@en ;
+    cov:clauseNumber "Extensibility-1091" ;
+    rdfs:comment "Particular: quality. Stereotype: gufo:Kind. The value uses wsdl:requiredFlag."@en .
+
+wsdl:requiredFlag a owl:DatatypeProperty ;
+    rdfs:subPropertyOf gufo:hasQualityValue ;
+    rdfs:domain wsdl:RequiredMarker ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "required flag"@en ;
+    skos:definition "The boolean value of a required marker."@en ;
+    cov:clauseNumber "Extensibility-1091" .

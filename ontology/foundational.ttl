@@ -1,0 +1,95 @@
+@prefix wsdl: <https://hiltonroscoe.com/ns/gufo/wsdl#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-WSDL 2.0 spine"@en ;
+    rdfs:comment """
+        Spine of Web Services Description Language (WSDL) Version 2.0 Part 1: Core Language
+        and Part 2: Adjuncts, W3C Recommendations 26 June 2007.
+        gUFO and markup are imported. No other ontology is imported here.
+        No domain class is declared in this file.
+        Publication, formal language, constraint, violation, amends, and alignsWith
+        stay in https://hiltonroscoe.com/ns/gufo/markup#.
+        wsdl:specQuote is declared for local fidelity checks and must stay unused.
+        Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber, declared below.
+        This file does not import https://hiltonroscoe.com/ns/gufo/citation#.
+        This file does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+
+        Reference rows, before any domain axiom. The cited edition is the dated
+        bibliographic entry. A latest-version URL does not make the strings match.
+        Same edition is an import only when no owner axiom is false.
+        Domain classes are in ontology/components.ttl and ontology/adjuncts.ttl.
+
+        XML Schema Part 1. Cited edition "XML Schema Part 1: Structures Second Edition,
+        28 October 2004". https://hiltonroscoe.com/ns/gufo/xsdstr# models
+        "W3C XML Schema Definition Language (XSD) 1.1 Part 1: Structures,
+        W3C Recommendation 5 April 2012" at gufo-xsd11-structures
+        8382c64c0db3ab3e34429a59ae107d6497d73014. The strings do not match. T2.
+        Not an import. Not a subclass. Element declarations and type definitions
+        are not declared in this namespace.
+
+        XML Schema Part 2. Cited edition "XML Schema Part 2: Datatypes Second Edition,
+        28 October 2004". https://hiltonroscoe.com/ns/gufo/xsddt# models
+        "W3C XML Schema Definition Language (XSD) 1.1 Part 2: Datatypes,
+        W3C Recommendation 5 April 2012". T2. Not an import. No simple-type class
+        is declared in this namespace.
+
+        XML Information Set. The bibliographic sentence says 24 October 2001, revised
+        4 February 2004, and the this-version document is the Second Edition of
+        4 February 2004. gUFO-Infoset 79df01ee3c2f90f9bda295dac64bb0a4145d7ff6 models
+        "XML Information Set (Second Edition), 4 February 2004". The strings match. T5.
+        ontology/components.ttl imports https://hiltonroscoe.com/ns/gufo/infoset#
+        and the information-items module. No owner axiom is false of using an element
+        information item as the XML representation of a component. This owner axiom
+        is false of a description component: an element information item is an abstract
+        description of one element. The component is not a subclass of that item.
+
+        RFC 3987, January 2005, and RFC 3986, STD 66, January 2005. The bibliographic
+        entries are those documents and that month. T5. ontology/components.ttl imports
+        https://hiltonroscoe.com/ns/gufo/iri#. An endpoint address is iri:IRI.
+        No owner axiom is false of that use. This ontology does not declare a second
+        IRI class or a second URI class. The comparison procedure is recorded.
+
+        XML 1.0. Cited edition "Extensible Markup Language (XML) 1.0 (Fourth Edition),
+        16 August 2006". https://hiltonroscoe.com/ns/gufo/xml# models
+        "XML 1.0 (Fifth Edition, 26 November 2008)". T2. Not an import. Not a subclass.
+        This owner axiom is false of a description component: an element is classified
+        by exactly one element type. ontology/alignment.ttl states markup:alignsWith
+        and names that axiom.
+
+        Namespaces in XML. Cited edition "Namespaces in XML (Second Edition),
+        16 August 2006". https://hiltonroscoe.com/ns/gufo/xmlns# models
+        "Namespaces in XML 1.0 (Third Edition, 8 December 2009)". T2. Not an import.
+        QName resolution is recorded.
+
+        SOAP Version 1.2 Part 1: Messaging Framework (Second Edition), 27 April 2007.
+        The catalog edge is a citation. https://hiltonroscoe.com/ns/gufo/soap# is not
+        imported. No SOAP envelope, header, body, or fault message class is declared
+        in this namespace. The SOAP binding extension in the adjuncts is a WSDL component.
+
+        XLink 1.0, 27 June 2001. https://hiltonroscoe.com/ns/gufo/xlink# models
+        "XML Linking Language (XLink) Version 1.1, W3C Recommendation 6 May 2010". T2.
+        Not an import.
+
+        Character Model for the World Wide Web 1.0: Fundamentals, 15 February 2005.
+        The modeled recommendation is that edition. This recommendation does not define
+        a character class. T4. Citation. Not an import.
+
+        XPointer Framework, 25 March 2003. Citation. The fragment grammar is recorded.
+        Not an import.
+
+        Proposed Recommendations of 23 May 2007, Part 1 and Part 2. Earlier editions.
+        Citation. Not an import. The modeled text is the Recommendations of 26 June 2007.
+    """@en .
+
+wsdl:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .

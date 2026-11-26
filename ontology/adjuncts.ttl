@@ -1,0 +1,295 @@
+@prefix wsdl: <https://hiltonroscoe.com/ns/gufo/wsdl#> .
+@prefix iri: <https://hiltonroscoe.com/ns/gufo/iri#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# Adjuncts of the 26 June 2007 recommendation.
+# The SOAP binding extension is a WSDL component.
+# https://hiltonroscoe.com/ns/gufo/soap# is not imported.
+# No SOAP envelope, header, body, or fault message class is declared in this namespace.
+# wsdl:SoapHeaderBlockDeclaration names a header block in a binding. It is not that message.
+# HTTP serialization procedures are recorded. No second IRI class is declared.
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#adjuncts> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/wsdl#components> ;
+    rdfs:label "WSDL 2.0 adjuncts"@en ;
+    rdfs:comment """
+        Message exchange patterns, fault propagation rules, operation styles,
+        and the SOAP and HTTP binding extensions of the adjuncts recommendation.
+    """@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+# ---------------------------------------------------------------------------
+# Patterns, rules, and styles. Classifying a binding uses BindingType.
+# ---------------------------------------------------------------------------
+
+wsdl:MessageExchangePattern a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith wsdl:InterfaceOperation , wsdl:MessageExchange ;
+    rdfs:label "message exchange pattern"@en ;
+    skos:definition "A specification of the message labels and directions of an operation, and of how faults propagate. The pattern is not the exchange event."@en ;
+    cov:clauseNumber "zed-InterfaceOperationCM" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The pattern does not categorize operations: one operation uses one pattern and is not an instance of the pattern."@en .
+
+wsdl:patternIri a owl:DatatypeProperty ;
+    rdfs:domain wsdl:MessageExchangePattern ;
+    rdfs:range xsd:anyURI ;
+    rdfs:label "pattern IRI"@en ;
+    skos:definition "The IRI that identifies a message exchange pattern."@en ;
+    cov:clauseNumber "2-3-1-in-only-message-exchange-pattern" .
+
+wsdl:InOnly a wsdl:MessageExchangePattern ;
+    rdfs:label "in-only"@en ;
+    wsdl:patternIri "http://www.w3.org/ns/wsdl/in-only"^^xsd:anyURI .
+wsdl:RobustInOnly a wsdl:MessageExchangePattern ;
+    rdfs:label "robust in-only"@en ;
+    wsdl:patternIri "http://www.w3.org/ns/wsdl/robust-in-only"^^xsd:anyURI .
+wsdl:InOut a wsdl:MessageExchangePattern ;
+    rdfs:label "in-out"@en ;
+    wsdl:patternIri "http://www.w3.org/ns/wsdl/in-out"^^xsd:anyURI .
+wsdl:InOptionalOut a wsdl:MessageExchangePattern ;
+    rdfs:label "in-optional-out"@en ;
+    wsdl:patternIri "http://www.w3.org/ns/wsdl/in-opt-out"^^xsd:anyURI .
+wsdl:OutOnly a wsdl:MessageExchangePattern ;
+    rdfs:label "out-only"@en ;
+    wsdl:patternIri "http://www.w3.org/ns/wsdl/out-only"^^xsd:anyURI .
+wsdl:RobustOutOnly a wsdl:MessageExchangePattern ;
+    rdfs:label "robust out-only"@en ;
+    wsdl:patternIri "http://www.w3.org/ns/wsdl/robust-out-only"^^xsd:anyURI .
+wsdl:OutIn a wsdl:MessageExchangePattern ;
+    rdfs:label "out-in"@en ;
+    wsdl:patternIri "http://www.w3.org/ns/wsdl/out-in"^^xsd:anyURI .
+wsdl:OutOptionalIn a wsdl:MessageExchangePattern ;
+    rdfs:label "out-optional-in"@en ;
+    wsdl:patternIri "http://www.w3.org/ns/wsdl/out-opt-in"^^xsd:anyURI .
+
+wsdl:FaultPropagationRule a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( wsdl:FaultReplacesMessage wsdl:MessageTriggersFault wsdl:NoFaults )
+    ] ;
+    rdfs:label "fault propagation rule"@en ;
+    skos:definition "The closed set of rules for how a fault interacts with a message: the fault replaces the message, the message triggers a fault, or no fault is propagated."@en ;
+    cov:clauseNumber "MEPTermination-2006" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+wsdl:FaultReplacesMessage a gufo:AbstractIndividual , wsdl:FaultPropagationRule ;
+    rdfs:label "fault replaces message"@en .
+wsdl:MessageTriggersFault a gufo:AbstractIndividual , wsdl:FaultPropagationRule ;
+    rdfs:label "message triggers fault"@en .
+wsdl:NoFaults a gufo:AbstractIndividual , wsdl:FaultPropagationRule ;
+    rdfs:label "no faults"@en .
+
+wsdl:OperationStyle a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "operation style"@en ;
+    skos:definition "A named constraint on the shape of an operation's messages. The predefined styles are RPC, IRI, and multipart."@en ;
+    cov:clauseNumber "zed-MessageExchangePattern" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The style is not the operation."@en .
+
+wsdl:styleIri a owl:DatatypeProperty ;
+    rdfs:domain wsdl:OperationStyle ;
+    rdfs:range xsd:anyURI ;
+    rdfs:label "style IRI"@en ;
+    skos:definition "The IRI that identifies an operation style."@en ;
+    cov:clauseNumber "Interface-1011" .
+
+wsdl:RpcStyle a wsdl:OperationStyle ;
+    rdfs:label "RPC style"@en ;
+    wsdl:styleIri "http://www.w3.org/ns/wsdl/style/rpc"^^xsd:anyURI ;
+    cov:clauseNumber "RPCStyle-2041" .
+wsdl:IriStyle a wsdl:OperationStyle ;
+    rdfs:label "IRI style"@en ;
+    wsdl:styleIri "http://www.w3.org/ns/wsdl/style/iri"^^xsd:anyURI ;
+    cov:clauseNumber "IRIStyle-2056" .
+wsdl:MultipartStyle a wsdl:OperationStyle ;
+    rdfs:label "multipart style"@en ;
+    wsdl:styleIri "http://www.w3.org/ns/wsdl/style/multipart"^^xsd:anyURI ;
+    cov:clauseNumber "IRIStyle-2056" .
+
+wsdl:OperationSafety a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Quality ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty gufo:inheresIn ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass wsdl:InterfaceOperation
+    ] ;
+    owl:disjointWith wsdl:InterfaceOperation ;
+    rdfs:label "operation safety"@en ;
+    skos:definition "A boolean quality of an interface operation that says invoking it does not obligate the service to change state."@en ;
+    cov:clauseNumber "3-1-1-relationship-to-wsdl-component-model" ;
+    rdfs:comment "Particular: quality. Stereotype: gufo:Kind. The value uses wsdl:hasSafetyValue."@en .
+
+wsdl:hasSafetyValue a owl:DatatypeProperty ;
+    rdfs:subPropertyOf gufo:hasQualityValue ;
+    rdfs:domain wsdl:OperationSafety ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "has safety value"@en ;
+    skos:definition "The boolean value of an operation-safety quality."@en ;
+    cov:clauseNumber "OperationSafety-2027" .
+
+# ---------------------------------------------------------------------------
+# Binding types. Powertype over bindings. SOAP and HTTP are WSDL extensions.
+# ---------------------------------------------------------------------------
+
+wsdl:BindingType a owl:Class , gufo:Type ;
+    rdfs:subClassOf gufo:Type ;
+    gufo:categorizes wsdl:Binding ;
+    owl:disjointWith wsdl:Binding ;
+    rdfs:label "binding type"@en ;
+    skos:definition "A type of bindings. A specific binding extension is an instance of this type and a subclass of binding."@en ;
+    cov:clauseNumber "5-2-identifying-the-use-of-the-soap-binding" ;
+    rdfs:comment "Particular: types. Stereotype: gufo:Type. gufo:categorizes wsdl:Binding. Instances subclass wsdl:Binding. There is no local classifies property."@en .
+
+wsdl:SoapBinding a owl:Class , gufo:SubKind , wsdl:BindingType ;
+    rdfs:subClassOf wsdl:Binding ;
+    rdfs:label "SOAP binding"@en ;
+    skos:definition "A binding that uses the WSDL SOAP binding extension. It records a SOAP version, an underlying protocol, modules, and header-block declarations. It is not a SOAP envelope."@en ;
+    cov:clauseNumber "5-2-identifying-the-use-of-the-soap-binding" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. Also an instance of wsdl:BindingType. No owner axiom of wsdl:Binding is false of this class: a SOAP binding is a binding. https://hiltonroscoe.com/ns/gufo/soap# is not imported. No SOAP message class is declared here."@en .
+
+wsdl:HttpBinding a owl:Class , gufo:SubKind , wsdl:BindingType ;
+    rdfs:subClassOf wsdl:Binding ;
+    owl:disjointWith wsdl:SoapBinding ;
+    rdfs:label "HTTP binding"@en ;
+    skos:definition "A binding that uses the WSDL HTTP binding extension. It records a method, a location template, and header declarations. It is not an HTTP message."@en ;
+    cov:clauseNumber "instance_data" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. Also an instance of wsdl:BindingType. No owner axiom of wsdl:Binding is false of this class."@en .
+
+wsdl:soapVersion a owl:DatatypeProperty ;
+    rdfs:domain wsdl:SoapBinding ;
+    rdfs:range xsd:anyURI ;
+    rdfs:label "SOAP version"@en ;
+    skos:definition "The IRI of the SOAP version a SOAP binding uses. The SOAP message model stays a citation."@en ;
+    cov:clauseNumber "5-4-1-description" .
+
+wsdl:soapUnderlyingProtocol a owl:ObjectProperty ;
+    rdfs:domain wsdl:SoapBinding ;
+    rdfs:range iri:IRI ;
+    rdfs:label "SOAP underlying protocol"@en ;
+    skos:definition "The IRI of the transport under a SOAP binding."@en ;
+    cov:clauseNumber "5-5-1-description" .
+
+wsdl:soapAction a owl:DatatypeProperty ;
+    rdfs:domain wsdl:BindingOperation ;
+    rdfs:range xsd:string ;
+    rdfs:label "SOAP action"@en ;
+    skos:definition "The action value a binding operation supplies for SOAP."@en ;
+    cov:clauseNumber "SOAPAction-2075" .
+
+wsdl:SoapModule a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf wsdl:Component ;
+    owl:disjointWith wsdl:SoapBinding , wsdl:Binding ;
+    rdfs:label "SOAP module declaration"@en ;
+    skos:definition "A WSDL component that names a SOAP module engaged by a binding. It is not the SOAP module's message processing and not a SOAP header."@en ;
+    cov:clauseNumber "property-SOAPModule.parent" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. No SOAP message class is declared here."@en .
+
+wsdl:hasSoapModule a owl:ObjectProperty ;
+    rdfs:domain wsdl:Component ;
+    rdfs:range wsdl:SoapModule ;
+    rdfs:label "has SOAP module declaration"@en ;
+    skos:definition "Relates a SOAP binding, binding operation, or binding fault to a module declaration."@en ;
+    cov:clauseNumber "5-8-2-relationship-to-wsdl-component-model" .
+
+wsdl:SoapHeaderBlockDeclaration a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf wsdl:Component ;
+    owl:disjointWith wsdl:SoapModule , wsdl:SoapBinding , wsdl:InterfaceMessageReference ;
+    rdfs:label "SOAP header block declaration"@en ;
+    skos:definition "A WSDL component that names a header block a binding places on a message. It is not the SOAP header, not an envelope, and not a body."@en ;
+    cov:clauseNumber "property-SOAPHeaderBlock.parent" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. The SOAP header message is not this class. https://hiltonroscoe.com/ns/gufo/soap# is not imported."@en .
+
+wsdl:hasSoapHeaderBlock a owl:ObjectProperty ;
+    rdfs:domain wsdl:Component ;
+    rdfs:range wsdl:SoapHeaderBlockDeclaration ;
+    rdfs:label "has SOAP header block declaration"@en ;
+    skos:definition "Relates a binding message or fault to a header-block declaration."@en ;
+    cov:clauseNumber "5-9-2-relationship-to-wsdl-component-model" .
+
+wsdl:HttpMethod a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( wsdl:HttpGet wsdl:HttpPost wsdl:HttpPut wsdl:HttpDelete )
+    ] ;
+    rdfs:label "HTTP method"@en ;
+    skos:definition "The closed set of HTTP methods the WSDL HTTP binding names: GET, POST, PUT, and DELETE."@en ;
+    cov:clauseNumber "6-4-1-http-method-selection" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The method is not an HTTP message."@en .
+
+wsdl:HttpGet a gufo:AbstractIndividual , wsdl:HttpMethod ;
+    rdfs:label "GET"@en .
+wsdl:HttpPost a gufo:AbstractIndividual , wsdl:HttpMethod ;
+    rdfs:label "POST"@en .
+wsdl:HttpPut a gufo:AbstractIndividual , wsdl:HttpMethod ;
+    rdfs:label "PUT"@en .
+wsdl:HttpDelete a gufo:AbstractIndividual , wsdl:HttpMethod ;
+    rdfs:label "DELETE"@en .
+
+wsdl:httpMethod a owl:ObjectProperty ;
+    rdfs:domain wsdl:HttpBinding ;
+    rdfs:range wsdl:HttpMethod ;
+    rdfs:label "HTTP method"@en ;
+    skos:definition "Relates an HTTP binding to the method it selects."@en ;
+    cov:clauseNumber "6-4-1-http-method-selection" .
+
+wsdl:httpLocation a owl:DatatypeProperty ;
+    rdfs:domain wsdl:BindingOperation ;
+    rdfs:range xsd:string ;
+    rdfs:label "HTTP location"@en ;
+    skos:definition "The location template a binding operation contributes to the request IRI."@en ;
+    cov:clauseNumber "HTTPHeader-2092" ;
+    rdfs:comment "The template is a string. Constructing the request IRI is a character-level procedure and is recorded."@en .
+
+wsdl:HttpHeaderDeclaration a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf wsdl:Component ;
+    owl:disjointWith wsdl:HttpBinding , wsdl:SoapHeaderBlockDeclaration ;
+    rdfs:label "HTTP header declaration"@en ;
+    skos:definition "A WSDL component that names an HTTP header the binding sends. It is not the HTTP message."@en ;
+    cov:clauseNumber "property-HTTPHeader.parent" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind."@en .
+
+wsdl:hasHttpHeader a owl:ObjectProperty ;
+    rdfs:domain wsdl:Component ;
+    rdfs:range wsdl:HttpHeaderDeclaration ;
+    rdfs:label "has HTTP header declaration"@en ;
+    skos:definition "Relates an HTTP binding component to a header declaration."@en ;
+    cov:clauseNumber "6-6-2-relationship-to-wsdl-component-model" .
+
+wsdl:HttpCookieUse a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Quality ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty gufo:inheresIn ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass wsdl:HttpBinding
+    ] ;
+    rdfs:label "HTTP cookie use"@en ;
+    skos:definition "A boolean quality of an HTTP binding that says the binding uses cookies."@en ;
+    cov:clauseNumber "6-10-2-relationship-to-wsdl-component-model" ;
+    rdfs:comment "Particular: quality. Stereotype: gufo:Kind."@en .
+
+wsdl:usesCookies a owl:DatatypeProperty ;
+    rdfs:subPropertyOf gufo:hasQualityValue ;
+    rdfs:domain wsdl:HttpCookieUse ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "uses cookies"@en ;
+    skos:definition "The boolean value of an HTTP cookie-use quality."@en ;
+    cov:clauseNumber "6-10-2-relationship-to-wsdl-component-model" .
+
+wsdl:HttpAuthentication a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf wsdl:Component ;
+    owl:disjointWith wsdl:HttpBinding , wsdl:HttpHeaderDeclaration ;
+    rdfs:label "HTTP authentication declaration"@en ;
+    skos:definition "A WSDL component that names the HTTP authentication a binding requires. It is not an HTTP challenge message."@en ;
+    cov:clauseNumber "6-11-2-relationship-to-wsdl-component-model" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind."@en .

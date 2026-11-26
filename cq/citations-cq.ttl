@@ -1,0 +1,111 @@
+@prefix wsdl: <https://hiltonroscoe.com/ns/gufo/wsdl#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#citations-cq> a owl:Ontology ;
+    dc:title "WSDL 2.0 citation competency questions"@en ;
+    rdfs:comment "Edition strings. A match is a count of 1. A difference is a count of 1. No expected count of 0."@en .
+
+wsdl:cq-schema-structures a cq:Question ;
+    cq:id "schema-structures-edition-differs" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX cit: <https://hiltonroscoe.com/ns/gufo/citation#>
+        SELECT ?publication WHERE {
+            ?publication cit:citedEdition ?cited ;
+                cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xsdstr#> .
+            <https://hiltonroscoe.com/ns/gufo/xsdstr#> cit:modeledEdition ?modeled .
+            FILTER (STR(?cited) != STR(?modeled))
+        }
+        """ .
+
+wsdl:cq-schema-datatypes a cq:Question ;
+    cq:id "schema-datatypes-edition-differs" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX cit: <https://hiltonroscoe.com/ns/gufo/citation#>
+        SELECT ?publication WHERE {
+            ?publication cit:citedEdition ?cited ;
+                cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xsddt#> .
+            <https://hiltonroscoe.com/ns/gufo/xsddt#> cit:modeledEdition ?modeled .
+            FILTER (STR(?cited) != STR(?modeled))
+        }
+        """ .
+
+wsdl:cq-infoset a cq:Question ;
+    cq:id "infoset-edition-matches" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX cit: <https://hiltonroscoe.com/ns/gufo/citation#>
+        SELECT ?publication WHERE {
+            ?publication cit:citedEdition ?cited ;
+                cit:modeledBy <https://hiltonroscoe.com/ns/gufo/infoset#> .
+            <https://hiltonroscoe.com/ns/gufo/infoset#> cit:modeledEdition ?modeled .
+            FILTER (STR(?cited) = STR(?modeled))
+        }
+        """ .
+
+wsdl:cq-iri a cq:Question ;
+    cq:id "iri-edition-matches" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX cit: <https://hiltonroscoe.com/ns/gufo/citation#>
+        SELECT ?publication WHERE {
+            ?publication cit:citedEdition ?cited ;
+                cit:modeledBy <https://hiltonroscoe.com/ns/gufo/iri#> .
+            <https://hiltonroscoe.com/ns/gufo/iri#> cit:modeledEdition ?modeled .
+            FILTER (STR(?cited) = STR(?modeled))
+        }
+        """ .
+
+wsdl:cq-xml a cq:Question ;
+    cq:id "xml-edition-differs" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX cit: <https://hiltonroscoe.com/ns/gufo/citation#>
+        SELECT ?publication WHERE {
+            ?publication cit:citedEdition ?cited ;
+                cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> .
+            <https://hiltonroscoe.com/ns/gufo/xml#> cit:modeledEdition ?modeled .
+            FILTER (STR(?cited) != STR(?modeled))
+        }
+        """ .
+
+wsdl:cq-soap-cited a cq:Question ;
+    cq:id "soap-is-cited" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX cit: <https://hiltonroscoe.com/ns/gufo/citation#>
+        SELECT ?publication WHERE {
+            ?publication cit:citedEdition ?cited .
+            FILTER (CONTAINS(STR(?cited), "27 April 2007"))
+        }
+        """ .
+
+wsdl:cq-proposed a cq:Question ;
+    cq:id "proposed-recommendations-are-cited" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 2 ;
+    cq:sparql """
+        PREFIX cit: <https://hiltonroscoe.com/ns/gufo/citation#>
+        SELECT ?publication WHERE {
+            ?publication cit:citedEdition ?cited .
+            FILTER (CONTAINS(STR(?cited), "23 May 2007"))
+        }
+        """ .

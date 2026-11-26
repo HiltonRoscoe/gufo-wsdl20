@@ -1,0 +1,1195 @@
+@prefix wsdl: <https://hiltonroscoe.com/ns/gufo/wsdl#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#coverage> a owl:Ontology ;
+    dc:title "WSDL 2.0 clause coverage"@en ;
+    rdfs:comment "One registry entry per manifest leaf. Not part of the reasoned ontology. This file does not import https://hiltonroscoe.com/ns/gufo/coverage#."@en .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-w3c-recommendation-26-june-2007> a cov:ClauseCoverage ;
+    cov:clauseNumber "w3c-recommendation-26-june-2007" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The heading names the 26 June 2007 publication and states no component. RFC 2119, March 1997, has no ontology in the family (missing owner)." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-abstract> a cov:ClauseCoverage ;
+    cov:clauseNumber "abstract" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The heading names the 26 June 2007 publication and states no component. RFC 2119, March 1997, has no ontology in the family (missing owner)." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-status-of-this-document> a cov:ClauseCoverage ;
+    cov:clauseNumber "status-of-this-document" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The heading names the 26 June 2007 publication and states no component. RFC 2119, March 1997, has no ontology in the family (missing owner)." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-appendices> a cov:ClauseCoverage ;
+    cov:clauseNumber "appendices" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The heading names the 26 June 2007 publication and states no component. RFC 2119, March 1997, has no ontology in the family (missing owner)." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-1-1-service-description> a cov:ClauseCoverage ;
+    cov:clauseNumber "1-1-service-description" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#WsdlLanguage> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-1-2-the-meaning-of-a-service-description> a cov:ClauseCoverage ;
+    cov:clauseNumber "1-2-the-meaning-of-a-service-description" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#Description> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-1-3-document-conformance> a cov:ClauseCoverage ;
+    cov:clauseNumber "1-3-document-conformance" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#WsdlConstraint> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-1-4-1-rfc-2119-keywords> a cov:ClauseCoverage ;
+    cov:clauseNumber "1-4-1-rfc-2119-keywords" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "RFC 2119, March 1997, has no ontology in the family (missing owner). The keywords are not a WSDL component." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-1-4-2-rfc-3986-namespaces> a cov:ClauseCoverage ;
+    cov:clauseNumber "1-4-2-rfc-3986-namespaces" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "IRI comparison is character-level. OWL 2 DL cannot state that comparison. The value used by an endpoint is iri:IRI. This section does not declare a second IRI class." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-1-4-3-xml-schema-anyuri> a cov:ClauseCoverage ;
+    cov:clauseNumber "1-4-3-xml-schema-anyuri" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "XML Schema Part 1: Structures Second Edition, 28 October 2004, is not the 5 April 2012 structures recommendation modeled by https://hiltonroscoe.com/ns/gufo/xsdstr#. XML Schema Part 2: Datatypes Second Edition, 28 October 2004, is not the 5 April 2012 datatypes recommendation modeled by https://hiltonroscoe.com/ns/gufo/xsddt#. Those ontologies are not imported. Element declarations and type definitions are not declared in the WSDL namespace. OWL 2 DL cannot state the schema validation procedure." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-1-4-4-prefixes-and-namespaces-used-in-this-specification> a cov:ClauseCoverage ;
+    cov:clauseNumber "1-4-4-prefixes-and-namespaces-used-in-this-specification" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "QName resolution is a lookup procedure. OWL 2 DL cannot state that procedure. Namespaces in XML (Second Edition), 16 August 2006, is not Namespaces in XML 1.0 (Third Edition, 8 December 2009). https://hiltonroscoe.com/ns/gufo/xmlns# is not imported." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-tabprefns> a cov:ClauseCoverage ;
+    cov:clauseNumber "tabprefns" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section is an index of assertion identifiers. OWL 2 DL cannot restate each indexed sentence as a second model. The component restrictions are the model." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-1-4-6-xml-information-set-properties> a cov:ClauseCoverage ;
+    cov:clauseNumber "1-4-6-xml-information-set-properties" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#xmlRepresentation> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-1-4-7-wsdl-2-0-component-model-properties> a cov:ClauseCoverage ;
+    cov:clauseNumber "1-4-7-wsdl-2-0-component-model-properties" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#Component> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-1-4-8-z-notation> a cov:ClauseCoverage ;
+    cov:clauseNumber "1-4-8-z-notation" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The Z notation is a schema calculus. OWL 2 DL cannot state that calculus. The component classes are encoded with the component model." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-1-4-9-bnf-pseudo-schemas> a cov:ClauseCoverage ;
+    cov:clauseNumber "1-4-9-bnf-pseudo-schemas" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The fragment-identifier grammar is a character-level syntax. OWL 2 DL cannot state that grammar. The XPointer Framework of 25 March 2003 is cited and not imported. The component class is encoded with the component model." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-1-4-10-assertions> a cov:ClauseCoverage ;
+    cov:clauseNumber "1-4-10-assertions" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#WsdlConstraint> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-2-1-1-the-description-component> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-1-1-the-description-component" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#Description> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-Description-1005> a cov:ClauseCoverage ;
+    cov:clauseNumber "Description-1005" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#targetNamespace> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-Description-1006> a cov:ClauseCoverage ;
+    cov:clauseNumber "Description-1006" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#xmlRepresentation> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-2-2-1-the-interface-component> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-2-1-the-interface-component" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#Interface> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-2-2-2-1-name-attribute-information-item-with-interface-owner-element> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-2-2-1-name-attribute-information-item-with-interface-owner-element" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#componentName> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-2-2-2-2-extends-attribute-information-item> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-2-2-2-extends-attribute-information-item" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#extendsInterface> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-Interface-1011> a cov:ClauseCoverage ;
+    cov:clauseNumber "Interface-1011" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#OperationStyle> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-Interface-1012> a cov:ClauseCoverage ;
+    cov:clauseNumber "Interface-1012" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#xmlRepresentation> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-2-3-1-the-interface-fault-component> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-3-1-the-interface-fault-component" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#InterfaceFault> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-2-3-2-1-name-attribute-information-item-with-fault-owner-element> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-3-2-1-name-attribute-information-item-with-fault-owner-element" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#componentName> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-2-3-2-2-element-attribute-information-item-with-fault-owner-element> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-3-2-2-element-attribute-information-item-with-fault-owner-element" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "XML Schema Part 1: Structures Second Edition, 28 October 2004, is not the 5 April 2012 structures recommendation modeled by https://hiltonroscoe.com/ns/gufo/xsdstr#. XML Schema Part 2: Datatypes Second Edition, 28 October 2004, is not the 5 April 2012 datatypes recommendation modeled by https://hiltonroscoe.com/ns/gufo/xsddt#. Those ontologies are not imported. Element declarations and type definitions are not declared in the WSDL namespace. OWL 2 DL cannot state the schema validation procedure." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-2-3-3-mapping-interface-fault-s-xml-representation-to-component-properties> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-3-3-mapping-interface-fault-s-xml-representation-to-component-properties" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#xmlRepresentation> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-zed-InterfaceOperationCM> a cov:ClauseCoverage ;
+    cov:clauseNumber "zed-InterfaceOperationCM" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#MessageExchangePattern> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-zed-MessageExchangePattern> a cov:ClauseCoverage ;
+    cov:clauseNumber "zed-MessageExchangePattern" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#OperationStyle> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-2-4-2-1-name-attribute-information-item-with-operation-owner-element> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-4-2-1-name-attribute-information-item-with-operation-owner-element" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#componentName> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-2-4-2-2-pattern-attribute-information-item-with-operation-owner-element> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-4-2-2-pattern-attribute-information-item-with-operation-owner-element" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#messageExchangePattern> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-2-4-2-3-style-attribute-information-item-with-operation-owner-element> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-4-2-3-style-attribute-information-item-with-operation-owner-element" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#operationStyle> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-2-4-3-mapping-interface-operation-s-xml-representation-to-component-properties> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-4-3-mapping-interface-operation-s-xml-representation-to-component-properties" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#InterfaceOperation> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-2-5-1-the-interface-message-reference-component> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-5-1-the-interface-message-reference-component" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#InterfaceMessageReference> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-2-5-2-1-messagelabel-attribute-information-item-with-input-or-output-owner-element> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-5-2-1-messagelabel-attribute-information-item-with-input-or-output-owner-element" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#messageLabel> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-2-5-2-2-element-attribute-information-item-with-input-or-output-owner-element> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-5-2-2-element-attribute-information-item-with-input-or-output-owner-element" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "XML Schema Part 1: Structures Second Edition, 28 October 2004, is not the 5 April 2012 structures recommendation modeled by https://hiltonroscoe.com/ns/gufo/xsdstr#. XML Schema Part 2: Datatypes Second Edition, 28 October 2004, is not the 5 April 2012 datatypes recommendation modeled by https://hiltonroscoe.com/ns/gufo/xsddt#. Those ontologies are not imported. Element declarations and type definitions are not declared in the WSDL namespace. OWL 2 DL cannot state the schema validation procedure." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-2-5-3-mapping-interface-message-reference-s-xml-representation-to-component-properties> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-5-3-mapping-interface-message-reference-s-xml-representation-to-component-properties" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#xmlRepresentation> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-2-6-1-the-interface-fault-reference-component> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-6-1-the-interface-fault-reference-component" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#InterfaceFaultReference> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-2-6-2-1-ref-attribute-information-item-with-infault-or-outfault-owner-element> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-6-2-1-ref-attribute-information-item-with-infault-or-outfault-owner-element" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#refersToInterfaceFault> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-2-6-2-2-messagelabel-attribute-information-item-with-infault-or-outfault-owner-element> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-6-2-2-messagelabel-attribute-information-item-with-infault-or-outfault-owner-element" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#messageLabel> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-InterfaceFaultReference-1040> a cov:ClauseCoverage ;
+    cov:clauseNumber "InterfaceFaultReference-1040" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#xmlRepresentation> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-2-7-1-the-binding-component> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-7-1-the-binding-component" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#Binding> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-2-7-2-1-name-attribute-information-item-with-binding-owner-element> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-7-2-1-name-attribute-information-item-with-binding-owner-element" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#componentName> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-2-7-2-2-interface-attribute-information-item-with-binding-owner-element> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-7-2-2-interface-attribute-information-item-with-binding-owner-element" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#bindingInterface> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-2-7-2-3-type-attribute-information-item-with-binding-owner-element> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-7-2-3-type-attribute-information-item-with-binding-owner-element" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#bindingTypeIri> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-2-7-2-4-binding-extension-elements> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-7-2-4-binding-extension-elements" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#Extension> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-2-7-3-mapping-binding-s-xml-representation-to-component-properties> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-7-3-mapping-binding-s-xml-representation-to-component-properties" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#xmlRepresentation> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-2-8-1-the-binding-fault-component> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-8-1-the-binding-fault-component" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#BindingFault> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-2-8-2-1-ref-attribute-information-item-with-fault-owner-element> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-8-2-1-ref-attribute-information-item-with-fault-owner-element" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#refersToInterfaceFault> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-2-8-2-2-binding-fault-extension-elements> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-8-2-2-binding-fault-extension-elements" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#Extension> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-2-8-3-mapping-binding-fault-s-xml-representation-to-component-properties> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-8-3-mapping-binding-fault-s-xml-representation-to-component-properties" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#xmlRepresentation> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-2-9-1-the-binding-operation-component> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-9-1-the-binding-operation-component" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#BindingOperation> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-2-9-2-1-ref-attribute-information-item-with-operation-owner-element> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-9-2-1-ref-attribute-information-item-with-operation-owner-element" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#refersToInterfaceOperation> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-2-9-2-2-binding-operation-extension-elements> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-9-2-2-binding-operation-extension-elements" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#Extension> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-2-9-3-mapping-binding-operation-s-xml-representation-to-component-properties> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-9-3-mapping-binding-operation-s-xml-representation-to-component-properties" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#xmlRepresentation> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-2-10-1-the-binding-message-reference-component> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-10-1-the-binding-message-reference-component" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#BindingMessageReference> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-2-10-2-1-messagelabel-attribute-information-item-with-input-or-output-owner-element> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-10-2-1-messagelabel-attribute-information-item-with-input-or-output-owner-element" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#messageLabel> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-2-10-2-2-binding-message-reference-extension-elements> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-10-2-2-binding-message-reference-extension-elements" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#Extension> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-2-10-3-mapping-binding-message-reference-s-xml-representation-to-component-properties> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-10-3-mapping-binding-message-reference-s-xml-representation-to-component-properties" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#xmlRepresentation> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-2-11-1-the-binding-fault-reference-component> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-11-1-the-binding-fault-reference-component" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#BindingFaultReference> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-2-11-2-1-ref-attribute-information-item-with-infault-or-outfault-owner-element> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-11-2-1-ref-attribute-information-item-with-infault-or-outfault-owner-element" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#refersToInterfaceFault> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-2-11-2-2-messagelabel-attribute-information-item-with-infault-or-outfault-owner-element> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-11-2-2-messagelabel-attribute-information-item-with-infault-or-outfault-owner-element" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#messageLabel> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-2-11-2-3-binding-fault-reference-extension-elements> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-11-2-3-binding-fault-reference-extension-elements" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#Extension> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-2-11-3-mapping-binding-fault-reference-s-xml-representation-to-component-properties> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-11-3-mapping-binding-fault-reference-s-xml-representation-to-component-properties" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#xmlRepresentation> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-2-12-1-the-service-component> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-12-1-the-service-component" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#Service> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-2-12-2-1-name-attribute-information-item-with-service-owner-element> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-12-2-1-name-attribute-information-item-with-service-owner-element" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#componentName> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-2-12-2-2-interface-attribute-information-item-with-service-owner-element> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-12-2-2-interface-attribute-information-item-with-service-owner-element" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#implementsInterface> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-2-12-3-mapping-service-s-xml-representation-to-component-properties> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-12-3-mapping-service-s-xml-representation-to-component-properties" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#xmlRepresentation> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-2-13-1-the-endpoint-component> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-13-1-the-endpoint-component" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#Endpoint> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-2-13-2-1-name-attribute-information-item-with-endpoint-owner-element> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-13-2-1-name-attribute-information-item-with-endpoint-owner-element" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#componentName> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-2-13-2-2-binding-attribute-information-item-with-endpoint-owner-element> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-13-2-2-binding-attribute-information-item-with-endpoint-owner-element" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#endpointBinding> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-2-13-2-3-address-attribute-information-item-with-endpoint-owner-element> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-13-2-3-address-attribute-information-item-with-endpoint-owner-element" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#endpointAddress> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-2-13-2-4-endpoint-extension-elements> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-13-2-4-endpoint-extension-elements" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#Extension> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-2-13-3-mapping-endpoint-s-xml-representation-to-component-properties> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-13-3-mapping-endpoint-s-xml-representation-to-component-properties" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#xmlRepresentation> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-tab_Endpoint_Mapping> a cov:ClauseCoverage ;
+    cov:clauseNumber "tab_Endpoint_Mapping" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "XML Schema Part 1: Structures Second Edition, 28 October 2004, is not the 5 April 2012 structures recommendation modeled by https://hiltonroscoe.com/ns/gufo/xsdstr#. XML Schema Part 2: Datatypes Second Edition, 28 October 2004, is not the 5 April 2012 datatypes recommendation modeled by https://hiltonroscoe.com/ns/gufo/xsddt#. Those ontologies are not imported. Element declarations and type definitions are not declared in the WSDL namespace. OWL 2 DL cannot state the schema validation procedure." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-zed-Boolean> a cov:ClauseCoverage ;
+    cov:clauseNumber "zed-Boolean" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Component equivalence is a recursive structural comparison. OWL 2 DL cannot state that recursion." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-Equivalence-1063> a cov:ClauseCoverage ;
+    cov:clauseNumber "Equivalence-1063" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#SymbolSpace> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-property-_name> a cov:ClauseCoverage ;
+    cov:clauseNumber "property-.name" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "QName resolution is a lookup procedure. OWL 2 DL cannot state that procedure. Namespaces in XML (Second Edition), 16 August 2006, is not Namespaces in XML 1.0 (Third Edition, 8 December 2009). https://hiltonroscoe.com/ns/gufo/xmlns# is not imported." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-QName-resolution-1064> a cov:ClauseCoverage ;
+    cov:clauseNumber "QName-resolution-1064" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "IRI comparison is character-level. OWL 2 DL cannot state that comparison. The value used by an endpoint is iri:IRI. This section does not declare a second IRI class." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-Description-1068> a cov:ClauseCoverage ;
+    cov:clauseNumber "Description-1068" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "XML Schema Part 1: Structures Second Edition, 28 October 2004, is not the 5 April 2012 structures recommendation modeled by https://hiltonroscoe.com/ns/gufo/xsdstr#. XML Schema Part 2: Datatypes Second Edition, 28 October 2004, is not the 5 April 2012 datatypes recommendation modeled by https://hiltonroscoe.com/ns/gufo/xsddt#. Those ontologies are not imported. Element declarations and type definitions are not declared in the WSDL namespace. OWL 2 DL cannot state the schema validation procedure." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-Schema-1070> a cov:ClauseCoverage ;
+    cov:clauseNumber "Schema-1070" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "XML Schema Part 1: Structures Second Edition, 28 October 2004, is not the 5 April 2012 structures recommendation modeled by https://hiltonroscoe.com/ns/gufo/xsdstr#. XML Schema Part 2: Datatypes Second Edition, 28 October 2004, is not the 5 April 2012 datatypes recommendation modeled by https://hiltonroscoe.com/ns/gufo/xsddt#. Those ontologies are not imported. Element declarations and type definitions are not declared in the WSDL namespace. OWL 2 DL cannot state the schema validation procedure." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-3-1-2-inlining-xml-schema> a cov:ClauseCoverage ;
+    cov:clauseNumber "3-1-2-inlining-xml-schema" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "XML Schema Part 1: Structures Second Edition, 28 October 2004, is not the 5 April 2012 structures recommendation modeled by https://hiltonroscoe.com/ns/gufo/xsdstr#. XML Schema Part 2: Datatypes Second Edition, 28 October 2004, is not the 5 April 2012 datatypes recommendation modeled by https://hiltonroscoe.com/ns/gufo/xsddt#. Those ontologies are not imported. Element declarations and type definitions are not declared in the WSDL namespace. OWL 2 DL cannot state the schema validation procedure." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-Schema-1073> a cov:ClauseCoverage ;
+    cov:clauseNumber "Schema-1073" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "XML Schema Part 1: Structures Second Edition, 28 October 2004, is not the 5 April 2012 structures recommendation modeled by https://hiltonroscoe.com/ns/gufo/xsdstr#. XML Schema Part 2: Datatypes Second Edition, 28 October 2004, is not the 5 April 2012 datatypes recommendation modeled by https://hiltonroscoe.com/ns/gufo/xsddt#. Those ontologies are not imported. Element declarations and type definitions are not declared in the WSDL namespace. OWL 2 DL cannot state the schema validation procedure." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-3-2-using-other-schema-languages> a cov:ClauseCoverage ;
+    cov:clauseNumber "3-2-using-other-schema-languages" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "XML Schema Part 1: Structures Second Edition, 28 October 2004, is not the 5 April 2012 structures recommendation modeled by https://hiltonroscoe.com/ns/gufo/xsdstr#. XML Schema Part 2: Datatypes Second Edition, 28 October 2004, is not the 5 April 2012 datatypes recommendation modeled by https://hiltonroscoe.com/ns/gufo/xsddt#. Those ontologies are not imported. Element declarations and type definitions are not declared in the WSDL namespace. OWL 2 DL cannot state the schema validation procedure." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-3-3-1-wsdlx-interface-attribute-information-item> a cov:ClauseCoverage ;
+    cov:clauseNumber "3-3-1-wsdlx-interface-attribute-information-item" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#Interface> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-Types-1077> a cov:ClauseCoverage ;
+    cov:clauseNumber "Types-1077" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#Binding> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-Types-1078> a cov:ClauseCoverage ;
+    cov:clauseNumber "Types-1078" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#WsdlConstraint> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-Schema-1079> a cov:ClauseCoverage ;
+    cov:clauseNumber "Schema-1079" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "XML Schema Part 1: Structures Second Edition, 28 October 2004, is not the 5 April 2012 structures recommendation modeled by https://hiltonroscoe.com/ns/gufo/xsdstr#. XML Schema Part 2: Datatypes Second Edition, 28 October 2004, is not the 5 April 2012 datatypes recommendation modeled by https://hiltonroscoe.com/ns/gufo/xsddt#. Those ontologies are not imported. Element declarations and type definitions are not declared in the WSDL namespace. OWL 2 DL cannot state the schema validation procedure." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-4-1-1-location-attribute-information-item-with-include-owner-element> a cov:ClauseCoverage ;
+    cov:clauseNumber "4-1-1-location-attribute-information-item-with-include-owner-element" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#Include> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-Import-1083> a cov:ClauseCoverage ;
+    cov:clauseNumber "Import-1083" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#Import> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-Import-1086> a cov:ClauseCoverage ;
+    cov:clauseNumber "Import-1086" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#Import> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-4-3-extensions> a cov:ClauseCoverage ;
+    cov:clauseNumber "4-3-extensions" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#Extension> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-ImportInclude-1087> a cov:ClauseCoverage ;
+    cov:clauseNumber "ImportInclude-1087" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#Documentation> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-exttype> a cov:ClauseCoverage ;
+    cov:clauseNumber "exttype" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#WsdlConstraint> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-Extensibility-1091> a cov:ClauseCoverage ;
+    cov:clauseNumber "Extensibility-1091" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#RequiredMarker> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-6-2-attribute-based-extensibility> a cov:ClauseCoverage ;
+    cov:clauseNumber "6-2-attribute-based-extensibility" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#Extension> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-6-3-extensibility-semantics> a cov:ClauseCoverage ;
+    cov:clauseNumber "6-3-extensibility-semantics" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#Extension> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-Location-1092> a cov:ClauseCoverage ;
+    cov:clauseNumber "Location-1092" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#WsdlLocationHint> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-8-1-xml-information-set-conformance> a cov:ClauseCoverage ;
+    cov:clauseNumber "8-1-xml-information-set-conformance" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#WsdlConstraint> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-9-xml-syntax-summary-non-normative> a cov:ClauseCoverage ;
+    cov:clauseNumber "9-xml-syntax-summary-non-normative" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section is marked non-normative and restates syntax already modeled. OWL 2 DL cannot state that illustrative syntax as a second model of the component." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-10-1-normative-references> a cov:ClauseCoverage ;
+    cov:clauseNumber "10-1-normative-references" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section is a bibliography. OWL 2 DL cannot state the retrieval of each cited document. Edition rows are in the citation module. RFC 2119, March 1997, has no ontology in the family (missing owner)." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-WSDL-PART2> a cov:ClauseCoverage ;
+    cov:clauseNumber "WSDL-PART2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section is a bibliography. OWL 2 DL cannot state the retrieval of each cited document. Edition rows are in the citation module. RFC 2119, March 1997, has no ontology in the family (missing owner)." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-a-1-registration> a cov:ClauseCoverage ;
+    cov:clauseNumber "a-1-registration" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#ApplicationWsdlXml> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-zed-ComponentToDesignator> a cov:ClauseCoverage ;
+    cov:clauseNumber "zed-ComponentToDesignator" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The fragment-identifier grammar is a character-level syntax. OWL 2 DL cannot state that grammar. The XPointer Framework of 25 March 2003 is cited and not imported. The component class is encoded with the component model." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-zed-wsdlDescription> a cov:ClauseCoverage ;
+    cov:clauseNumber "zed-wsdlDescription" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The fragment-identifier grammar is a character-level syntax. OWL 2 DL cannot state that grammar. The XPointer Framework of 25 March 2003 is cited and not imported. The component class is encoded with the component model." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-zed-wsdlElementDeclaration> a cov:ClauseCoverage ;
+    cov:clauseNumber "zed-wsdlElementDeclaration" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "XML Schema Part 1: Structures Second Edition, 28 October 2004, is not the 5 April 2012 structures recommendation modeled by https://hiltonroscoe.com/ns/gufo/xsdstr#. XML Schema Part 2: Datatypes Second Edition, 28 October 2004, is not the 5 April 2012 datatypes recommendation modeled by https://hiltonroscoe.com/ns/gufo/xsddt#. Those ontologies are not imported. Element declarations and type definitions are not declared in the WSDL namespace. OWL 2 DL cannot state the schema validation procedure." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-zed-wsdlTypeDefinition> a cov:ClauseCoverage ;
+    cov:clauseNumber "zed-wsdlTypeDefinition" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "XML Schema Part 1: Structures Second Edition, 28 October 2004, is not the 5 April 2012 structures recommendation modeled by https://hiltonroscoe.com/ns/gufo/xsdstr#. XML Schema Part 2: Datatypes Second Edition, 28 October 2004, is not the 5 April 2012 datatypes recommendation modeled by https://hiltonroscoe.com/ns/gufo/xsddt#. Those ontologies are not imported. Element declarations and type definitions are not declared in the WSDL namespace. OWL 2 DL cannot state the schema validation procedure." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-zed-wsdlInterface> a cov:ClauseCoverage ;
+    cov:clauseNumber "zed-wsdlInterface" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The fragment-identifier grammar is a character-level syntax. OWL 2 DL cannot state that grammar. The XPointer Framework of 25 March 2003 is cited and not imported. The component class is encoded with the component model." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-zed-wsdlInterfaceFault> a cov:ClauseCoverage ;
+    cov:clauseNumber "zed-wsdlInterfaceFault" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The fragment-identifier grammar is a character-level syntax. OWL 2 DL cannot state that grammar. The XPointer Framework of 25 March 2003 is cited and not imported. The component class is encoded with the component model." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-zed-wsdlInterfaceOperation> a cov:ClauseCoverage ;
+    cov:clauseNumber "zed-wsdlInterfaceOperation" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The fragment-identifier grammar is a character-level syntax. OWL 2 DL cannot state that grammar. The XPointer Framework of 25 March 2003 is cited and not imported. The component class is encoded with the component model." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-zed-wsdlInterfaceMessageReference> a cov:ClauseCoverage ;
+    cov:clauseNumber "zed-wsdlInterfaceMessageReference" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The fragment-identifier grammar is a character-level syntax. OWL 2 DL cannot state that grammar. The XPointer Framework of 25 March 2003 is cited and not imported. The component class is encoded with the component model." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-zed-wsdlInterfaceFaultReference> a cov:ClauseCoverage ;
+    cov:clauseNumber "zed-wsdlInterfaceFaultReference" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The fragment-identifier grammar is a character-level syntax. OWL 2 DL cannot state that grammar. The XPointer Framework of 25 March 2003 is cited and not imported. The component class is encoded with the component model." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-zed-BindingInterfaceDesignator> a cov:ClauseCoverage ;
+    cov:clauseNumber "zed-BindingInterfaceDesignator" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The fragment-identifier grammar is a character-level syntax. OWL 2 DL cannot state that grammar. The XPointer Framework of 25 March 2003 is cited and not imported. The component class is encoded with the component model." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-zed-wsdlBindingFault> a cov:ClauseCoverage ;
+    cov:clauseNumber "zed-wsdlBindingFault" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The fragment-identifier grammar is a character-level syntax. OWL 2 DL cannot state that grammar. The XPointer Framework of 25 March 2003 is cited and not imported. The component class is encoded with the component model." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-zed-wsdlBindingOperation> a cov:ClauseCoverage ;
+    cov:clauseNumber "zed-wsdlBindingOperation" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The fragment-identifier grammar is a character-level syntax. OWL 2 DL cannot state that grammar. The XPointer Framework of 25 March 2003 is cited and not imported. The component class is encoded with the component model." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-zed-wsdlBindingMessageReference> a cov:ClauseCoverage ;
+    cov:clauseNumber "zed-wsdlBindingMessageReference" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The fragment-identifier grammar is a character-level syntax. OWL 2 DL cannot state that grammar. The XPointer Framework of 25 March 2003 is cited and not imported. The component class is encoded with the component model." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-zed-wsdlBindingFaultReference> a cov:ClauseCoverage ;
+    cov:clauseNumber "zed-wsdlBindingFaultReference" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The fragment-identifier grammar is a character-level syntax. OWL 2 DL cannot state that grammar. The XPointer Framework of 25 March 2003 is cited and not imported. The component class is encoded with the component model." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-zed-wsdlService> a cov:ClauseCoverage ;
+    cov:clauseNumber "zed-wsdlService" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The fragment-identifier grammar is a character-level syntax. OWL 2 DL cannot state that grammar. The XPointer Framework of 25 March 2003 is cited and not imported. The component class is encoded with the component model." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-zed-wsdlEndpoint> a cov:ClauseCoverage ;
+    cov:clauseNumber "zed-wsdlEndpoint" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The fragment-identifier grammar is a character-level syntax. OWL 2 DL cannot state that grammar. The XPointer Framework of 25 March 2003 is cited and not imported. The component class is encoded with the component model." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-zed-wsdlExtension> a cov:ClauseCoverage ;
+    cov:clauseNumber "zed-wsdlExtension" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The fragment-identifier grammar is a character-level syntax. OWL 2 DL cannot state that grammar. The XPointer Framework of 25 March 2003 is cited and not imported. The component class is encoded with the component model." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-b-acknowledgements-non-normative> a cov:ClauseCoverage ;
+    cov:clauseNumber "b-acknowledgements-non-normative" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The heading names the 26 June 2007 publication and states no component. RFC 2119, March 1997, has no ontology in the family (missing owner)." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-c-1-wsdl-2-0-iris> a cov:ClauseCoverage ;
+    cov:clauseNumber "c-1-wsdl-2-0-iris" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "IRI comparison is character-level. OWL 2 DL cannot state that comparison. The value used by an endpoint is iri:IRI. This section does not declare a second IRI class." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-c-2-canonical-form-for-wsdl-2-0-component-designators> a cov:ClauseCoverage ;
+    cov:clauseNumber "c-2-canonical-form-for-wsdl-2-0-component-designators" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The fragment-identifier grammar is a character-level syntax. OWL 2 DL cannot state that grammar. The XPointer Framework of 25 March 2003 is cited and not imported. The component class is encoded with the component model." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-CanonFragId-1103> a cov:ClauseCoverage ;
+    cov:clauseNumber "CanonFragId-1103" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The fragment-identifier grammar is a character-level syntax. OWL 2 DL cannot state that grammar. The XPointer Framework of 25 March 2003 is cited and not imported. The component class is encoded with the component model." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-iri-ref-example-iris> a cov:ClauseCoverage ;
+    cov:clauseNumber "iri-ref-example-iris" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section is an index of assertion identifiers. OWL 2 DL cannot restate each indexed sentence as a second model. The component restrictions are the model." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-component-summary> a cov:ClauseCoverage ;
+    cov:clauseNumber "component-summary" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section is an index of assertion identifiers. OWL 2 DL cannot restate each indexed sentence as a second model. The component restrictions are the model." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-1-1-notational-conventions> a cov:ClauseCoverage ;
+    cov:clauseNumber "1-1-notational-conventions" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section is an index of assertion identifiers. OWL 2 DL cannot restate each indexed sentence as a second model. The component restrictions are the model." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-2-1-1-pattern-name> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-1-1-pattern-name" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#MessageExchangePattern> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-MEPTermination-2006> a cov:ClauseCoverage ;
+    cov:clauseNumber "MEPTermination-2006" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#FaultReplacesMessage> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-FaultDelivery-2008> a cov:ClauseCoverage ;
+    cov:clauseNumber "FaultDelivery-2008" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#MessageTriggersFault> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-FaultDelivery-2010> a cov:ClauseCoverage ;
+    cov:clauseNumber "FaultDelivery-2010" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#NoFaults> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-2-3-1-in-only-message-exchange-pattern> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-3-1-in-only-message-exchange-pattern" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#InOnly> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-InOnlyFaults-2013> a cov:ClauseCoverage ;
+    cov:clauseNumber "InOnlyFaults-2013" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#RobustInOnly> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-RobustInOnlyFaults-2014> a cov:ClauseCoverage ;
+    cov:clauseNumber "RobustInOnlyFaults-2014" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#InOut> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-InOutFaults-2016> a cov:ClauseCoverage ;
+    cov:clauseNumber "InOutFaults-2016" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section discusses security considerations. OWL 2 DL cannot state an attack procedure. No threat class is declared." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-3-1-1-relationship-to-wsdl-component-model> a cov:ClauseCoverage ;
+    cov:clauseNumber "3-1-1-relationship-to-wsdl-component-model" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#OperationSafety> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-OperationSafety-2027> a cov:ClauseCoverage ;
+    cov:clauseNumber "OperationSafety-2027" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#hasSafetyValue> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-OperationSafety-2028> a cov:ClauseCoverage ;
+    cov:clauseNumber "OperationSafety-2028" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#OperationSafety> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-RPCStyle-2041> a cov:ClauseCoverage ;
+    cov:clauseNumber "RPCStyle-2041" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#RpcStyle> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-WRPC-2049> a cov:ClauseCoverage ;
+    cov:clauseNumber "WRPC-2049" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#RpcStyle> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-rpc-signature-xsd> a cov:ClauseCoverage ;
+    cov:clauseNumber "rpc-signature-xsd" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#RpcStyle> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-tab_InterfaceOperation_RPC_Signature_Mapping> a cov:ClauseCoverage ;
+    cov:clauseNumber "tab_InterfaceOperation_RPC_Signature_Mapping" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#IriStyle> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-IRIStyle-2056> a cov:ClauseCoverage ;
+    cov:clauseNumber "IRIStyle-2056" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#MultipartStyle> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-SOAPHTTPProperties-2064> a cov:ClauseCoverage ;
+    cov:clauseNumber "SOAPHTTPProperties-2064" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section is marked non-normative and restates syntax already modeled. OWL 2 DL cannot state that illustrative syntax as a second model of the component." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-5-2-identifying-the-use-of-the-soap-binding> a cov:ClauseCoverage ;
+    cov:clauseNumber "5-2-identifying-the-use-of-the-soap-binding" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#SoapBinding> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-5-3-soap-binding-rules> a cov:ClauseCoverage ;
+    cov:clauseNumber "5-3-soap-binding-rules" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#SoapBinding> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-5-4-1-description> a cov:ClauseCoverage ;
+    cov:clauseNumber "5-4-1-description" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#soapVersion> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-SOAPBinding-2069> a cov:ClauseCoverage ;
+    cov:clauseNumber "SOAPBinding-2069" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#SoapBinding> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-property-Binding_soapversion> a cov:ClauseCoverage ;
+    cov:clauseNumber "property-Binding.soapversion" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#soapVersion> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-5-4-4-mapping-from-xml-representation-to-component-properties> a cov:ClauseCoverage ;
+    cov:clauseNumber "5-4-4-mapping-from-xml-representation-to-component-properties" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#soapVersion> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-5-5-1-description> a cov:ClauseCoverage ;
+    cov:clauseNumber "5-5-1-description" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#soapUnderlyingProtocol> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-SOAPBinding-2070> a cov:ClauseCoverage ;
+    cov:clauseNumber "SOAPBinding-2070" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#soapUnderlyingProtocol> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-property-Binding_soapunderlyingprotocol> a cov:ClauseCoverage ;
+    cov:clauseNumber "property-Binding.soapunderlyingprotocol" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#soapUnderlyingProtocol> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-5-5-4-mapping-from-xml-representation-to-component-properties> a cov:ClauseCoverage ;
+    cov:clauseNumber "5-5-4-mapping-from-xml-representation-to-component-properties" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#soapUnderlyingProtocol> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-5-6-1-description> a cov:ClauseCoverage ;
+    cov:clauseNumber "5-6-1-description" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#BindingFault> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-SOAPBindingFault-2071> a cov:ClauseCoverage ;
+    cov:clauseNumber "SOAPBindingFault-2071" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#BindingFault> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-property-BindingFault_soapfaultsubcodes> a cov:ClauseCoverage ;
+    cov:clauseNumber "property-BindingFault.soapfaultsubcodes" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A SOAP fault subcode belongs to a SOAP fault message. OWL 2 DL cannot state that nested code list. https://hiltonroscoe.com/ns/gufo/soap# is not imported. No SOAP fault message class is declared in this namespace." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-5-6-4-mapping-xml-representation-to-component-properties> a cov:ClauseCoverage ;
+    cov:clauseNumber "5-6-4-mapping-xml-representation-to-component-properties" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#BindingFault> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-5-7-1-description> a cov:ClauseCoverage ;
+    cov:clauseNumber "5-7-1-description" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#soapAction> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-5-7-2-relationship-to-wsdl-component-model> a cov:ClauseCoverage ;
+    cov:clauseNumber "5-7-2-relationship-to-wsdl-component-model" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#soapAction> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-SOAPAction-2075> a cov:ClauseCoverage ;
+    cov:clauseNumber "SOAPAction-2075" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#soapAction> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-5-7-4-mapping-from-xml-representation-to-component-properties> a cov:ClauseCoverage ;
+    cov:clauseNumber "5-7-4-mapping-from-xml-representation-to-component-properties" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#soapAction> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-5-8-1-description> a cov:ClauseCoverage ;
+    cov:clauseNumber "5-8-1-description" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#SoapModule> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-5-8-2-relationship-to-wsdl-component-model> a cov:ClauseCoverage ;
+    cov:clauseNumber "5-8-2-relationship-to-wsdl-component-model" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#hasSoapModule> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-property-BindingFaultReference_soapmodules> a cov:ClauseCoverage ;
+    cov:clauseNumber "property-BindingFaultReference.soapmodules" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#hasSoapModule> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-property-SOAPModule_parent> a cov:ClauseCoverage ;
+    cov:clauseNumber "property-SOAPModule.parent" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#SoapModule> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-5-8-5-mapping-from-xml-representation-to-component-properties> a cov:ClauseCoverage ;
+    cov:clauseNumber "5-8-5-mapping-from-xml-representation-to-component-properties" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#SoapModule> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-tab_SOAP_Module_Mapping> a cov:ClauseCoverage ;
+    cov:clauseNumber "tab_SOAP_Module_Mapping" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#SoapModule> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-5-9-1-description> a cov:ClauseCoverage ;
+    cov:clauseNumber "5-9-1-description" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#SoapHeaderBlockDeclaration> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-5-9-2-relationship-to-wsdl-component-model> a cov:ClauseCoverage ;
+    cov:clauseNumber "5-9-2-relationship-to-wsdl-component-model" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#hasSoapHeaderBlock> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-property-BindingFault_soapheaders> a cov:ClauseCoverage ;
+    cov:clauseNumber "property-BindingFault.soapheaders" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#hasSoapHeaderBlock> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-property-SOAPHeaderBlock_parent> a cov:ClauseCoverage ;
+    cov:clauseNumber "property-SOAPHeaderBlock.parent" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#SoapHeaderBlockDeclaration> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-5-9-5-mapping-xml-representation-to-component-properties> a cov:ClauseCoverage ;
+    cov:clauseNumber "5-9-5-mapping-xml-representation-to-component-properties" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#SoapHeaderBlockDeclaration> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-SOAPHeaderBlock-2079> a cov:ClauseCoverage ;
+    cov:clauseNumber "SOAPHeaderBlock-2079" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#SoapHeaderBlockDeclaration> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-5-10-1-identifying-a-wsdl-soap-1-2-binding> a cov:ClauseCoverage ;
+    cov:clauseNumber "5-10-1-identifying-a-wsdl-soap-1-2-binding" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#SoapBinding> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-5-10-2-description> a cov:ClauseCoverage ;
+    cov:clauseNumber "5-10-2-description" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#SoapBinding> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-5-10-3-soap-1-2-binding-rules> a cov:ClauseCoverage ;
+    cov:clauseNumber "5-10-3-soap-1-2-binding-rules" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#SoapBinding> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-5-10-4-1-1-the-client> a cov:ClauseCoverage ;
+    cov:clauseNumber "5-10-4-1-1-the-client" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The SOAP message exchange is a sequence of client and service steps. OWL 2 DL cannot state that sequence. https://hiltonroscoe.com/ns/gufo/soap# is not imported. No SOAP envelope, header, body, or fault message class is declared in this namespace." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-5-10-4-1-2-the-service> a cov:ClauseCoverage ;
+    cov:clauseNumber "5-10-4-1-2-the-service" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The SOAP message exchange is a sequence of client and service steps. OWL 2 DL cannot state that sequence. https://hiltonroscoe.com/ns/gufo/soap# is not imported. No SOAP envelope, header, body, or fault message class is declared in this namespace." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-5-10-4-2-1-the-client> a cov:ClauseCoverage ;
+    cov:clauseNumber "5-10-4-2-1-the-client" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The SOAP message exchange is a sequence of client and service steps. OWL 2 DL cannot state that sequence. https://hiltonroscoe.com/ns/gufo/soap# is not imported. No SOAP envelope, header, body, or fault message class is declared in this namespace." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-5-10-4-2-2-the-service> a cov:ClauseCoverage ;
+    cov:clauseNumber "5-10-4-2-2-the-service" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The SOAP message exchange is a sequence of client and service steps. OWL 2 DL cannot state that sequence. https://hiltonroscoe.com/ns/gufo/soap# is not imported. No SOAP envelope, header, body, or fault message class is declared in this namespace." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-5-10-4-3-1-the-client> a cov:ClauseCoverage ;
+    cov:clauseNumber "5-10-4-3-1-the-client" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The SOAP message exchange is a sequence of client and service steps. OWL 2 DL cannot state that sequence. https://hiltonroscoe.com/ns/gufo/soap# is not imported. No SOAP envelope, header, body, or fault message class is declared in this namespace." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-5-10-4-3-2-the-service> a cov:ClauseCoverage ;
+    cov:clauseNumber "5-10-4-3-2-the-service" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The SOAP message exchange is a sequence of client and service steps. OWL 2 DL cannot state that sequence. https://hiltonroscoe.com/ns/gufo/soap# is not imported. No SOAP envelope, header, body, or fault message class is declared in this namespace." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-5-10-4-4-1-the-client> a cov:ClauseCoverage ;
+    cov:clauseNumber "5-10-4-4-1-the-client" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The SOAP message exchange is a sequence of client and service steps. OWL 2 DL cannot state that sequence. https://hiltonroscoe.com/ns/gufo/soap# is not imported. No SOAP envelope, header, body, or fault message class is declared in this namespace." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-5-10-4-4-2-the-service> a cov:ClauseCoverage ;
+    cov:clauseNumber "5-10-4-4-2-the-service" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The SOAP message exchange is a sequence of client and service steps. OWL 2 DL cannot state that sequence. https://hiltonroscoe.com/ns/gufo/soap# is not imported. No SOAP envelope, header, body, or fault message class is declared in this namespace." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-5-11-conformance> a cov:ClauseCoverage ;
+    cov:clauseNumber "5-11-conformance" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#WsdlConstraint> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-instance_data> a cov:ClauseCoverage ;
+    cov:clauseNumber "instance_data" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#HttpBinding> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-6-2-http-syntax-summary-non-normative> a cov:ClauseCoverage ;
+    cov:clauseNumber "6-2-http-syntax-summary-non-normative" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section is marked non-normative and restates syntax already modeled. OWL 2 DL cannot state that illustrative syntax as a second model of the component." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-6-3-supported-extensions> a cov:ClauseCoverage ;
+    cov:clauseNumber "6-3-supported-extensions" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#Extension> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-6-4-1-http-method-selection> a cov:ClauseCoverage ;
+    cov:clauseNumber "6-4-1-http-method-selection" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#HttpMethod> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-HTTPBinding-2083> a cov:ClauseCoverage ;
+    cov:clauseNumber "HTTPBinding-2083" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The HTTP serialization is a character and octet transduction. OWL 2 DL cannot state that transduction. An endpoint address stays iri:IRI. This section does not declare a second IRI class." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-HTTPBinding-2088> a cov:ClauseCoverage ;
+    cov:clauseNumber "HTTPBinding-2088" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The HTTP serialization is a character and octet transduction. OWL 2 DL cannot state that transduction. An endpoint address stays iri:IRI. This section does not declare a second IRI class." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-HTTPBinding-2089> a cov:ClauseCoverage ;
+    cov:clauseNumber "HTTPBinding-2089" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The HTTP serialization is a character and octet transduction. OWL 2 DL cannot state that transduction. An endpoint address stays iri:IRI. This section does not declare a second IRI class." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-method_value> a cov:ClauseCoverage ;
+    cov:clauseNumber "method_value" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The HTTP serialization is a character and octet transduction. OWL 2 DL cannot state that transduction. An endpoint address stays iri:IRI. This section does not declare a second IRI class." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-HTTPHeader-2092> a cov:ClauseCoverage ;
+    cov:clauseNumber "HTTPHeader-2092" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The HTTP serialization is a character and octet transduction. OWL 2 DL cannot state that transduction. An endpoint address stays iri:IRI. This section does not declare a second IRI class." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-6-5-1-description> a cov:ClauseCoverage ;
+    cov:clauseNumber "6-5-1-description" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#HttpBinding> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-InterfaceOperation-2097> a cov:ClauseCoverage ;
+    cov:clauseNumber "InterfaceOperation-2097" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#BindingOperation> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-property-BindingOperation_httpqueryparameterseparator> a cov:ClauseCoverage ;
+    cov:clauseNumber "property-BindingOperation.httpqueryparameterseparator" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The HTTP serialization is a character and octet transduction. OWL 2 DL cannot state that transduction. An endpoint address stays iri:IRI. This section does not declare a second IRI class." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-HTTPBindingOperation-2101> a cov:ClauseCoverage ;
+    cov:clauseNumber "HTTPBindingOperation-2101" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#httpLocation> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-6-5-5-mapping-from-xml-representation-to-component-properties> a cov:ClauseCoverage ;
+    cov:clauseNumber "6-5-5-mapping-from-xml-representation-to-component-properties" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#httpLocation> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-6-6-1-description> a cov:ClauseCoverage ;
+    cov:clauseNumber "6-6-1-description" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#HttpHeaderDeclaration> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-6-6-2-relationship-to-wsdl-component-model> a cov:ClauseCoverage ;
+    cov:clauseNumber "6-6-2-relationship-to-wsdl-component-model" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#hasHttpHeader> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-HTTPHeader-2102> a cov:ClauseCoverage ;
+    cov:clauseNumber "HTTPHeader-2102" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#HttpHeaderDeclaration> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-property-HTTPHeader_parent> a cov:ClauseCoverage ;
+    cov:clauseNumber "property-HTTPHeader.parent" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#HttpHeaderDeclaration> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-6-6-5-mapping-from-xml-representation-to-component-properties> a cov:ClauseCoverage ;
+    cov:clauseNumber "6-6-5-mapping-from-xml-representation-to-component-properties" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#HttpHeaderDeclaration> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-tab_HTTP_Header_Mapping> a cov:ClauseCoverage ;
+    cov:clauseNumber "tab_HTTP_Header_Mapping" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#HttpHeaderDeclaration> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-6-7-1-description> a cov:ClauseCoverage ;
+    cov:clauseNumber "6-7-1-description" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#BindingFault> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-HTTPBindingFault-2105> a cov:ClauseCoverage ;
+    cov:clauseNumber "HTTPBindingFault-2105" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#BindingFault> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-HTTPBindingFault-2106> a cov:ClauseCoverage ;
+    cov:clauseNumber "HTTPBindingFault-2106" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#BindingFault> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-6-7-4-mapping-from-xml-representation-to-component-properties> a cov:ClauseCoverage ;
+    cov:clauseNumber "6-7-4-mapping-from-xml-representation-to-component-properties" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#BindingFault> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-HTTPSerialization-2108> a cov:ClauseCoverage ;
+    cov:clauseNumber "HTTPSerialization-2108" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The HTTP serialization is a character and octet transduction. OWL 2 DL cannot state that transduction. An endpoint address stays iri:IRI. This section does not declare a second IRI class." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-HTTPSerialization-2112> a cov:ClauseCoverage ;
+    cov:clauseNumber "HTTPSerialization-2112" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The HTTP serialization is a character and octet transduction. OWL 2 DL cannot state that transduction. An endpoint address stays iri:IRI. This section does not declare a second IRI class." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-HTTPSerialization-2113> a cov:ClauseCoverage ;
+    cov:clauseNumber "HTTPSerialization-2113" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The HTTP serialization is a character and octet transduction. OWL 2 DL cannot state that transduction. An endpoint address stays iri:IRI. This section does not declare a second IRI class." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-urlencoded_example_querystring> a cov:ClauseCoverage ;
+    cov:clauseNumber "urlencoded_example_querystring" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The HTTP serialization is a character and octet transduction. OWL 2 DL cannot state that transduction. An endpoint address stays iri:IRI. This section does not declare a second IRI class." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-tab_HTTP_URLEnc_Ignore> a cov:ClauseCoverage ;
+    cov:clauseNumber "tab_HTTP_URLEnc_Ignore" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The HTTP serialization is a character and octet transduction. OWL 2 DL cannot state that transduction. An endpoint address stays iri:IRI. This section does not declare a second IRI class." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-urlencoded_example> a cov:ClauseCoverage ;
+    cov:clauseNumber "urlencoded_example" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The HTTP serialization is a character and octet transduction. OWL 2 DL cannot state that transduction. An endpoint address stays iri:IRI. This section does not declare a second IRI class." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-urlencoded_example_body> a cov:ClauseCoverage ;
+    cov:clauseNumber "urlencoded_example_body" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The HTTP serialization is a character and octet transduction. OWL 2 DL cannot state that transduction. An endpoint address stays iri:IRI. This section does not declare a second IRI class." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-HTTPSerialization-2120> a cov:ClauseCoverage ;
+    cov:clauseNumber "HTTPSerialization-2120" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The HTTP serialization is a character and octet transduction. OWL 2 DL cannot state that transduction. An endpoint address stays iri:IRI. This section does not declare a second IRI class." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-6-9-1-description> a cov:ClauseCoverage ;
+    cov:clauseNumber "6-9-1-description" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#HttpBinding> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-6-9-2-relationship-to-wsdl-component-model> a cov:ClauseCoverage ;
+    cov:clauseNumber "6-9-2-relationship-to-wsdl-component-model" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#HttpBinding> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-property-BindingFault_httpcontentencoding> a cov:ClauseCoverage ;
+    cov:clauseNumber "property-BindingFault.httpcontentencoding" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The HTTP serialization is a character and octet transduction. OWL 2 DL cannot state that transduction. An endpoint address stays iri:IRI. This section does not declare a second IRI class." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-6-9-4-mapping-from-xml-representation-to-component-properties> a cov:ClauseCoverage ;
+    cov:clauseNumber "6-9-4-mapping-from-xml-representation-to-component-properties" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#HttpBinding> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-6-10-1-description> a cov:ClauseCoverage ;
+    cov:clauseNumber "6-10-1-description" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#HttpCookieUse> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-6-10-2-relationship-to-wsdl-component-model> a cov:ClauseCoverage ;
+    cov:clauseNumber "6-10-2-relationship-to-wsdl-component-model" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#HttpCookieUse> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-property-Binding_httpcookies> a cov:ClauseCoverage ;
+    cov:clauseNumber "property-Binding.httpcookies" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#usesCookies> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-6-10-4-mapping-from-xml-representation-to-component-properties> a cov:ClauseCoverage ;
+    cov:clauseNumber "6-10-4-mapping-from-xml-representation-to-component-properties" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#usesCookies> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-6-11-1-description> a cov:ClauseCoverage ;
+    cov:clauseNumber "6-11-1-description" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#HttpAuthentication> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-6-11-2-relationship-to-wsdl-component-model> a cov:ClauseCoverage ;
+    cov:clauseNumber "6-11-2-relationship-to-wsdl-component-model" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#HttpAuthentication> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-HTTPAccessAuthentication-2127> a cov:ClauseCoverage ;
+    cov:clauseNumber "HTTPAccessAuthentication-2127" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#HttpAuthentication> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-6-11-4-mapping-from-xml-representation-to-component-properties> a cov:ClauseCoverage ;
+    cov:clauseNumber "6-11-4-mapping-from-xml-representation-to-component-properties" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#HttpAuthentication> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-tab_HTTP_Access_Authentication_Mapping> a cov:ClauseCoverage ;
+    cov:clauseNumber "tab_HTTP_Access_Authentication_Mapping" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/wsdl#WsdlConstraint> .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-7-1-normative-references> a cov:ClauseCoverage ;
+    cov:clauseNumber "7-1-normative-references" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section is a bibliography. OWL 2 DL cannot state the retrieval of each cited document. Edition rows are in the citation module. RFC 2119, March 1997, has no ontology in the family (missing owner)." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-XForms10> a cov:ClauseCoverage ;
+    cov:clauseNumber "XForms10" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section is a bibliography. OWL 2 DL cannot state the retrieval of each cited document. Edition rows are in the citation module. RFC 2119, March 1997, has no ontology in the family (missing owner)." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-XPTR> a cov:ClauseCoverage ;
+    cov:clauseNumber "XPTR" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The heading names the 26 June 2007 publication and states no component. RFC 2119, March 1997, has no ontology in the family (missing owner)." .
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#Coverage-b-component-summary-non-normative> a cov:ClauseCoverage ;
+    cov:clauseNumber "b-component-summary-non-normative" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section is an index of assertion identifiers. OWL 2 DL cannot restate each indexed sentence as a second model. The component restrictions are the model." .
+
