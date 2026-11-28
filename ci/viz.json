@@ -1,0 +1,9 @@
+{
+  "title": "gufo-wsdl20",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "adjuncts": "adjuncts.ttl",
+    "alignment": "alignment.ttl",
+    "components": "components.ttl"
+  }
+}
