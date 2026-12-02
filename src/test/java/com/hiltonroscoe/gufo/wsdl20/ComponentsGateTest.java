@@ -64,7 +64,7 @@ class ComponentsGateTest {
         }
 
         String lock = Files.readString(ROOT.resolve("ci/upstream.lock"), StandardCharsets.UTF_8);
-        assertTrue(lock.contains("gufo-markup=9cd022461ae88ef8bef2cfca6b50bdcbe718b3d5"), lock);
+        assertTrue(lock.contains("gufo-markup=424a418244af04f5bcc0f4f54560c5c493710d12"), lock);
         assertTrue(lock.contains("gufo-infoset=79df01ee3c2f90f9bda295dac64bb0a4145d7ff6"), lock);
         assertTrue(lock.contains("gufo-rfc3987-iri=c67d666232c91486a105a09925b79866298dc233"), lock);
         assertTrue(lock.contains("gufo-rfc3986-uri=e6c81c5180e49a55c62c22b25b7f448e4aabeb1f"), lock);
