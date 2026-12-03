@@ -1,0 +1,28 @@
+machine InOnlyExchange /* Abstract machine for the in-only pattern. wsdl:MessageExchange receives the single message whose direction is in. The pattern is not the exchange. Node N is not a carrier. */
+
+sees WsdlInOnly
+
+variables
+  phase /* Current exchange phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ idle
+  end
+
+  event receive /* The single In message has been received. A second receive is not enabled. */
+  any operation messageDir
+  where
+  @grd_phase phase=idle
+  @grd_operation operation∈Operation
+  @grd_dir messageDir∈Direction
+  @grd_in messageDir=inDir
+  then
+  @act_phase phase ≔ received
+  end
+
+end

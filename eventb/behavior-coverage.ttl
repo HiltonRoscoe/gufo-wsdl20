@@ -1,0 +1,484 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix wsdl: <https://hiltonroscoe.com/ns/gufo/wsdl#> .
+
+# Sentences of WSDL 2.0 considered for Rodin.
+# Not part of the reasoned ontology. No file under ontology/ imports this
+# document or the vocabulary. Rows name OWL IRIs. They do not owl:imports
+# the component or adjuncts module.
+# The vocabulary is https://hiltonroscoe.com/ns/gufo/eventb-coverage# in HiltonRoscoe/gufo-eventb-coverage.
+
+<https://hiltonroscoe.com/ns/gufo/wsdl#eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "WSDL 2.0 Event-B coverage"@en ;
+    rdfs:comment "Sentences of the 26 June 2007 WSDL 2.0 recommendations considered for Rodin. Developments are the directories under eventb/."@en .
+
+# --- fault termination (clause MEPTermination-2006) ------------------------
+
+wsdl:EventB-termination-rules a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "MEPTermination-2006" ;
+    ebcov:status "context" ;
+    ebcov:subject wsdl:FaultPropagationRule ;
+    ebcov:rodinComponent "WsdlFaultTermination.buc" ;
+    ebcov:rodinElement "rules" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/wsdl#FaultPropagationRule; class: Classification; claim: enumeration FaultReplacesMessage, MessageTriggersFault, NoFaults. The axiom copies every individual of the oneOf and no other."@en ;
+    rdfs:label "fault-rule carrier"@en .
+
+wsdl:EventB-termination-phases a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "MEPTermination-2006" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "WsdlFaultTermination.buc" ;
+    ebcov:rodinElement "phases" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition open terminated. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "fault-termination phase"@en .
+
+wsdl:EventB-termination-terminate a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "MEPTermination-2006" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "FaultTermination.bum" ;
+    ebcov:rodinElement "terminate" ;
+    ebcov:guard "phase=open" ;
+    ebcov:guard "rule∈Rule" ;
+    ebcov:guard "generated∈BOOL" ;
+    ebcov:guard "generated=TRUE" ;
+    ebcov:action "phase ≔ terminated" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/wsdl#MessageExchange; carrier: none; class: Transition; claim: a generated fault, after terminated. Clause MEPTermination-2006 says generation of a fault terminates the exchange, whichever of the three rules is in effect. The phase is machine state. The fault is not identified with the exchange."@en ;
+    rdfs:label "fault termination"@en .
+
+wsdl:EventB-termination-flag-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "MEPTermination-2006" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "FaultTermination_flag.bum" ;
+    ebcov:rodinElement "terminate" ;
+    ebcov:refines "terminate" ;
+    ebcov:guard "phase=open" ;
+    ebcov:guard "rule∈Rule" ;
+    ebcov:guard "generated∈BOOL" ;
+    ebcov:guard "generated=TRUE" ;
+    ebcov:action "phase ≔ terminated" ;
+    ebcov:action "terminatedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/wsdl#MessageExchange; carrier: none; class: Transition; claim: a generated fault, after terminated. The concrete event sets the flag as the phase becomes terminated."@en ;
+    rdfs:label "fault-termination refinement"@en .
+
+wsdl:EventB-termination-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "MEPTermination-2006" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "FaultTermination_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals terminated exactly when the flag is true. The flag is machine state, not a second exchange class."@en ;
+    rdfs:label "fault-termination gluing invariant"@en .
+
+wsdl:EventB-termination-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "MEPTermination-2006" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "FaultTermination_flag.bum" ;
+    ebcov:rodinElement "terminatedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of a terminated exchange. The variable is not a gUFO class."@en ;
+    rdfs:label "fault-termination flag"@en .
+
+# --- in-only (clause 2-3-1-in-only-message-exchange-pattern) ---------------
+
+wsdl:EventB-inonly-operation a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-3-1-in-only-message-exchange-pattern" ;
+    ebcov:status "context" ;
+    ebcov:subject wsdl:InterfaceOperation ;
+    ebcov:rodinComponent "WsdlInOnly.buc" ;
+    ebcov:rodinElement "Operation" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/wsdl#InterfaceOperation; class: Classification; claim: carrier set. The operation stays a separate individual from the exchange."@en ;
+    rdfs:label "in-only operation carrier"@en .
+
+wsdl:EventB-inonly-direction a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-5-1-the-interface-message-reference-component" ;
+    ebcov:status "context" ;
+    ebcov:subject wsdl:Direction ;
+    ebcov:rodinComponent "WsdlInOnly.buc" ;
+    ebcov:rodinElement "directions" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/wsdl#Direction; class: Classification; claim: enumeration InDirection, OutDirection. The axiom copies both individuals of the oneOf and no other."@en ;
+    rdfs:label "in-only direction carrier"@en .
+
+wsdl:EventB-inonly-phases a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-3-1-in-only-message-exchange-pattern" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "WsdlInOnly.buc" ;
+    ebcov:rodinElement "phases" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition idle received. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "in-only phase"@en .
+
+wsdl:EventB-inonly-receive a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-3-1-in-only-message-exchange-pattern" ;
+    ebcov:clauseNumber "RobustInOnlyComposition-2013" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "InOnlyExchange.bum" ;
+    ebcov:rodinElement "receive" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "operation∈Operation" ;
+    ebcov:guard "messageDir∈Direction" ;
+    ebcov:guard "messageDir=inDir" ;
+    ebcov:action "phase ≔ received" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/wsdl#MessageExchange; carrier: none; class: Transition; claim: idle and direction in, after received. Section 2.3.1 consists of exactly one message whose direction is in. Section 2.3.2 repeats that one In message. The guard phase=idle disables a second receive. Node N is a separate sentence."@en ;
+    rdfs:label "in-only receive"@en .
+
+wsdl:EventB-inonly-flag-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-3-1-in-only-message-exchange-pattern" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "InOnlyExchange_flag.bum" ;
+    ebcov:rodinElement "receive" ;
+    ebcov:refines "receive" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "operation∈Operation" ;
+    ebcov:guard "messageDir∈Direction" ;
+    ebcov:guard "messageDir=inDir" ;
+    ebcov:action "phase ≔ received" ;
+    ebcov:action "receivedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/wsdl#MessageExchange; carrier: none; class: Transition; claim: idle and direction in, after received. The concrete event sets the flag as the phase becomes received."@en ;
+    rdfs:label "in-only refinement"@en .
+
+wsdl:EventB-inonly-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-3-1-in-only-message-exchange-pattern" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "InOnlyExchange_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals received exactly when the flag is true. The flag is machine state, not a second message class."@en ;
+    rdfs:label "in-only gluing invariant"@en .
+
+wsdl:EventB-inonly-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-3-1-in-only-message-exchange-pattern" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "InOnlyExchange_flag.bum" ;
+    ebcov:rodinElement "receivedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of a received In message. The variable is not a gUFO class."@en ;
+    rdfs:label "in-only flag"@en .
+
+# --- HTTP method (clause 6-4-1-http-method-selection) ----------------------
+
+wsdl:EventB-httpmethod-methods a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-1-http-method-selection" ;
+    ebcov:status "context" ;
+    ebcov:subject wsdl:HttpMethod ;
+    ebcov:rodinComponent "WsdlHttpMethod.buc" ;
+    ebcov:rodinElement "methods" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/wsdl#HttpMethod; class: Classification; claim: enumeration HttpGet, HttpPost, HttpPut, HttpDelete. The axiom copies every individual of the oneOf and no other."@en ;
+    rdfs:label "HTTP method carrier"@en .
+
+wsdl:EventB-httpmethod-phases a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-1-http-method-selection" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "WsdlHttpMethod.buc" ;
+    ebcov:rodinElement "phases" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending selected. The constants are machine state, not a gUFO class. The initial method value while pending is not a selection."@en ;
+    rdfs:label "HTTP method phase"@en .
+
+wsdl:EventB-httpmethod-select a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-1-http-method-selection" ;
+    ebcov:clauseNumber "HTTPBinding-2083" ;
+    ebcov:status "machine" ;
+    ebcov:subject wsdl:HttpMethod ;
+    ebcov:rodinComponent "HttpMethodSelection.bum" ;
+    ebcov:rodinElement "select" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:action "phase ≔ selected" ;
+    ebcov:action "chosen:∈{get,post,put,delete}" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/wsdl#HttpMethod; class: Transition; claim: pending, after one of HttpGet, HttpPost, HttpPut, HttpDelete. Section 6.4.1 and assertion HTTPBinding-2083 are this selection. The concrete rules pick which of the four values holds."@en ;
+    rdfs:label "HTTP method selection"@en .
+
+wsdl:EventB-httpmethod-explicit a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-1-http-method-selection" ;
+    ebcov:clauseNumber "HTTPBinding-2083" ;
+    ebcov:status "refinement" ;
+    ebcov:subject wsdl:HttpMethod ;
+    ebcov:rodinComponent "HttpMethodSelection_flag.bum" ;
+    ebcov:rodinElement "selectExplicit" ;
+    ebcov:refines "select" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "methodSet=TRUE" ;
+    ebcov:guard "methodSet∈BOOL" ;
+    ebcov:guard "explicit∈Method" ;
+    ebcov:action "phase ≔ selected" ;
+    ebcov:action "chosen ≔ explicit" ;
+    ebcov:action "selectedFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/wsdl#HttpMethod; class: Transition; claim: the binding operation method is set, after that method. This is the first rule of section 6.4.1."@en ;
+    rdfs:label "explicit HTTP method"@en .
+
+wsdl:EventB-httpmethod-default a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-1-http-method-selection" ;
+    ebcov:clauseNumber "HTTPBinding-2083" ;
+    ebcov:status "refinement" ;
+    ebcov:subject wsdl:HttpMethod ;
+    ebcov:rodinComponent "HttpMethodSelection_flag.bum" ;
+    ebcov:rodinElement "selectDefault" ;
+    ebcov:refines "select" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "methodSet=FALSE" ;
+    ebcov:guard "methodSet∈BOOL" ;
+    ebcov:guard "defaultSet=TRUE" ;
+    ebcov:guard "defaultSet∈BOOL" ;
+    ebcov:guard "fallback∈Method" ;
+    ebcov:action "phase ≔ selected" ;
+    ebcov:action "chosen ≔ fallback" ;
+    ebcov:action "selectedFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/wsdl#HttpMethod; class: Transition; claim: no operation method and a binding default, after that default. This is the second rule of section 6.4.1."@en ;
+    rdfs:label "default HTTP method"@en .
+
+wsdl:EventB-httpmethod-safe a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-1-http-method-selection" ;
+    ebcov:clauseNumber "HTTPBinding-2083" ;
+    ebcov:status "refinement" ;
+    ebcov:subject wsdl:HttpMethod ;
+    ebcov:rodinComponent "HttpMethodSelection_flag.bum" ;
+    ebcov:rodinElement "selectSafe" ;
+    ebcov:refines "select" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "methodSet=FALSE" ;
+    ebcov:guard "methodSet∈BOOL" ;
+    ebcov:guard "defaultSet=FALSE" ;
+    ebcov:guard "defaultSet∈BOOL" ;
+    ebcov:guard "safe=TRUE" ;
+    ebcov:guard "safe∈BOOL" ;
+    ebcov:action "phase ≔ selected" ;
+    ebcov:action "chosen ≔ get" ;
+    ebcov:action "selectedFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/wsdl#HttpMethod; class: Transition; claim: no method and no default and the operation is safe, after HttpGet. This is the third rule of section 6.4.1."@en ;
+    rdfs:label "safe HTTP method"@en .
+
+wsdl:EventB-httpmethod-post a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-1-http-method-selection" ;
+    ebcov:clauseNumber "HTTPBinding-2083" ;
+    ebcov:status "refinement" ;
+    ebcov:subject wsdl:HttpMethod ;
+    ebcov:rodinComponent "HttpMethodSelection_flag.bum" ;
+    ebcov:rodinElement "selectPost" ;
+    ebcov:refines "select" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "methodSet=FALSE" ;
+    ebcov:guard "methodSet∈BOOL" ;
+    ebcov:guard "defaultSet=FALSE" ;
+    ebcov:guard "defaultSet∈BOOL" ;
+    ebcov:guard "safe=FALSE" ;
+    ebcov:guard "safe∈BOOL" ;
+    ebcov:action "phase ≔ selected" ;
+    ebcov:action "chosen ≔ post" ;
+    ebcov:action "selectedFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/wsdl#HttpMethod; class: Transition; claim: no method and no default and the operation is not safe, after HttpPost. This is the fourth rule of section 6.4.1. PUT and DELETE are reached only by the explicit or default rule."@en ;
+    rdfs:label "POST HTTP method"@en .
+
+wsdl:EventB-httpmethod-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-1-http-method-selection" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "HttpMethodSelection_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals selected exactly when the flag is true. The flag is machine state. The initial GET while pending is not a selection."@en ;
+    rdfs:label "HTTP method gluing invariant"@en .
+
+wsdl:EventB-httpmethod-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-1-http-method-selection" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "HttpMethodSelection_flag.bum" ;
+    ebcov:rodinElement "selectedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of a completed method selection. The variable is not a gUFO class."@en ;
+    rdfs:label "HTTP method flag"@en .
+
+# --- recorded ------------------------------------------------------------
+
+wsdl:EventB-note-once a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "FaultDelivery-2010" ;
+    ebcov:status "recorded" ;
+    ebcov:subject wsdl:InterfaceMessageReference ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/wsdl#MessageExchange; carrier: https://hiltonroscoe.com/ns/gufo/wsdl#InterfaceMessageReference; class: Transition; claim: at most one fault for each triggering message. The closure is the adjuncts module, which imports the component model. EventBText rejects done ≔ done∪{message}: not Event-B text at '∪' in done ≔ done∪{message}. A single boolean would forget which message had already propagated a fault, so no flag is added."@en ;
+    rdfs:label "at most one fault per message"@en .
+
+wsdl:EventB-note-request-iri a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "HTTPBindingOperation-2093" ;
+    ebcov:status "recorded" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/iri#IRI> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/iri#IRI; class: Transition; claim: the request IRI is the http location combined with the endpoint address. No class under ontology/ declares HTTPBindingOperation-2093. wsdl:EventB-httpmethod-select is the one event-none machine, and this after-state is not among its methods, so the sentence would have been its own development. EventBText rejects request ≔ location^address: not Event-B text at '^' in request ≔ location^address. A flag is not a substitute. RFC 3986 section 5 is not restated."@en ;
+    rdfs:label "HTTP request IRI"@en .
+
+wsdl:EventB-note-inout a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "InOutComposition-2015" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/wsdl#MessageExchange; carrier: none; class: Transition; claim: several machine rows match MessageExchange. No class under ontology/ declares InOutComposition-2015. https://hiltonroscoe.com/ns/gufo/wsdl#EventB-termination-terminate and https://hiltonroscoe.com/ns/gufo/wsdl#EventB-inonly-receive already name this event. The Out message after the In message is not terminated and is not the in-only reception, and the procedure does not add a third machine."@en ;
+    rdfs:label "in-out order"@en .
+
+wsdl:EventB-note-replace a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "FaultReplacesMessage-2007" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/wsdl#MessageExchange; carrier: none; class: Undetermined; claim: unresolved. When fault-replaces-message is in effect, any message after the first may be replaced by a fault of the same direction. The edition allows both the message and the fault and does not choose one."@en ;
+    rdfs:label "fault may replace a message"@en .
+
+wsdl:EventB-note-trigger a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "MessageTriggersFault-2009" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/wsdl#MessageExchange; carrier: none; class: Undetermined; claim: unresolved. When message-triggers-fault is in effect, any message may trigger one fault of the opposite direction. The edition allows the fault and allows no fault, and does not choose. The at-most-once limit is wsdl:EventB-note-once."@en ;
+    rdfs:label "message may trigger a fault"@en .
+
+wsdl:EventB-note-nofault a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "NoFaults-2011" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/wsdl#MessageExchange; carrier: none; class: Transition; claim: the no-faults rule, after no fault propagated. NoFaults-2011 is not a coverage leaf, and no class under ontology/ declares that clause, so there is no closure document. The sentence is not folded into the in-only machine."@en ;
+    rdfs:label "no faults rule"@en .
+
+wsdl:EventB-note-meaning a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-2-the-meaning-of-a-service-description" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/wsdl#MessageExchange; carrier: none; class: Undetermined; claim: unresolved. Section 1.2 says declaring an operation does not require the interaction. If an interaction is initiated, the operation describes how it is intended to occur. The edition does not choose that the interaction occurs."@en ;
+    rdfs:label "an interaction need not occur"@en .
+
+wsdl:EventB-note-delivery a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "FaultPropagation-2003" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/wsdl#MessageExchange; carrier: none; class: Undetermined; claim: unresolved. Nodes that generate faults must attempt to propagate them, and delivery of a network message is best effort, not guaranteed. The edition does not choose that the fault arrives."@en ;
+    rdfs:label "best-effort fault delivery"@en .
+
+wsdl:EventB-note-extra a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "MEPDescriptiveness-2002" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/wsdl#MessageExchange; carrier: none; class: Undetermined; claim: unresolved. By prior agreement, a node may send messages the pattern does not describe. The edition does not choose a single extra message."@en ;
+    rdfs:label "messages outside the pattern"@en .
+
+wsdl:EventB-note-node a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "FaultDelivery-2008" ;
+    ebcov:clauseNumber "FaultDelivery-2010" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/wsdl#MessageExchange; carrier: none; class: Not imported; claim: not-imported. The fault is delivered to the same target node, or to the originator, and it is discarded when there is no path. No ontology of that node is in the adjuncts import closure. The in-only from-node sentence is the same missing carrier."@en ;
+    rdfs:label "fault target node"@en .
+
+wsdl:EventB-note-header a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "HTTPHeader-2092" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. The span HTTPHeader-2092 says a required HTTP header field must be included and otherwise the field is optional. No class under ontology/ declares that clause. The optional case does not choose inclusion. This span is not the request IRI."@en ;
+    rdfs:label "optional HTTP header field"@en .
+
+wsdl:EventB-note-encoding a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "HTTPBinding-2084" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported. Section 6.4.2 inserts a Content-Encoding header field with the property value. No ontology of an HTTP message is in the closure. wsdl:HttpHeaderDeclaration is the WSDL component, not that field."@en ;
+    rdfs:label "content-encoding header"@en .
+
+wsdl:EventB-note-qname a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "property-.name" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xmlns#. QName resolution is a lookup in Namespaces in XML. That ontology is not imported."@en ;
+    rdfs:label "QName resolution"@en .
+
+wsdl:EventB-note-schema a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "Schema-1070" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xsdstr# and https://hiltonroscoe.com/ns/gufo/xsddt#. Element declarations and type validation are not in the closure."@en ;
+    rdfs:label "schema validation"@en .
+
+wsdl:EventB-note-soap a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5-10-4-4-2-the-service" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/soap#. The SOAP request-response steps are a client and service sequence. That ontology is not imported, and no SOAP envelope class is declared here."@en ;
+    rdfs:label "SOAP MEP steps"@en .
+
+wsdl:EventB-note-iri a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "QName-resolution-1064" ;
+    ebcov:status "recorded" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/iri#IRI> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/iri#IRI; class: Transition; claim: IRI comparison stays in the IRI recommendation. gufo-rfc3987-iri on main has no Event-B model, and this development does not restate it or replace the comparison with carrier equality."@en ;
+    rdfs:label "IRI comparison not restated"@en .
+
+wsdl:EventB-note-infoset a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "Description-1006" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/infoset#ElementInformationItem; class: Shape; claim: infoset assembly stays upstream. gufo-infoset on main, squash 80424e018064bd94ff35aa3b9848e4ab283a1396, has no Event-B model. This development does not restate item assembly. The component stays disjoint from the element information item."@en ;
+    rdfs:label "infoset assembly not restated"@en .
+
+wsdl:EventB-note-equivalence a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "zed-Boolean" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. No class under ontology/ declares zed-Boolean, and the leaf has no addressed term, so there is no closure document. Component equivalence is a recursive structural comparison. It is not replaced by a boolean flag."@en ;
+    rdfs:label "component equivalence"@en .
+
+wsdl:EventB-note-extension-rules a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "Equivalence-1063" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. The closure is the component model because SymbolSpace is addressed there. Extension properties that are not strings, sets of strings, or references must describe their own equivalence rules. The edition does not choose those rules."@en ;
+    rdfs:label "extension equivalence rules"@en .
+
+wsdl:EventB-note-delegated a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "exttype" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. A mandatory extension may change the meaning of the element it is attached to, and that meaning is delegated to the extension specification. The edition does not choose the resulting meaning. The required marker stays a quality of the extension."@en ;
+    rdfs:label "delegated extension meaning"@en .
+
+wsdl:EventB-note-meps a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-3-1-in-only-message-exchange-pattern" ;
+    ebcov:status "recorded" ;
+    ebcov:subject wsdl:MessageExchangePattern ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/wsdl#MessageExchangePattern; class: Undetermined; claim: unresolved. The adjuncts module names InOptionalOut, OutOnly, RobustOutOnly, OutIn, and OutOptionalIn. The pinned recommendation does not state their message sequences. Those individuals remain patterns."@en ;
+    rdfs:label "additional MEP sequences"@en .
+
+wsdl:EventB-note-safety a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "OperationSafety-2028" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/wsdl#OperationSafety; class: Undetermined; claim: unresolved. The edition says an operation should be marked safe according to the safe-interaction section of Web Architecture. That criterion is not chosen here. The inherence of the quality stays in the adjuncts module."@en ;
+    rdfs:label "safety criteria"@en .
+
+# --- left in OWL ----------------------------------------------------------
+
+wsdl:EventB-owl-pattern a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "zed-InterfaceOperationCM" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject wsdl:MessageExchangePattern ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/wsdl#MessageExchangePattern; class: Classification; claim: disjoint MessageExchange and InterfaceOperation. The pattern is not the exchange and not the operation. That disjointness stays in the adjuncts module."@en ;
+    rdfs:label "pattern disjointness"@en .
+
+wsdl:EventB-owl-placeholders a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-3-1-in-only-message-exchange-pattern" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject wsdl:InterfaceMessageReference ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/wsdl#InterfaceMessageReference; class: Shape; claim: order InterfaceMessageReference. The pattern's message placeholders co-exist as parts of one operation. The list is not a phase. Receiving the In message is wsdl:EventB-inonly-receive."@en ;
+    rdfs:label "message placeholders"@en .
+
+wsdl:EventB-owl-uses-nofault a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "InOnlyFaults-2013" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject wsdl:InOnly ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/wsdl#InOnly; class: Classification; claim: functional NoFaults. The in-only pattern uses the no-faults rule. That link stays in the adjuncts module. It is not a phase."@en ;
+    rdfs:label "in-only uses no faults"@en .
+
+wsdl:EventB-owl-uses-trigger a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "RobustInOnlyFaults-2014" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject wsdl:RobustInOnly ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/wsdl#RobustInOnly; class: Classification; claim: functional MessageTriggersFault. The robust in-only pattern uses the message-triggers-fault rule. That link stays in the adjuncts module."@en ;
+    rdfs:label "robust in-only uses message triggers fault"@en .
+
+wsdl:EventB-owl-include a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-1-1-location-attribute-information-item-with-include-owner-element" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject wsdl:Include ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/wsdl#Include; class: Shape; claim: cycle Description. Included components co-exist in the including description, and circular includes are permitted. The graph is not a phase. Location resolution is not restated."@en ;
+    rdfs:label "include graph"@en .
+
+wsdl:EventB-owl-component a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-4-7-wsdl-2-0-component-model-properties" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject wsdl:Component ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/wsdl#Component; class: Classification; claim: disjoint ElementInformationItem. A component is not the element information item that spells it. That disjointness stays in the component model."@en ;
+    rdfs:label "component is not its element"@en .
+
+wsdl:EventB-owl-endpoint a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-13-1-the-endpoint-component" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject wsdl:Endpoint ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/wsdl#Endpoint; class: Classification; claim: disjoint IRI. The endpoint is not its address. The address stays iri:IRI."@en ;
+    rdfs:label "endpoint is not its IRI"@en .
+
+wsdl:EventB-owl-required a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "Extensibility-1091" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject wsdl:RequiredMarker ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/wsdl#RequiredMarker; class: Classification; claim: inherence Extension. The required marker is a quality of one extension, and requiredFlag stays the boolean value. The marker is not the extension, and the flag is not a phase."@en ;
+    rdfs:label "required marker"@en .
+
+wsdl:EventB-owl-safety a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-1-1-relationship-to-wsdl-component-model" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject wsdl:OperationSafety ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/wsdl#OperationSafety; class: Classification; claim: inherence InterfaceOperation. Safety is a quality of one interface operation and is disjoint from that operation. The inherence stays in the adjuncts module."@en ;
+    rdfs:label "operation safety inherence"@en .

@@ -1,0 +1,28 @@
+machine HttpMethodSelection /* Abstract machine for clause 6-4-1-http-method-selection and assertion HTTPBinding-2083. Formulating the HTTP message selects one of the four methods. The initial value is not a selection. */
+
+sees WsdlHttpMethod
+
+variables
+  phase /* Current selection phase. */
+  chosen /* The method value. Meaningful once the phase is selected. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_chosen chosen∈Method
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_chosen chosen ≔ get
+  end
+
+  event select /* One of the four methods becomes the request method. */
+  where
+  @grd_phase phase=pending
+  then
+  @act_phase phase ≔ selected
+  @act_chosen chosen:∈{get,post,put,delete}
+  end
+
+end
