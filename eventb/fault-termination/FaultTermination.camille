@@ -1,0 +1,28 @@
+machine FaultTermination /* Abstract machine for clause MEPTermination-2006. wsdl:MessageExchange ends when a fault is generated. The ruleset does not change that after-state. The fault is not the exchange. */
+
+sees WsdlFaultTermination
+
+variables
+  phase /* Current exchange phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ open
+  end
+
+  event terminate /* A generated fault terminates the exchange for every rule. */
+  any rule generated
+  where
+  @grd_phase phase=open
+  @grd_rule rule∈Rule
+  @grd_generated generated∈BOOL
+  @grd_yes generated=TRUE
+  then
+  @act_phase phase ≔ terminated
+  end
+
+end

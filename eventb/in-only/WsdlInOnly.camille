@@ -1,0 +1,18 @@
+context WsdlInOnly /* Carriers for clause 2-3-1-in-only-message-exchange-pattern. Operation is wsdl:InterfaceOperation. Direction copies wsdl:InDirection and wsdl:OutDirection. Phase is machine state. */
+
+sets
+  Operation /* Individuals of wsdl:InterfaceOperation. The operation is not the exchange. */
+  Direction /* The closed pair wsdl:InDirection and wsdl:OutDirection. */
+  Phase /* idle or received. Not an OWL class. */
+
+constants
+  inDir /* wsdl:InDirection. */
+  outDir /* wsdl:OutDirection. */
+  idle
+  received
+
+axioms
+  @directions partition(Direction,{inDir},{outDir}) /* Both directions, and no other. */
+  @phases partition(Phase,{idle},{received}) /* The In message has not been received, or it has. */
+
+end

@@ -1,0 +1,18 @@
+context WsdlFaultTermination /* Carriers for clause MEPTermination-2006. Rule is the closed set wsdl:FaultPropagationRule. Phase is machine state and is not a gUFO class. The fundamentals modules do not import this file. */
+
+sets
+  Rule /* wsdl:FaultReplacesMessage, wsdl:MessageTriggersFault, and wsdl:NoFaults. No other rule. */
+  Phase /* open or terminated. Not an OWL class. */
+
+constants
+  faultReplaces /* wsdl:FaultReplacesMessage. */
+  messageTriggers /* wsdl:MessageTriggersFault. */
+  noFaults /* wsdl:NoFaults. */
+  open
+  terminated
+
+axioms
+  @rules partition(Rule,{faultReplaces},{messageTriggers},{noFaults}) /* The three rules are distinct and exhaust Rule. */
+  @phases partition(Phase,{open},{terminated}) /* The exchange is open, or a generated fault has terminated it. */
+
+end
