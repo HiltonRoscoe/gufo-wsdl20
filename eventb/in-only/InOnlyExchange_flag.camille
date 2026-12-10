@@ -1,0 +1,36 @@
+machine InOnlyExchange_flag /* Superposition. receivedFlag is true exactly when the In message has been received. The flag is not a new OWL class. */
+
+refines InOnlyExchange
+
+sees WsdlInOnly
+
+variables
+  phase /* Retained from InOnlyExchange. */
+  receivedFlag /* The In message has been received. Not a gUFO class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag receivedFlag∈BOOL
+  @glue phase=received⇔receivedFlag=TRUE /* Gluing invariant. Received is exactly a completed in-only reception. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ idle
+  @init_flag receivedFlag ≔ FALSE
+  end
+
+  event receive /* Same guards as the abstract event. Sets the flag as the phase becomes received. */
+  refines receive
+  any operation messageDir
+  where
+  @grd_phase phase=idle
+  @grd_operation operation∈Operation
+  @grd_dir messageDir∈Direction
+  @grd_in messageDir=inDir
+  then
+  @act_phase phase ≔ received
+  @act_flag receivedFlag ≔ TRUE
+  end
+
+end

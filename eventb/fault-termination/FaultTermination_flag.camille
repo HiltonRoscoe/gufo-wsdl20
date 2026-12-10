@@ -1,0 +1,36 @@
+machine FaultTermination_flag /* Superposition. phase is retained. terminatedFlag is true exactly when a generated fault has terminated the exchange. The flag is not a new OWL class. */
+
+refines FaultTermination
+
+sees WsdlFaultTermination
+
+variables
+  phase /* Retained from FaultTermination. */
+  terminatedFlag /* The exchange has been terminated. Not a gUFO class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag terminatedFlag∈BOOL
+  @glue phase=terminated⇔terminatedFlag=TRUE /* Gluing invariant. Terminated is exactly a completed fault termination. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ open
+  @init_flag terminatedFlag ≔ FALSE
+  end
+
+  event terminate /* Same guards as the abstract event. Sets the flag as the phase becomes terminated. */
+  refines terminate
+  any rule generated
+  where
+  @grd_phase phase=open
+  @grd_rule rule∈Rule
+  @grd_generated generated∈BOOL
+  @grd_yes generated=TRUE
+  then
+  @act_phase phase ≔ terminated
+  @act_flag terminatedFlag ≔ TRUE
+  end
+
+end

@@ -1,0 +1,90 @@
+machine HttpMethodSelection_flag /* The four rules of section 6.4.1. An explicit method wins, else the binding default, else GET when the operation is safe, else POST. selectedFlag is true exactly when a rule has run. */
+
+refines HttpMethodSelection
+
+sees WsdlHttpMethod
+
+variables
+  phase /* Retained from HttpMethodSelection. */
+  chosen /* Retained. The selected method. */
+  selectedFlag /* A rule has chosen the method. Not a gUFO class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_chosen chosen∈Method
+  @typing_flag selectedFlag∈BOOL
+  @glue phase=selected⇔selectedFlag=TRUE /* Gluing invariant. Selected is exactly a completed method selection. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_chosen chosen ≔ get
+  @init_flag selectedFlag ≔ FALSE
+  end
+
+  event selectExplicit /* The binding operation's method is used when it has a value. */
+  refines select
+  any explicit methodSet
+  where
+  @grd_phase phase=pending
+  @grd_set methodSet=TRUE
+  @grd_methodSet methodSet∈BOOL
+  @grd_explicit explicit∈Method
+  then
+  @act_phase phase ≔ selected
+  @act_chosen chosen ≔ explicit
+  @act_flag selectedFlag ≔ TRUE
+  end
+
+  event selectDefault /* The binding default is used when the operation method is absent and the default is present. */
+  refines select
+  any fallback methodSet defaultSet
+  where
+  @grd_phase phase=pending
+  @grd_set methodSet=FALSE
+  @grd_methodSet methodSet∈BOOL
+  @grd_default defaultSet=TRUE
+  @grd_defaultSet defaultSet∈BOOL
+  @grd_fallback fallback∈Method
+  then
+  @act_phase phase ≔ selected
+  @act_chosen chosen ≔ fallback
+  @act_flag selectedFlag ≔ TRUE
+  end
+
+  event selectSafe /* GET when neither method is set and the operation is safe. */
+  refines select
+  any methodSet defaultSet safe
+  where
+  @grd_phase phase=pending
+  @grd_set methodSet=FALSE
+  @grd_methodSet methodSet∈BOOL
+  @grd_default defaultSet=FALSE
+  @grd_defaultSet defaultSet∈BOOL
+  @grd_safe safe=TRUE
+  @grd_safeBool safe∈BOOL
+  then
+  @act_phase phase ≔ selected
+  @act_chosen chosen ≔ get
+  @act_flag selectedFlag ≔ TRUE
+  end
+
+  event selectPost /* POST when neither method is set and the operation is not safe. */
+  refines select
+  any methodSet defaultSet safe
+  where
+  @grd_phase phase=pending
+  @grd_set methodSet=FALSE
+  @grd_methodSet methodSet∈BOOL
+  @grd_default defaultSet=FALSE
+  @grd_defaultSet defaultSet∈BOOL
+  @grd_safe safe=FALSE
+  @grd_safeBool safe∈BOOL
+  then
+  @act_phase phase ≔ selected
+  @act_chosen chosen ≔ post
+  @act_flag selectedFlag ≔ TRUE
+  end
+
+end

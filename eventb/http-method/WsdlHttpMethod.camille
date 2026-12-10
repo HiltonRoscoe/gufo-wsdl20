@@ -1,0 +1,20 @@
+context WsdlHttpMethod /* Carriers for clause 6-4-1-http-method-selection. Method is the closed set wsdl:HttpMethod. Phase is machine state. */
+
+sets
+  Method /* wsdl:HttpGet, wsdl:HttpPost, wsdl:HttpPut, and wsdl:HttpDelete. No other method. */
+  Phase /* pending or selected. Not an OWL class. */
+
+constants
+  get /* wsdl:HttpGet. */
+  post /* wsdl:HttpPost. */
+  put /* wsdl:HttpPut. */
+  delete /* wsdl:HttpDelete. */
+  pending
+  selected
+
+axioms
+  @methods partition(Method,{get},{post},{put},{delete}) /* The four methods are distinct and exhaust Method. */
+  @members Method={get,post,put,delete} /* The same four individuals as an extension, so a selected element stays inside them. */
+  @phases partition(Phase,{pending},{selected}) /* The method has not been selected, or it has. */
+
+end
